@@ -244,8 +244,10 @@ function begin(key: string, opts: VoiceLineOpts): void {
   void (async () => {
     try {
       line = (await loadRegistry())?.resolveVoiceLine(key) ?? null;
-      const out = line?.url ? await audioOutput() : null;
-      const buffer = out && line?.url ? await loadBuffer(out.ctx, line.url) : null;
+      const url = line ? await line.loadUrl() : null;
+      if (mine !== token || settled) return;
+      const out = url ? await audioOutput() : null;
+      const buffer = out && url ? await loadBuffer(out.ctx, url) : null;
       if (mine !== token || settled) return;
       if (!out || !buffer || blocked() || isVoiceMuted()) {
         if (settle()) {
@@ -346,7 +348,7 @@ export function prefetchVoiceLines(keys: readonly string[]): void {
     const out = await audioOutput();
     if (!out) return;
     for (const key of keys) {
-      const url = reg.resolveVoiceLine(key)?.url;
+      const url = await reg.resolveVoiceLine(key)?.loadUrl();
       if (url) void loadBuffer(out.ctx, url);
     }
   })();

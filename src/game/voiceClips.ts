@@ -13,19 +13,19 @@ import { VOICE_LINES, type VoiceSpeaker } from '../data/voiceLines';
 const CLIP_URLS = import.meta.glob<string>('../assets/audio/voice/**/*.mp3', {
   query: '?url',
   import: 'default',
-  eager: true,
 });
 
 const CLIP_PREFIX = '../assets/audio/voice/';
 
 export interface ResolvedVoiceLine {
   speaker: VoiceSpeaker;
-  url: string | null;
+  loadUrl: () => Promise<string | null>;
   text: string;
 }
 
 export function resolveVoiceLine(key: string): ResolvedVoiceLine | null {
   if (!Object.prototype.hasOwnProperty.call(VOICE_LINES, key)) return null;
   const [speaker, file, text] = VOICE_LINES[key]!;
-  return { speaker, url: CLIP_URLS[CLIP_PREFIX + file] ?? null, text };
+  const load = CLIP_URLS[CLIP_PREFIX + file];
+  return { speaker, loadUrl: () => load ? load() : Promise.resolve(null), text };
 }
