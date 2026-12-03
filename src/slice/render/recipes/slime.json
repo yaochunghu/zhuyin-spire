@@ -1,0 +1,131 @@
+{
+  "id": "slime",
+  "title": "Monster: garden slime (style sample, no lore)",
+  "facing": "left",
+  "root": {
+    "id": "root",
+    "part": "shadow",
+    "params": {
+      "rx": 30,
+      "ry": 7
+    },
+    "children": [
+      {
+        "id": "body",
+        "part": "slimeBody",
+        "params": {
+          "w": 58,
+          "h": 46,
+          "tint": "garden"
+        },
+        "children": [
+          {
+            "id": "eyeL",
+            "part": "eye",
+            "at": [
+              -17,
+              -27
+            ]
+          },
+          {
+            "id": "eyeR",
+            "part": "eye",
+            "at": [
+              0,
+              -29
+            ]
+          },
+          {
+            "id": "mouth",
+            "part": "smile",
+            "at": [
+              -9,
+              -15
+            ]
+          },
+          {
+            "id": "cheek",
+            "part": "blush",
+            "at": [
+              -25,
+              -18
+            ]
+          },
+          {
+            "id": "sprout",
+            "part": "sprout",
+            "at": [
+              5,
+              -45
+            ],
+            "angle": 8,
+            "params": {
+              "len": 12
+            },
+            "children": [
+              {
+                "id": "leafA",
+                "part": "leaf",
+                "at": [
+                  0,
+                  -12
+                ],
+                "angle": -25,
+                "params": {
+                  "len": 11
+                }
+              },
+              {
+                "id": "leafB",
+                "part": "leaf",
+                "at": [
+                  0,
+                  -10
+                ],
+                "angle": 25,
+                "params": {
+                  "len": 10,
+                  "flip": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "idle": [
+    {
+      "node": "body",
+      "prop": "scaleY",
+      "amp": 0.06,
+      "hz": 0.7
+    },
+    {
+      "node": "body",
+      "prop": "scaleX",
+      "amp": -0.04,
+      "hz": 0.7
+    },
+    {
+      "node": "sprout",
+      "prop": "angle",
+      "amp": 10,
+      "hz": 0.7,
+      "phase": 0.8
+    },
+    {
+      "node": "leafA",
+      "prop": "angle",
+      "amp": 8,
+      "hz": 1.1
+    }
+  ],
+  "control": {
+    "node": "sprout",
+    "prop": "angle",
+    "min": -60,
+    "max": 60,
+    "label": "sprout angle (stem joint)"
+  }
+}
