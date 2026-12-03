@@ -36,7 +36,8 @@ async function defeatMonsterWithCast(page: Page) {
   await enterHintedSpell(page);
   await expect(page.locator('.combat-screen')).toBeVisible();
   await expect(page.locator('.spell-reveal-overlay')).toHaveCount(0);
-  await expect(page.locator('.enemy-slot.enemy-just-defeated')).toBeVisible({ timeout: 8_000 });
+  // `.enemy-just-defeated` is only present for about 720 ms before the kill overlay opens,
+  // so polling can miss it under CI load. The kill overlay below is the stable signal.
   await expect(page.locator('.outcome-overlay.outcome-kill')).toBeVisible({ timeout: 8_000 });
 }
 

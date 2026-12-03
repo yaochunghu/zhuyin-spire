@@ -142,7 +142,10 @@ function assertCastShape(event: Record<string, unknown>, secrets: string[]): voi
   expect(['<5s', '5-15s', '15-30s', '>30s']).toContain(event.responseBucket);
   expect(event).not.toHaveProperty('responseMs');
   const strings = Object.values(event).filter((value): value is string => typeof value === 'string');
-  const blob = JSON.stringify(event);
+  // `family` is the deliberately logged category (e.g. "initial:ㄕ"). It can legitimately
+  // contain the symbol that is also the answer of a randomly drawn prompt, so the substring
+  // check covers every other field. The exact-match check above still covers all strings.
+  const blob = JSON.stringify({ ...event, family: undefined });
   for (const secret of secrets) {
     expect(strings).not.toContain(secret);
     if (!/^\d+$/.test(secret)) expect(blob).not.toContain(secret);
