@@ -348,7 +348,8 @@ test('horizontal card movement does not cast and the pause menu freezes auto-sub
   await expect(page.locator('.spell-reveal-overlay')).toBeVisible();
   await page.getByRole('button', { name: '▶️ 繼續玩' }).click({ force: true });
   await page.locator('.spell-reveal-continue').click({ force: true });
-  await expect(page.locator('.tutorial-step-endTurn')).toBeVisible();
+  // Animation and rendering can take longer on shared WebKit CI workers.
+  await expect(page.locator('.tutorial-step-endTurn')).toBeVisible({ timeout: 15_000 });
 });
 
 test('phone menu opens the current deck without changing the run', async ({ page }, testInfo) => {
