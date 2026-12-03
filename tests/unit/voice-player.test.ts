@@ -121,7 +121,13 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-const settle = (ms = 0) => vi.advanceTimersByTimeAsync(ms);
+const settle = async (ms = 0) => {
+  await vi.advanceTimersByTimeAsync(0);
+  await vi.dynamicImportSettled();
+  await vi.advanceTimersByTimeAsync(ms);
+  await vi.dynamicImportSettled();
+  await vi.advanceTimersByTimeAsync(0);
+};
 const fetchedUrls = () => okFetch.mock.calls.map(([url]) => String(url));
 const endClip = (source: FakeSource) => source.onended?.();
 
@@ -431,7 +437,7 @@ describe('boss intro voice barrier', () => {
     expect(beforeStart).toHaveBeenCalledOnce();
     expect(sources).toHaveLength(0);
     finishIntro();
-    await vi.advanceTimersByTimeAsync(0);
+    await settle();
     expect(sources).toHaveLength(1);
   });
 

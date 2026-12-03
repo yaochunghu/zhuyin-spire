@@ -38,13 +38,14 @@ const LEAVE_REUSERS = [
 ];
 
 describe('voice-line registry', () => {
-  it('resolves every key to a clip file that exists', () => {
+  it('resolves every key to a clip file that exists', async () => {
     for (const [key, [, file, text]] of entries) {
       expect(existsSync(join(VOICE_DIR, file)), key).toBe(true);
       expect(text.length, key).toBeGreaterThan(0);
       const resolved = resolveVoiceLine(key);
-      expect(resolved?.url, key).toBeTruthy();
-      expect(resolved?.url).toMatch(/\.mp3$/u);
+      const url = await resolved?.loadUrl();
+      expect(url, key).toBeTruthy();
+      expect(url).toMatch(/\.mp3$/u);
     }
     expect(resolveVoiceLine('no.such.line')).toBeNull();
   });
