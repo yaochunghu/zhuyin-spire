@@ -19,6 +19,11 @@ export default defineConfig({
   },
   projects: [
     {
+      name: 'slice-render-desktop',
+      testMatch: /slice-render\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } },
+    },
+    {
       name: 'child-model-desktop',
       testMatch: /child-model\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } },

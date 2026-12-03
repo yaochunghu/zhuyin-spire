@@ -1,0 +1,80 @@
+{
+  "id": "cardM",
+  "title": "Card face: 注音 ㄇ (style sample)",
+  "root": {
+    "id": "frame",
+    "part": "cardFrame",
+    "params": {
+      "w": 136,
+      "h": 186,
+      "type": "attack"
+    },
+    "children": [
+      {
+        "id": "cost",
+        "part": "digit",
+        "at": [
+          18,
+          19
+        ],
+        "params": {
+          "char": "1",
+          "size": 15
+        }
+      },
+      {
+        "id": "halo",
+        "part": "starRing",
+        "at": [
+          68,
+          77
+        ],
+        "params": {
+          "n": 8,
+          "rx": 44,
+          "ry": 36
+        }
+      },
+      {
+        "id": "glyph",
+        "part": "zhuyin",
+        "at": [
+          68,
+          79
+        ],
+        "params": {
+          "char": "ㄇ",
+          "size": 66
+        },
+        "pencil": false
+      },
+      {
+        "id": "label",
+        "part": "label",
+        "at": [
+          68,
+          170
+        ],
+        "params": {
+          "text": "注音 · style sample"
+        }
+      }
+    ]
+  },
+  "idle": [
+    {
+      "node": "halo",
+      "prop": "angle",
+      "amp": 6,
+      "hz": 0.15,
+      "phase": 2
+    }
+  ],
+  "control": {
+    "node": "halo",
+    "prop": "angle",
+    "min": -45,
+    "max": 45,
+    "label": "halo angle"
+  }
+}

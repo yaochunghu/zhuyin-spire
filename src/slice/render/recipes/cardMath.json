@@ -1,0 +1,177 @@
+{
+  "id": "cardMath",
+  "title": "Card face: counting 3 + 2 (style sample)",
+  "root": {
+    "id": "frame",
+    "part": "cardFrame",
+    "params": {
+      "w": 136,
+      "h": 186,
+      "type": "block"
+    },
+    "children": [
+      {
+        "id": "cost",
+        "part": "digit",
+        "at": [
+          18,
+          19
+        ],
+        "params": {
+          "char": "1",
+          "size": 15
+        }
+      },
+      {
+        "id": "s1",
+        "part": "countStar",
+        "at": [
+          30,
+          58
+        ]
+      },
+      {
+        "id": "s2",
+        "part": "countStar",
+        "at": [
+          50,
+          58
+        ]
+      },
+      {
+        "id": "s3",
+        "part": "countStar",
+        "at": [
+          40,
+          76
+        ]
+      },
+      {
+        "id": "plus",
+        "part": "mathSymbol",
+        "at": [
+          68,
+          66
+        ],
+        "params": {
+          "char": "+",
+          "size": 22
+        }
+      },
+      {
+        "id": "s4",
+        "part": "countStar",
+        "at": [
+          90,
+          58
+        ],
+        "params": {
+          "tint": "sky"
+        }
+      },
+      {
+        "id": "s5",
+        "part": "countStar",
+        "at": [
+          108,
+          72
+        ],
+        "params": {
+          "tint": "sky"
+        }
+      },
+      {
+        "id": "n3",
+        "part": "digit",
+        "at": [
+          28,
+          108
+        ],
+        "params": {
+          "char": "3",
+          "size": 26
+        }
+      },
+      {
+        "id": "op",
+        "part": "mathSymbol",
+        "at": [
+          48,
+          108
+        ],
+        "params": {
+          "char": "+",
+          "size": 24
+        }
+      },
+      {
+        "id": "n2",
+        "part": "digit",
+        "at": [
+          68,
+          108
+        ],
+        "params": {
+          "char": "2",
+          "size": 26
+        }
+      },
+      {
+        "id": "eq",
+        "part": "mathSymbol",
+        "at": [
+          88,
+          108
+        ],
+        "params": {
+          "char": "=",
+          "size": 24
+        }
+      },
+      {
+        "id": "ans",
+        "part": "answerSlot",
+        "at": [
+          110,
+          108
+        ],
+        "params": {
+          "s": 24
+        }
+      },
+      {
+        "id": "label",
+        "part": "label",
+        "at": [
+          68,
+          170
+        ],
+        "params": {
+          "text": "數學 · style sample"
+        }
+      }
+    ]
+  },
+  "idle": [
+    {
+      "node": "s4",
+      "prop": "angle",
+      "amp": 10,
+      "hz": 0.5
+    },
+    {
+      "node": "s1",
+      "prop": "angle",
+      "amp": 10,
+      "hz": 0.5,
+      "phase": 1.5
+    }
+  ],
+  "control": {
+    "node": "s4",
+    "prop": "angle",
+    "min": -36,
+    "max": 36,
+    "label": "star s4 angle"
+  }
+}

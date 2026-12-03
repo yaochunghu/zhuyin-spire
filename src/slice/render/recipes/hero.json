@@ -1,0 +1,185 @@
+{
+  "id": "hero",
+  "title": "Hero (共鳴武者 look, line-built)",
+  "facing": "right",
+  "root": {
+    "id": "root",
+    "part": "shadow",
+    "params": {
+      "rx": 20,
+      "ry": 6
+    },
+    "children": [
+      {
+        "id": "legB",
+        "part": "leg",
+        "at": [
+          -4,
+          -34
+        ],
+        "angle": 14,
+        "z": 0,
+        "params": {
+          "len": 34
+        }
+      },
+      {
+        "id": "legF",
+        "part": "leg",
+        "at": [
+          4,
+          -34
+        ],
+        "angle": -16,
+        "z": 1,
+        "params": {
+          "len": 35
+        }
+      },
+      {
+        "id": "torso",
+        "part": "robe",
+        "at": [
+          0,
+          -34
+        ],
+        "z": 2,
+        "children": [
+          {
+            "id": "armB",
+            "part": "sleeve",
+            "at": [
+              -4,
+              -29
+            ],
+            "angle": -35,
+            "z": -1,
+            "children": [
+              {
+                "id": "foreB",
+                "part": "forearm",
+                "at": [
+                  0,
+                  14
+                ],
+                "angle": -95,
+                "children": [
+                  {
+                    "id": "fistB",
+                    "part": "fist",
+                    "at": [
+                      0,
+                      12
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "head",
+            "part": "head",
+            "at": [
+              1,
+              -45
+            ],
+            "z": 1,
+            "children": [
+              {
+                "id": "hair",
+                "part": "hairCap"
+              },
+              {
+                "id": "topknot",
+                "part": "topknot",
+                "at": [
+                  -4,
+                  -15
+                ],
+                "children": [
+                  {
+                    "id": "ribbon",
+                    "part": "ribbon",
+                    "at": [
+                      -2,
+                      2
+                    ],
+                    "params": {
+                      "color": "crimson"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "armF",
+            "part": "sleeve",
+            "at": [
+              5,
+              -29
+            ],
+            "angle": -55,
+            "z": 3,
+            "children": [
+              {
+                "id": "foreF",
+                "part": "forearm",
+                "at": [
+                  0,
+                  14
+                ],
+                "angle": -80,
+                "children": [
+                  {
+                    "id": "fistF",
+                    "part": "fist",
+                    "at": [
+                      0,
+                      12
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "idle": [
+    {
+      "node": "torso",
+      "prop": "y",
+      "amp": 0.8,
+      "hz": 0.45
+    },
+    {
+      "node": "head",
+      "prop": "angle",
+      "amp": 3,
+      "hz": 0.45,
+      "phase": 0.6
+    },
+    {
+      "node": "ribbon",
+      "prop": "angle",
+      "amp": 12,
+      "hz": 0.9
+    },
+    {
+      "node": "armF",
+      "prop": "angle",
+      "amp": 4,
+      "hz": 0.45,
+      "phase": 1.2
+    }
+  ],
+  "control": {
+    "node": "armF",
+    "prop": "angle",
+    "min": -150,
+    "max": 20,
+    "label": "armF angle (shoulder joint)"
+  }
+}
