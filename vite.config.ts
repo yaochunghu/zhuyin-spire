@@ -27,6 +27,17 @@ export default defineConfig(({ command, mode }) => ({
     // Audio clips are fetched with connect-src 'self', which blocks data: URLs,
     // so an MP3 must always stay a separate file however small it is.
     assetsInlineLimit: (filePath: string) => (filePath.endsWith('.mp3') ? false : undefined),
+    // voiceClips.ts resolves each clip URL through a lazy import (so the dev server serves
+    // only the clips that play). Keep all those one-line URL modules in a single chunk,
+    // otherwise the build emits one tiny JS file per clip and each first play costs an
+    // extra request.
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [{ name: 'voice-clip-urls', test: /src[\\/]assets[\\/]audio[\\/]voice[\\/]/ }],
+        },
+      },
+    },
   },
   base: command === 'build' || mode === 'production' ? '/zhuyin-spire/' : '/',
   plugins:
