@@ -7,7 +7,7 @@
     "params": {
       "w": 136,
       "h": 186,
-      "type": "skill"
+      "type": "card.skill.accent"
     },
     "children": [
       {
@@ -19,6 +19,7 @@
         ],
         "params": {
           "char": "1",
+          "color": "ink.onPrimary",
           "size": 15
         }
       },

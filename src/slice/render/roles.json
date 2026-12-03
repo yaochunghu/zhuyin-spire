@@ -1,0 +1,1671 @@
+{
+ "meta": {
+  "name": "注音之塔 VS-A01 role table",
+  "status": "v1 draft for Dev (VS-01 shell, VS-02 renderer)",
+  "owner": "Spire Art",
+  "date": "2026-12-03 Asia/Taipei",
+  "themes": [
+   "light",
+   "dark"
+  ],
+  "source": "Derived from art/style/locked/palette.json (LOCKED 2026-10-29). Light accents are darkened toward ink only as far as needed for 3:1; dark accents keep the locked colour.",
+  "targets": {
+   "text": 7.0,
+   "textFloor": 4.5,
+   "nonText": 3.0,
+   "promptBox": 14.0
+  },
+  "rules": [
+   "Glyphs/digits/symbols/HP numbers use role 'ink' (or ink.onPrimary) and are never filtered or pencilled.",
+   "Recipes and CSS reference roles by name; hex values appear only here.",
+   "Colour is never the only signal; each colour role with a 'cue' pairs with that shape/icon/text."
+  ]
+ },
+ "roles": [
+  {
+   "id": "ground",
+   "group": "surface",
+   "css": "--r-ground",
+   "light": "#f8f2e4",
+   "dark": "#160c22",
+   "use": "Room ground and page background, every slice screen.",
+   "measuredAgainst": "ink, inkSoft, line"
+  },
+  {
+   "id": "ground.tile",
+   "group": "surface",
+   "css": "--r-ground-tile",
+   "light": "#f7ecd4",
+   "dark": "#1e102b",
+   "use": "Alternate floor tile / quiet checker; decorative, carries no meaning.",
+   "measuredAgainst": "none (decorative)",
+   "decorative": true
+  },
+  {
+   "id": "panel",
+   "group": "surface",
+   "css": "--r-panel",
+   "light": "#fff7e5",
+   "dark": "#241331",
+   "use": "Title, cast panel body, modals, rest and reward panels.",
+   "measuredAgainst": "ink, inkSoft, line"
+  },
+  {
+   "id": "panel.raised",
+   "group": "surface",
+   "css": "--r-panel-raised",
+   "light": "#fffdf5",
+   "dark": "#382047",
+   "use": "HUD plate, secondary button face, answer area.",
+   "measuredAgainst": "ink, line"
+  },
+  {
+   "id": "card.paper",
+   "group": "surface",
+   "css": "--r-card-paper",
+   "light": "#fffaf0",
+   "dark": "#2f1a3d",
+   "use": "Card face base paper.",
+   "measuredAgainst": "ink, inkSoft, line"
+  },
+  {
+   "id": "prompt.box",
+   "group": "surface",
+   "css": "--r-prompt-box",
+   "light": "#ffffff",
+   "dark": "#0e0617",
+   "use": "Cast prompt box (the 注音 / math question); highest-contrast surface (ink on pure white is 13.6:1, the shipped ≈14:1).",
+   "measuredAgainst": "ink (spec: about 14:1)"
+  },
+  {
+   "id": "prompt.edge",
+   "group": "line",
+   "css": "--r-prompt-edge",
+   "light": "#3b2644",
+   "dark": "#cdb9d8",
+   "use": "Border of the prompt box and answer tokens (meaningful edge).",
+   "measuredAgainst": "ground, panel"
+  },
+  {
+   "id": "scrim",
+   "group": "surface",
+   "css": "--r-scrim",
+   "light": "#3b2644",
+   "dark": "#000000",
+   "use": "Dim layer behind modals.",
+   "measuredAgainst": "none (overlay)",
+   "alpha": {
+    "light": 0.45,
+    "dark": 0.6
+   },
+   "decorative": true
+  },
+  {
+   "id": "emoji.plate",
+   "group": "surface",
+   "css": "--r-emoji-plate",
+   "light": "#fffaf0",
+   "dark": "#f6e4c0",
+   "use": "Light plate under picture-word emoji so they stay legible in dark.",
+   "measuredAgainst": "emoji.plateEdge, ground",
+   "derivedFrom": "paper"
+  },
+  {
+   "id": "emoji.plateEdge",
+   "group": "line",
+   "css": "--r-emoji-plateEdge",
+   "light": "#3b2644",
+   "dark": "#e9dccb",
+   "use": "Edge of the emoji plate.",
+   "measuredAgainst": "ground, panel"
+  },
+  {
+   "id": "end.wash",
+   "group": "surface",
+   "css": "--r-end-wash",
+   "light": "#efe6f2",
+   "dark": "#2a1838",
+   "use": "Gentle wash behind the end screen (faint ending). Soft, no red, no flash.",
+   "measuredAgainst": "ink"
+  },
+  {
+   "id": "sticker.fill",
+   "group": "surface",
+   "css": "--r-sticker-fill",
+   "light": "#fff0c4",
+   "dark": "#573b48",
+   "use": "今天的音 sticker slot fill.",
+   "measuredAgainst": "ink"
+  },
+  {
+   "id": "sticker.edge",
+   "group": "line",
+   "css": "--r-sticker-edge",
+   "light": "#a4823d",
+   "dark": "#e4b84c",
+   "use": "Sticker slot edge.",
+   "measuredAgainst": "ground",
+   "derivedFrom": "brass"
+  },
+  {
+   "id": "ink",
+   "group": "ink",
+   "css": "--r-ink",
+   "light": "#3b2644",
+   "dark": "#fff7e5",
+   "use": "All text: 注音, digits, + − =, HP/damage numbers, labels. Never filtered, never pencilled.",
+   "measuredAgainst": "every surface"
+  },
+  {
+   "id": "ink.soft",
+   "group": "ink",
+   "css": "--r-ink-soft",
+   "light": "#4b3a56",
+   "dark": "#e3d3df",
+   "use": "Secondary text (small labels, hints). Still measured to 7:1.",
+   "measuredAgainst": "ground, panel, card.paper"
+  },
+  {
+   "id": "ink.onPrimary",
+   "group": "ink",
+   "css": "--r-ink-onPrimary",
+   "light": "#3b2644",
+   "dark": "#22112e",
+   "use": "Dark ink for text/icons on light-toned fills: primary (brass) button, 'current' map node, emoji plate.",
+   "measuredAgainst": "button.primary.face, node.current.fill"
+  },
+  {
+   "id": "line",
+   "group": "line",
+   "css": "--r-line",
+   "light": "#3b2644",
+   "dark": "#e9dccb",
+   "use": "Pencil / outline stroke for bodies, frames, ground (the 'pencil' target). Weight 1.0–1.6.",
+   "measuredAgainst": "ground, card.paper, panel"
+  },
+  {
+   "id": "line.faint",
+   "group": "line",
+   "css": "--r-line-faint",
+   "light": "#7d6c88",
+   "dark": "#a592b3",
+   "use": "Quiet rule lines (card text lines, tile edges). Kept ≥3:1 so they never vanish.",
+   "measuredAgainst": "card.paper, ground"
+  },
+  {
+   "id": "shadow",
+   "group": "fx",
+   "css": "--r-shadow",
+   "light": "#3b2644",
+   "dark": "#000000",
+   "use": "Contact shadow under figures.",
+   "measuredAgainst": "none (decorative)",
+   "alpha": {
+    "light": 0.1,
+    "dark": 0.45
+   },
+   "decorative": true
+  },
+  {
+   "id": "button.primary.face",
+   "group": "button",
+   "css": "--r-button-primary-face",
+   "light": "#ffe494",
+   "dark": "#e4b84c",
+   "use": "Primary answer / start button face (≥64 px).",
+   "measuredAgainst": "ink.onPrimary"
+  },
+  {
+   "id": "button.primary.edge",
+   "group": "button",
+   "css": "--r-button-primary-edge",
+   "light": "#3b2644",
+   "dark": "#ffe494",
+   "use": "Primary button border (meaningful edge).",
+   "measuredAgainst": "ground, panel"
+  },
+  {
+   "id": "button.face",
+   "group": "button",
+   "css": "--r-button-face",
+   "light": "#fffdf5",
+   "dark": "#382047",
+   "use": "Secondary button and token face (≥48 px).",
+   "measuredAgainst": "ink"
+  },
+  {
+   "id": "button.edge",
+   "group": "button",
+   "css": "--r-button-edge",
+   "light": "#3b2644",
+   "dark": "#cdb9d8",
+   "use": "Secondary button / token border.",
+   "measuredAgainst": "ground, panel"
+  },
+  {
+   "id": "card.attack.accent",
+   "group": "card",
+   "css": "--r-card-attack-accent",
+   "light": "#d06062",
+   "dark": "#d86465",
+   "use": "Card-type frame edge, type badge, cost-bead rim (attack).",
+   "measuredAgainst": "ground, card.paper",
+   "cue": "Type word 攻擊 and a spike-corner frame notch (proposed for VS-A02)",
+   "derivedFrom": "#d86465"
+  },
+  {
+   "id": "card.attack.plate",
+   "group": "card",
+   "css": "--r-card-attack-plate",
+   "light": "#edb9ba",
+   "dark": "#7b3b4f",
+   "use": "Offset plate under the card (the demo's thin 3D edge, attack). Decorative.",
+   "measuredAgainst": "none (decorative)",
+   "decorative": true,
+   "derivedFrom": "#d86465"
+  },
+  {
+   "id": "card.attack.tint",
+   "group": "card",
+   "css": "--r-card-attack-tint",
+   "light": "#fae9e9",
+   "dark": "#512945",
+   "use": "Card-type inner face tint (attack).",
+   "measuredAgainst": "ink",
+   "derivedFrom": "#d86465"
+  },
+  {
+   "id": "card.block.accent",
+   "group": "card",
+   "css": "--r-card-block-accent",
+   "light": "#467297",
+   "dark": "#86b1cc",
+   "use": "Card-type frame edge, type badge, cost-bead rim (block).",
+   "measuredAgainst": "ground, card.paper",
+   "cue": "Type word 防禦 and a shield-shaped cost bead (proposed for VS-A02)",
+   "derivedFrom": "#5796c2"
+  },
+  {
+   "id": "card.block.plate",
+   "group": "card",
+   "css": "--r-card-block-plate",
+   "light": "#b3d0e4",
+   "dark": "#415279",
+   "use": "Offset plate under the card (the demo's thin 3D edge, block). Decorative.",
+   "measuredAgainst": "none (decorative)",
+   "decorative": true,
+   "derivedFrom": "#5796c2"
+  },
+  {
+   "id": "card.block.tint",
+   "group": "card",
+   "css": "--r-card-block-tint",
+   "light": "#e7f0f6",
+   "dark": "#373358",
+   "use": "Card-type inner face tint (block).",
+   "measuredAgainst": "ink",
+   "derivedFrom": "#5796c2"
+  },
+  {
+   "id": "card.skill.accent",
+   "group": "card",
+   "css": "--r-card-skill-accent",
+   "light": "#3e7058",
+   "dark": "#8dc19d",
+   "use": "Card-type frame edge, type badge, cost-bead rim (skill).",
+   "measuredAgainst": "ground, card.paper",
+   "cue": "Type word 技能 and a round-corner frame (proposed for VS-A02)",
+   "derivedFrom": "#55a679"
+  },
+  {
+   "id": "card.skill.plate",
+   "group": "card",
+   "css": "--r-card-skill-plate",
+   "light": "#b2d7c3",
+   "dark": "#405958",
+   "use": "Offset plate under the card (the demo's thin 3D edge, skill). Decorative.",
+   "measuredAgainst": "none (decorative)",
+   "decorative": true,
+   "derivedFrom": "#55a679"
+  },
+  {
+   "id": "card.skill.tint",
+   "group": "card",
+   "css": "--r-card-skill-tint",
+   "light": "#e7f3ec",
+   "dark": "#373649",
+   "use": "Card-type inner face tint (skill).",
+   "measuredAgainst": "ink",
+   "derivedFrom": "#55a679"
+  },
+  {
+   "id": "card.power.accent",
+   "group": "card",
+   "css": "--r-card-power-accent",
+   "light": "#8f68ab",
+   "dark": "#b892cd",
+   "use": "Card-type frame edge, type badge, cost-bead rim (power).",
+   "measuredAgainst": "ground, card.paper",
+   "cue": "Type word 能力 and a double-line frame (proposed for VS-A02)",
+   "derivedFrom": "#a77ac7"
+  },
+  {
+   "id": "card.power.plate",
+   "group": "card",
+   "css": "--r-card-power-plate",
+   "light": "#d7c3e6",
+   "dark": "#65457b",
+   "use": "Offset plate under the card (the demo's thin 3D edge, power). Decorative.",
+   "measuredAgainst": "none (decorative)",
+   "decorative": true,
+   "derivedFrom": "#a77ac7"
+  },
+  {
+   "id": "card.power.tint",
+   "group": "card",
+   "css": "--r-card-power-tint",
+   "light": "#f3ecf7",
+   "dark": "#472d59",
+   "use": "Card-type inner face tint (power).",
+   "measuredAgainst": "ink",
+   "derivedFrom": "#a77ac7"
+  },
+  {
+   "id": "intent.attack.fill",
+   "group": "intent",
+   "css": "--r-intent-attack-fill",
+   "light": "#f4d4d4",
+   "dark": "#5a2b41",
+   "use": "Intent chip fill (attack); number and icon in ink.",
+   "measuredAgainst": "ink",
+   "cue": "Icon: single slash mark + number (proposed for VS-A05)",
+   "derivedFrom": "#d86465"
+  },
+  {
+   "id": "intent.attack.edge",
+   "group": "intent",
+   "css": "--r-intent-attack-edge",
+   "light": "#d86465",
+   "dark": "#d86465",
+   "use": "Intent chip outline (attack).",
+   "measuredAgainst": "ground, panel",
+   "derivedFrom": "#d86465"
+  },
+  {
+   "id": "intent.block.fill",
+   "group": "intent",
+   "css": "--r-intent-block-fill",
+   "light": "#d8ebf3",
+   "dark": "#3c4562",
+   "use": "Intent chip fill (block); number and icon in ink.",
+   "measuredAgainst": "ink",
+   "cue": "Icon: shield + number (proposed for VS-A05)",
+   "derivedFrom": "#75b9d4"
+  },
+  {
+   "id": "intent.block.edge",
+   "group": "intent",
+   "css": "--r-intent-block-edge",
+   "light": "#5e8fa8",
+   "dark": "#75b9d4",
+   "use": "Intent chip outline (block).",
+   "measuredAgainst": "ground, panel",
+   "derivedFrom": "#75b9d4"
+  },
+  {
+   "id": "intent.multiHit.fill",
+   "group": "intent",
+   "css": "--r-intent-multiHit-fill",
+   "light": "#f7ebcd",
+   "dark": "#5e4439",
+   "use": "Intent chip fill (multi-hit); number and icon in ink.",
+   "measuredAgainst": "ink",
+   "cue": "Icon: three small slashes + 'x' count (proposed for VS-A05)",
+   "derivedFrom": "#e4b84c"
+  },
+  {
+   "id": "intent.multiHit.edge",
+   "group": "intent",
+   "css": "--r-intent-multiHit-edge",
+   "light": "#a4823d",
+   "dark": "#e4b84c",
+   "use": "Intent chip outline (multi-hit).",
+   "measuredAgainst": "ground, panel",
+   "derivedFrom": "#e4b84c"
+  },
+  {
+   "id": "intent.heavy.fill",
+   "group": "intent",
+   "css": "--r-intent-heavy-fill",
+   "light": "#ddcac7",
+   "dark": "#412133",
+   "use": "Intent chip fill (heavy hit); number and icon in ink.",
+   "measuredAgainst": "ink",
+   "cue": "Icon: large hammer-fist + big number, chip is wider (proposed for VS-A05)",
+   "derivedFrom": "#854337"
+  },
+  {
+   "id": "intent.heavy.edge",
+   "group": "intent",
+   "css": "--r-intent-heavy-edge",
+   "light": "#854337",
+   "dark": "#955a4e",
+   "use": "Intent chip outline (heavy hit).",
+   "measuredAgainst": "ground, panel",
+   "derivedFrom": "#854337"
+  },
+  {
+   "id": "intent.summon.fill",
+   "group": "intent",
+   "css": "--r-intent-summon-fill",
+   "light": "#e6daef",
+   "dark": "#4b325e",
+   "use": "Intent chip fill (summon); number and icon in ink.",
+   "measuredAgainst": "ink",
+   "cue": "Icon: plus-sign swirl, no number (proposed for VS-A05)",
+   "derivedFrom": "#a77ac7"
+  },
+  {
+   "id": "intent.summon.edge",
+   "group": "intent",
+   "css": "--r-intent-summon-edge",
+   "light": "#a176c0",
+   "dark": "#a77ac7",
+   "use": "Intent chip outline (summon).",
+   "measuredAgainst": "ground, panel",
+   "derivedFrom": "#a77ac7"
+  },
+  {
+   "id": "hero.accent",
+   "group": "hero",
+   "css": "--r-hero-accent",
+   "light": "#c0392b",
+   "dark": "#e0584a",
+   "use": "Single 共鳴武者 accent (ribbon, trim). Used on the hero only; never on attack UI.",
+   "measuredAgainst": "ground, panel",
+   "cue": "Role rule: only 共鳴武者 recipes name this role",
+   "derivedFrom": "#c0392b"
+  },
+  {
+   "id": "ryuu.beadBlue",
+   "group": "hero",
+   "css": "--r-ryuu-beadBlue",
+   "light": "#0072B2",
+   "dark": "#0876b4",
+   "use": "琉 abacus beads, first five (stage 2).",
+   "measuredAgainst": "ground, panel",
+   "cue": "Beads sit in two rows of five, so count, not colour, is the signal",
+   "derivedFrom": "#0072B2",
+   "stage2": true
+  },
+  {
+   "id": "ryuu.beadOrange",
+   "group": "hero",
+   "css": "--r-ryuu-beadOrange",
+   "light": "#b67d06",
+   "dark": "#E69F00",
+   "use": "琉 abacus beads, second five (stage 2).",
+   "measuredAgainst": "ground, panel",
+   "cue": "Beads sit in two rows of five, so count, not colour, is the signal",
+   "derivedFrom": "#E69F00",
+   "stage2": true
+  },
+  {
+   "id": "figure.face",
+   "group": "figure",
+   "css": "--r-figure-face",
+   "light": "#fffaf0",
+   "dark": "#f1e3cf",
+   "use": "Hero/monster face fill.",
+   "measuredAgainst": "line.onFigure, ground",
+   "cue": "Eyes + smile are drawn parts, not colour",
+   "derivedFrom": "demo face #fffaf0"
+  },
+  {
+   "id": "figure.cloth",
+   "group": "figure",
+   "css": "--r-figure-cloth",
+   "light": "#fbf3e2",
+   "dark": "#eadbbf",
+   "use": "共鳴武者 gi / robe fill (cream; the crimson accent is hero.accent).",
+   "measuredAgainst": "line.onFigure, ground",
+   "derivedFrom": "demo cream #fbf3e2 / paper #f6e4c0"
+  },
+  {
+   "id": "figure.eyeWhite",
+   "group": "figure",
+   "css": "--r-figure-eyeWhite",
+   "light": "#ffffff",
+   "dark": "#f7f1e6",
+   "use": "Eye white.",
+   "measuredAgainst": "line.onFigure",
+   "derivedFrom": "demo #ffffff"
+  },
+  {
+   "id": "figure.garden",
+   "group": "figure",
+   "css": "--r-figure-garden",
+   "light": "#cae6d6",
+   "dark": "#b2dbc3",
+   "use": "Act I (魔法花園) monster body tint (軟軟史萊姆 and kin).",
+   "measuredAgainst": "line.onFigure, ground",
+   "derivedFrom": "#73be92"
+  },
+  {
+   "id": "figure.hair",
+   "group": "figure",
+   "css": "--r-figure-hair",
+   "light": "#3b2644",
+   "dark": "#8f739f",
+   "use": "Hair, topknot, pupils. Lightened in dark so it still separates from the ground.",
+   "measuredAgainst": "ground, figure.face",
+   "derivedFrom": "#3b2644"
+  },
+  {
+   "id": "line.onFigure",
+   "group": "line",
+   "css": "--r-line-onFigure",
+   "light": "#3b2644",
+   "dark": "#3b2644",
+   "use": "Strokes and details drawn over a figure.* fill (outline, wrap line, mouth). Dark ink in BOTH themes.",
+   "measuredAgainst": "figure.* fills (7:1), ground in light (3:1)"
+  },
+  {
+   "id": "node.done.fill",
+   "group": "node",
+   "css": "--r-node-done-fill",
+   "light": "#c1e7d6",
+   "dark": "#3d4a54",
+   "use": "Map node fill, state 'done'.",
+   "measuredAgainst": "ink.onPrimary (current) / ink (others)",
+   "cue": "Filled round node + check mark (spec: shape + icon, not colour alone)"
+  },
+  {
+   "id": "node.done.edge",
+   "group": "node",
+   "css": "--r-node-done-edge",
+   "light": "#44695e",
+   "dark": "#76caa4",
+   "use": "Map node outline, state 'done'.",
+   "measuredAgainst": "ground, own fill"
+  },
+  {
+   "id": "node.current.fill",
+   "group": "node",
+   "css": "--r-node-current-fill",
+   "light": "#ffe494",
+   "dark": "#e4b84c",
+   "use": "Map node fill, state 'current'.",
+   "measuredAgainst": "ink.onPrimary (current) / ink (others)",
+   "cue": "Larger node with ring and hero pin (no pulse) (spec: shape + icon, not colour alone)"
+  },
+  {
+   "id": "node.current.edge",
+   "group": "node",
+   "css": "--r-node-current-edge",
+   "light": "#3b2644",
+   "dark": "#ffe494",
+   "use": "Map node outline, state 'current'.",
+   "measuredAgainst": "ground, own fill"
+  },
+  {
+   "id": "node.next.fill",
+   "group": "node",
+   "css": "--r-node-next-fill",
+   "light": "#fffdf5",
+   "dark": "#382047",
+   "use": "Map node fill, state 'next'.",
+   "measuredAgainst": "ink.onPrimary (current) / ink (others)",
+   "cue": "Open outline node, no icon fill (spec: shape + icon, not colour alone)"
+  },
+  {
+   "id": "node.next.edge",
+   "group": "node",
+   "css": "--r-node-next-edge",
+   "light": "#3b2644",
+   "dark": "#fff7e5",
+   "use": "Map node outline, state 'next'.",
+   "measuredAgainst": "ground, own fill"
+  },
+  {
+   "id": "node.locked.fill",
+   "group": "node",
+   "css": "--r-node-locked-fill",
+   "light": "#e5ded4",
+   "dark": "#22132f",
+   "use": "Map node fill, state 'locked'.",
+   "measuredAgainst": "ink.onPrimary (current) / ink (others)",
+   "cue": "Dashed outline + lock icon (spec: shape + icon, not colour alone)"
+  },
+  {
+   "id": "node.locked.edge",
+   "group": "node",
+   "css": "--r-node-locked-edge",
+   "light": "#6d5a78",
+   "dark": "#a592b3",
+   "use": "Map node outline, state 'locked'.",
+   "measuredAgainst": "ground, own fill"
+  },
+  {
+   "id": "hud.hp",
+   "group": "hud",
+   "css": "--r-hud-hp",
+   "light": "#d56667",
+   "dark": "#e86f6f",
+   "use": "HP bead fill; the number beside it is ink text.",
+   "measuredAgainst": "ground, panel",
+   "cue": "Heart shape + number (proposed)",
+   "derivedFrom": "#e86f6f"
+  },
+  {
+   "id": "hud.block",
+   "group": "hud",
+   "css": "--r-hud-block",
+   "light": "#5e8fa8",
+   "dark": "#75b9d4",
+   "use": "Block bead fill; the number beside it is ink text.",
+   "measuredAgainst": "ground, panel",
+   "cue": "Shield shape + number (proposed)",
+   "derivedFrom": "#75b9d4"
+  },
+  {
+   "id": "hud.energy",
+   "group": "hud",
+   "css": "--r-hud-energy",
+   "light": "#5a937c",
+   "dark": "#76caa4",
+   "use": "Energy bead fill; the number beside it is ink text.",
+   "measuredAgainst": "ground, panel",
+   "cue": "Bolt shape + number (proposed)",
+   "derivedFrom": "#76caa4"
+  },
+  {
+   "id": "hud.rim",
+   "group": "hud",
+   "css": "--r-hud-rim",
+   "light": "#a4823d",
+   "dark": "#e4b84c",
+   "use": "Rim around HUD beads.",
+   "measuredAgainst": "ground, panel",
+   "derivedFrom": "#e4b84c"
+  },
+  {
+   "id": "focus.ring",
+   "group": "focus",
+   "css": "--r-focus-ring",
+   "light": "#1d4f86",
+   "dark": "#ffe494",
+   "use": "Keyboard focus, OUTER stroke (2 px), drawn 2 px outside the element so it sits on ground/panel.",
+   "measuredAgainst": "ground, panel, card.paper, button.face",
+   "cue": "Two-tone ring (outer + inner stroke) with a 2 px gap: a shape as well as a colour"
+  },
+  {
+   "id": "focus.inner",
+   "group": "focus",
+   "css": "--r-focus-inner",
+   "light": "#fff7e5",
+   "dark": "#22112e",
+   "use": "Keyboard focus, INNER stroke (2 px), touching the outer one. Carries 3:1 where the outer stroke blends into a same-toned fill (brass button, 'current' node, tinted cards, chips).",
+   "measuredAgainst": "primary button, current node, card tints, intent fills"
+  },
+  {
+   "id": "feedback.right",
+   "group": "fx",
+   "css": "--r-feedback-right",
+   "light": "#5a937c",
+   "dark": "#76caa4",
+   "use": "Right-answer sparkle / tick (gentle).",
+   "measuredAgainst": "ground, panel",
+   "cue": "Sparkle + tick mark + spoken word",
+   "derivedFrom": "#76caa4"
+  },
+  {
+   "id": "feedback.wrong",
+   "group": "fx",
+   "css": "--r-feedback-wrong",
+   "light": "#8a5a14",
+   "dark": "#e4b84c",
+   "use": "Wrong-answer 'look again' tint (warm amber, never red; gentle).",
+   "measuredAgainst": "ground, panel",
+   "cue": "Shows the right answer in text; no cross mark, no shake"
+  },
+  {
+   "id": "fx.glow",
+   "group": "fx",
+   "css": "--r-fx-glow",
+   "light": "#a4823d",
+   "dark": "#ffe494",
+   "use": "Lantern / campfire glow, sparkle.",
+   "measuredAgainst": "ground (non-text, decorative)",
+   "decorative": true
+  },
+  {
+   "id": "act.garden",
+   "group": "fx",
+   "css": "--r-act-garden",
+   "light": "#5c9375",
+   "dark": "#73be92",
+   "use": "Act I (魔法花園) accent in room ground details.",
+   "measuredAgainst": "ground",
+   "derivedFrom": "#73be92"
+  }
+ ],
+ "pairs": [
+  {
+   "fg": "ink",
+   "bg": "ground",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink",
+   "bg": "panel",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink",
+   "bg": "panel.raised",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink",
+   "bg": "card.paper",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink",
+   "bg": "button.face",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink",
+   "bg": "end.wash",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink",
+   "bg": "sticker.fill",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink",
+   "bg": "card.attack.tint",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink",
+   "bg": "card.block.tint",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink",
+   "bg": "card.skill.tint",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink",
+   "bg": "card.power.tint",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink",
+   "bg": "intent.attack.fill",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink",
+   "bg": "intent.block.fill",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink",
+   "bg": "intent.multiHit.fill",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink",
+   "bg": "intent.heavy.fill",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink",
+   "bg": "intent.summon.fill",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink",
+   "bg": "node.done.fill",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink",
+   "bg": "node.next.fill",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink",
+   "bg": "node.locked.fill",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink",
+   "bg": "prompt.box",
+   "kind": "prompt",
+   "min": 13.5,
+   "note": "Spec §2: prompt boxes about 14:1 (ink #3b2644 on pure white tops out at 13.58)"
+  },
+  {
+   "fg": "ink.soft",
+   "bg": "ground",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink.soft",
+   "bg": "panel",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink.soft",
+   "bg": "panel.raised",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink.soft",
+   "bg": "card.paper",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink.soft",
+   "bg": "node.locked.fill",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink.onPrimary",
+   "bg": "button.primary.face",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink.onPrimary",
+   "bg": "node.current.fill",
+   "kind": "text",
+   "min": 7.0
+  },
+  {
+   "fg": "ink.onPrimary",
+   "bg": "emoji.plate",
+   "kind": "text",
+   "min": 7.0,
+   "note": "caption text on the emoji plate uses ink.onPrimary (dark ink in both themes)"
+  },
+  {
+   "fg": "line",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "line",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "prompt.edge",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "prompt.edge",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "button.edge",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "button.edge",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "button.primary.edge",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "button.primary.edge",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "emoji.plateEdge",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "emoji.plateEdge",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "line",
+   "bg": "card.paper",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "line",
+   "bg": "panel.raised",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "line",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0,
+   "note": "pencil first pass at alpha 0.95",
+   "alpha": 0.95
+  },
+  {
+   "fg": "line",
+   "bg": "ground",
+   "kind": "info",
+   "min": 0.0,
+   "note": "pencil second pass at alpha 0.5 (decorative double stroke; the first pass carries the 3:1)",
+   "alpha": 0.5
+  },
+  {
+   "fg": "line.faint",
+   "bg": "card.paper",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "line.faint",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "sticker.edge",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "sticker.edge",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "hud.hp",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "hud.hp",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "hud.hp",
+   "bg": "panel.raised",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "hud.block",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "hud.block",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "hud.block",
+   "bg": "panel.raised",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "hud.energy",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "hud.energy",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "hud.energy",
+   "bg": "panel.raised",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "hud.rim",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "hud.rim",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "hud.rim",
+   "bg": "panel.raised",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "card.attack.accent",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "card.attack.accent",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "card.attack.accent",
+   "bg": "card.paper",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "card.attack.accent",
+   "bg": "card.attack.tint",
+   "kind": "nonText",
+   "min": 3.0,
+   "note": "frame edge against its own tint"
+  },
+  {
+   "fg": "card.block.accent",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "card.block.accent",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "card.block.accent",
+   "bg": "card.paper",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "card.block.accent",
+   "bg": "card.block.tint",
+   "kind": "nonText",
+   "min": 3.0,
+   "note": "frame edge against its own tint"
+  },
+  {
+   "fg": "card.skill.accent",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "card.skill.accent",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "card.skill.accent",
+   "bg": "card.paper",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "card.skill.accent",
+   "bg": "card.skill.tint",
+   "kind": "nonText",
+   "min": 3.0,
+   "note": "frame edge against its own tint"
+  },
+  {
+   "fg": "card.power.accent",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "card.power.accent",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "card.power.accent",
+   "bg": "card.paper",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "card.power.accent",
+   "bg": "card.power.tint",
+   "kind": "nonText",
+   "min": 3.0,
+   "note": "frame edge against its own tint"
+  },
+  {
+   "fg": "intent.attack.edge",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "intent.attack.edge",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "intent.block.edge",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "intent.block.edge",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "intent.multiHit.edge",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "intent.multiHit.edge",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "intent.heavy.edge",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "intent.heavy.edge",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "intent.summon.edge",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "intent.summon.edge",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "hero.accent",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "hero.accent",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "hero.accent",
+   "bg": "card.paper",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "ryuu.beadBlue",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "ryuu.beadBlue",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "ryuu.beadBlue",
+   "bg": "card.paper",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "ryuu.beadOrange",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "ryuu.beadOrange",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "ryuu.beadOrange",
+   "bg": "card.paper",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "node.done.edge",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "node.done.edge",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "node.current.edge",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "node.current.edge",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "node.current.fill",
+   "bg": "ground",
+   "kind": "info",
+   "min": 0.0,
+   "note": "fill alone vs ground (reported; edge carries the 3:1)"
+  },
+  {
+   "fg": "node.next.edge",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "node.next.edge",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "node.locked.edge",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "node.locked.edge",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "feedback.right",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "feedback.right",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "feedback.wrong",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "feedback.wrong",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "act.garden",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "act.garden",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "fx.glow",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "fx.glow",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "line.onFigure",
+   "bg": "figure.face",
+   "kind": "nonText",
+   "min": 7.0,
+   "note": "detail lines on figure fills"
+  },
+  {
+   "fg": "figure.face",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0,
+   "themes": [
+    "dark"
+   ],
+   "note": "silhouette carried by the fill in dark"
+  },
+  {
+   "fg": "line.onFigure",
+   "bg": "figure.cloth",
+   "kind": "nonText",
+   "min": 7.0,
+   "note": "detail lines on figure fills"
+  },
+  {
+   "fg": "figure.cloth",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0,
+   "themes": [
+    "dark"
+   ],
+   "note": "silhouette carried by the fill in dark"
+  },
+  {
+   "fg": "line.onFigure",
+   "bg": "figure.eyeWhite",
+   "kind": "nonText",
+   "min": 7.0,
+   "note": "detail lines on figure fills"
+  },
+  {
+   "fg": "figure.eyeWhite",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0,
+   "themes": [
+    "dark"
+   ],
+   "note": "silhouette carried by the fill in dark"
+  },
+  {
+   "fg": "line.onFigure",
+   "bg": "figure.garden",
+   "kind": "nonText",
+   "min": 7.0,
+   "note": "detail lines on figure fills"
+  },
+  {
+   "fg": "figure.garden",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0,
+   "themes": [
+    "dark"
+   ],
+   "note": "silhouette carried by the fill in dark"
+  },
+  {
+   "fg": "line.onFigure",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0,
+   "themes": [
+    "light"
+   ],
+   "note": "silhouette carried by the outline in light"
+  },
+  {
+   "fg": "figure.hair",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "figure.hair",
+   "bg": "figure.face",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "focus.ring",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "focus.ring",
+   "bg": "panel",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "focus.ring",
+   "bg": "panel.raised",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "focus.ring",
+   "bg": "card.paper",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "focus.ring",
+   "bg": "button.face",
+   "kind": "nonText",
+   "min": 3.0
+  },
+  {
+   "fg": "focus.ring",
+   "bg": "button.primary.face",
+   "kind": "nonText",
+   "min": 3.0,
+   "alt": "focus.inner",
+   "note": "best of outer ring / inner stroke"
+  },
+  {
+   "fg": "focus.ring",
+   "bg": "card.attack.tint",
+   "kind": "nonText",
+   "min": 3.0,
+   "alt": "focus.inner",
+   "note": "best of outer ring / inner stroke"
+  },
+  {
+   "fg": "focus.ring",
+   "bg": "card.block.tint",
+   "kind": "nonText",
+   "min": 3.0,
+   "alt": "focus.inner",
+   "note": "best of outer ring / inner stroke"
+  },
+  {
+   "fg": "focus.ring",
+   "bg": "card.skill.tint",
+   "kind": "nonText",
+   "min": 3.0,
+   "alt": "focus.inner",
+   "note": "best of outer ring / inner stroke"
+  },
+  {
+   "fg": "focus.ring",
+   "bg": "card.power.tint",
+   "kind": "nonText",
+   "min": 3.0,
+   "alt": "focus.inner",
+   "note": "best of outer ring / inner stroke"
+  },
+  {
+   "fg": "focus.ring",
+   "bg": "intent.attack.fill",
+   "kind": "nonText",
+   "min": 3.0,
+   "alt": "focus.inner",
+   "note": "best of outer ring / inner stroke"
+  },
+  {
+   "fg": "focus.ring",
+   "bg": "intent.block.fill",
+   "kind": "nonText",
+   "min": 3.0,
+   "alt": "focus.inner",
+   "note": "best of outer ring / inner stroke"
+  },
+  {
+   "fg": "focus.ring",
+   "bg": "intent.multiHit.fill",
+   "kind": "nonText",
+   "min": 3.0,
+   "alt": "focus.inner",
+   "note": "best of outer ring / inner stroke"
+  },
+  {
+   "fg": "focus.ring",
+   "bg": "intent.heavy.fill",
+   "kind": "nonText",
+   "min": 3.0,
+   "alt": "focus.inner",
+   "note": "best of outer ring / inner stroke"
+  },
+  {
+   "fg": "focus.ring",
+   "bg": "intent.summon.fill",
+   "kind": "nonText",
+   "min": 3.0,
+   "alt": "focus.inner",
+   "note": "best of outer ring / inner stroke"
+  },
+  {
+   "fg": "focus.ring",
+   "bg": "node.done.fill",
+   "kind": "nonText",
+   "min": 3.0,
+   "alt": "focus.inner",
+   "note": "best of outer ring / inner stroke"
+  },
+  {
+   "fg": "focus.ring",
+   "bg": "node.current.fill",
+   "kind": "nonText",
+   "min": 3.0,
+   "alt": "focus.inner",
+   "note": "best of outer ring / inner stroke"
+  },
+  {
+   "fg": "focus.ring",
+   "bg": "node.next.fill",
+   "kind": "nonText",
+   "min": 3.0,
+   "alt": "focus.inner",
+   "note": "best of outer ring / inner stroke"
+  },
+  {
+   "fg": "focus.ring",
+   "bg": "node.locked.fill",
+   "kind": "nonText",
+   "min": 3.0,
+   "alt": "focus.inner",
+   "note": "best of outer ring / inner stroke"
+  }
+ ],
+ "distinct": [
+  {
+   "a": "hero.accent",
+   "b": "card.attack.accent",
+   "min_deltaE": 12.0,
+   "note": "palette rule: crimson must read apart from attack coral (CIE76 dE; text/shape also separate them)"
+  },
+  {
+   "a": "hero.accent",
+   "b": "intent.attack.edge",
+   "min_deltaE": 12.0
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-import { C, col } from './theme';
+import { col } from './theme';
 import type { PencilMode } from './pencil';
 type Point = [number, number];
 type Options = { fill?: string | null; fillAlpha?: number; w?: number; color?: string; closed?: boolean; alpha?: number };
@@ -9,7 +9,7 @@ export class Pen {
  constructor(private g: SVGGElement, seed: string | number, private mode: PencilMode = 'on', tick = 0) { this.r=rng((typeof seed === 'string' ? hash(seed) : seed)+tick*7919); }
  private j(a: number): number { return (this.r()*2-1)*a; }
  private pathElement(d: string, attrs: Record<string,string | number>): void { const e=document.createElementNS('http://www.w3.org/2000/svg','path'); e.setAttribute('d',d); for(const [k,v] of Object.entries(attrs)) e.setAttribute(k,String(v)); this.g.append(e); }
- shape(pts: Point[], {fill=null,fillAlpha=1,w=1.6,color=C.ink,closed=true,alpha=1}: Options = {}): this {
+ shape(pts: Point[], {fill=null,fillAlpha=1,w=1.6,color="line",closed=true,alpha=1}: Options = {}): this {
   if (!pts.length) return this;
   if(fill) { const o=this.mode==='off'?[0,0]:[this.j(.9),this.j(.9)]; this.pathElement(pts.map((p,i)=>`${i?'L':'M'}${p[0]+o[0]} ${p[1]+o[1]}`).join(' ')+' Z',{fill:col(fill),'fill-opacity':fillAlpha,stroke:'none'}); }
   if(!w) return this;
