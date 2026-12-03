@@ -39,16 +39,17 @@ const LEAVE_REUSERS = [
 
 describe('voice-line registry', () => {
   it('resolves every key to a clip file that exists', async () => {
-    for (const [key, [, file, text]] of entries) {
+    await Promise.all(entries.map(async ([key, [, file, text]]) => {
       expect(existsSync(join(VOICE_DIR, file)), key).toBe(true);
       expect(text.length, key).toBeGreaterThan(0);
       const resolved = resolveVoiceLine(key);
       const url = await resolved?.loadUrl();
       expect(url, key).toBeTruthy();
       expect(url).toMatch(/\.mp3$/u);
-    }
+    }));
     expect(resolveVoiceLine('no.such.line')).toBeNull();
-  });
+  // Vite transforms many lazy URL imports; allow headroom on busy CI machines.
+  }, 30_000);
 
   it('ships every clip file it has, and nothing else', () => {
     const referenced = new Set(entries.map(([, [, file]]) => file));

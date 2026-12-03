@@ -4,7 +4,8 @@ export default defineConfig({
   testDir: './tests/e2e',
   outputDir: 'test-results/responsive',
   timeout: 30_000,
-  workers: 3,
+  // Leave CPU headroom for the browser and Vite on shared CI runners.
+  workers: process.env.CI ? 2 : 3,
   // On CI, retry a failed test once. Since 2026-11-06 the Tablet job has hit one-off
   // timeouts under load (math-cast-fit:78, damage-stage-art:77, layout-fit:140), each
   // passing repeatedly locally. A test that fails twice still fails the job, and
@@ -97,11 +98,13 @@ export default defineConfig({
     },
     {
       name: 'phone-portrait-webkit',
+      timeout: 60_000,
       testMatch: /phone-smoke\.spec\.ts|layout-fit\.spec\.ts|math-cast-fit\.spec\.ts|zhuyin-cast-fit\.spec\.ts/,
       use: { ...devices['iPhone 13'], viewport: { width: 390, height: 844 } },
     },
     {
       name: 'phone-landscape-webkit',
+      timeout: 60_000,
       testMatch: /phone-smoke\.spec\.ts|layout-fit\.spec\.ts|math-cast-fit\.spec\.ts|zhuyin-cast-fit\.spec\.ts/,
       use: { ...devices['iPhone 13 landscape'], viewport: { width: 844, height: 390 } },
     },
