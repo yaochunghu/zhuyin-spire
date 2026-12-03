@@ -1,7 +1,8 @@
 {
  "meta": {
   "name": "注音之塔 VS-A01 role table",
-  "status": "v1 draft for Dev (VS-01 shell, VS-02 renderer)",
+  "status": "v1 rev 2 (additive: +3 roles figure.leaf, figure.blush, figure.star.blue; all v1 roles unchanged)",
+  "revision": 2,
   "owner": "Spire Art",
   "date": "2026-12-03 Asia/Taipei",
   "themes": [
@@ -748,6 +749,39 @@
    "use": "Act I (魔法花園) accent in room ground details.",
    "measuredAgainst": "ground",
    "derivedFrom": "#73be92"
+  },
+  {
+   "id": "figure.leaf",
+   "group": "figure",
+   "css": "--r-figure-leaf",
+   "light": "#88c8a2",
+   "dark": "#88c8a2",
+   "use": "Sprout leaf on the 軟軟史萊姆 and garden plants (Act I green, lightened only as far as needed for 7:1 with its line). Stays light in both themes like the other figure fills.",
+   "measuredAgainst": "line.onFigure (7:1), ground",
+   "cue": "Leaf shape with a centre vein drawn in line.onFigure; never colour alone",
+   "derivedFrom": "#73be92"
+  },
+  {
+   "id": "figure.blush",
+   "group": "figure",
+   "css": "--r-figure-blush",
+   "light": "#f0c1bb",
+   "dark": "#e8b3a7",
+   "use": "Soft cheek blush on figures (locked coral mixed into the face tone). Decorative: no meaning, not gated; use at alpha 0.6–1.0.",
+   "measuredAgainst": "none (decorative)",
+   "decorative": true,
+   "derivedFrom": "#d86465"
+  },
+  {
+   "id": "figure.star.blue",
+   "group": "figure",
+   "css": "--r-figure-star-blue",
+   "light": "#5b8aa2",
+   "dark": "#75b9d4",
+   "use": "Blue counting star in the math card picture (the second group in 3 + 2). CONTENT: a child counts these, so it clears 3:1 on every card inner ground. Gold counting star = button.primary.face.",
+   "measuredAgainst": "card.*.tint and card.paper (3:1)",
+   "cue": "Not hue alone: blue stars are drawn with a heavier outline (1.6 vs 1.0 for gold) and a small centre dot; the + sign also separates the two groups. Count by shape and position.",
+   "derivedFrom": "#75b9d4"
   }
  ],
  "pairs": [
@@ -1511,6 +1545,114 @@
    "bg": "figure.face",
    "kind": "nonText",
    "min": 3.0
+  },
+  {
+   "fg": "figure.star.blue",
+   "bg": "card.attack.tint",
+   "kind": "nonText",
+   "min": 3.0,
+   "note": "blue counting star on the card's inner picture ground (content)"
+  },
+  {
+   "fg": "line",
+   "bg": "card.attack.tint",
+   "kind": "nonText",
+   "min": 3.0,
+   "note": "star outline on the card's inner picture ground (carries the gold star, which is pale in light)"
+  },
+  {
+   "fg": "figure.star.blue",
+   "bg": "card.block.tint",
+   "kind": "nonText",
+   "min": 3.0,
+   "note": "blue counting star on the card's inner picture ground (content)"
+  },
+  {
+   "fg": "line",
+   "bg": "card.block.tint",
+   "kind": "nonText",
+   "min": 3.0,
+   "note": "star outline on the card's inner picture ground (carries the gold star, which is pale in light)"
+  },
+  {
+   "fg": "figure.star.blue",
+   "bg": "card.skill.tint",
+   "kind": "nonText",
+   "min": 3.0,
+   "note": "blue counting star on the card's inner picture ground (content)"
+  },
+  {
+   "fg": "line",
+   "bg": "card.skill.tint",
+   "kind": "nonText",
+   "min": 3.0,
+   "note": "star outline on the card's inner picture ground (carries the gold star, which is pale in light)"
+  },
+  {
+   "fg": "figure.star.blue",
+   "bg": "card.power.tint",
+   "kind": "nonText",
+   "min": 3.0,
+   "note": "blue counting star on the card's inner picture ground (content)"
+  },
+  {
+   "fg": "line",
+   "bg": "card.power.tint",
+   "kind": "nonText",
+   "min": 3.0,
+   "note": "star outline on the card's inner picture ground (carries the gold star, which is pale in light)"
+  },
+  {
+   "fg": "figure.star.blue",
+   "bg": "card.paper",
+   "kind": "nonText",
+   "min": 3.0,
+   "note": "blue counting star on the card's inner picture ground (content)"
+  },
+  {
+   "fg": "line",
+   "bg": "card.paper",
+   "kind": "nonText",
+   "min": 3.0,
+   "note": "star outline on the card's inner picture ground (carries the gold star, which is pale in light)"
+  },
+  {
+   "fg": "figure.star.blue",
+   "bg": "button.primary.face",
+   "kind": "info",
+   "min": 0.0,
+   "note": "blue vs gold counting star fill (hue pair; shape cue: outline weight 1.6 vs 1.0 and centre dot)"
+  },
+  {
+   "fg": "button.primary.face",
+   "bg": "card.block.tint",
+   "kind": "info",
+   "min": 0.0,
+   "note": "gold counting star fill vs the math card's picture ground (pale in light; its outline in line carries 3:1)"
+  },
+  {
+   "fg": "line.onFigure",
+   "bg": "figure.leaf",
+   "kind": "nonText",
+   "min": 7.0,
+   "note": "detail lines on the sprout leaf"
+  },
+  {
+   "fg": "figure.leaf",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0,
+   "themes": [
+    "dark"
+   ],
+   "note": "silhouette carried by the fill in dark"
+  },
+  {
+   "fg": "figure.blush",
+   "bg": "figure.face",
+   "kind": "info",
+   "min": 0.0,
+   "note": "blush vs face (decorative, soft by design)"
   },
   {
    "fg": "focus.ring",

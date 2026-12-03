@@ -38,11 +38,11 @@ export const PARTS: Record<string, (p: Pen, params: any) => unknown> = {
   },
   eye: (p, { r = 4.2 }) => { p.ellipse(0, 0, r, r * 1.25, { fill: "figure.eyeWhite", color: "line.onFigure" }); p.circle(-1.3, 0.6, r * 0.5, { fill: "figure.hair", w: 0 }); },
   smile: (p) => p.arc(0, -3, 5, 0.35, Math.PI - 0.35, { w: DETAIL + 0.3, color: "line.onFigure" }),
-  blush: (p) => p.ellipse(0, 0, 4.5, 2.4, { fill: "card.attack.accent", fillAlpha: 0.28, w: 0 }),
+  blush: (p) => p.ellipse(0, 0, 4.5, 2.4, { fill: "figure.blush", w: 0 }),
   sprout: (p, { len = 12 }) => p.quad([0,0], [-2,-len*0.5], [0,-len], { w: DETAIL + 0.3, color: "line.onFigure" }),
   leaf: (p, { len = 11, flip = false }) => {
     const s = flip ? -1 : 1;
-    p.shape([[0,0],[s*len*0.45,-len*0.42],[s*len,-len*0.1],[s*len*0.5,len*0.16]], { fill: "figure.garden", color: "line.onFigure", w: DETAIL });
+    p.shape([[0,0],[s*len*0.45,-len*0.42],[s*len,-len*0.1],[s*len*0.5,len*0.16]], { fill: "figure.leaf", color: "line.onFigure", w: DETAIL });
     p.line([0,0], [s*len*0.8,-len*0.12], { w: DETAIL * 0.8, alpha: 0.6, color: "line.onFigure" });
   },
   // ---------- cards & teaching content: first-class parts ----------
@@ -58,7 +58,11 @@ export const PARTS: Record<string, (p: Pen, params: any) => unknown> = {
   zhuyin: (_p, { char = "ㄅ", size = 64 }) => textPart(char, size, 700),      // 注音 glyph part
   digit: (_p, { char = "3", size = 30, color = "ink" }) => textPart(char, size, 700, 1, color),       // number part
   mathSymbol: (_p, { char = "+", size = 30 }) => textPart(char, size, 700),  // + − = part
-  countStar: (p, { r = 9, tint = "button.primary.face" }) => p.star(0, 0, r, 5, 0.45, { fill: tint }),
+  countStar: (p, { r = 9, tint = "button.primary.face" }) => {
+    const blue = tint === "figure.star.blue";   // blue stars: heavier outline plus centre dot, so they never differ by hue alone
+    p.star(0, 0, r, 5, 0.45, { fill: tint, w: blue ? 1.6 : 1 });
+    if (blue) p.circle(0, 0, r * 0.18, { fill: "line", w: 0 });
+  },
   answerSlot: (p, { s = 24 }) => p.roundRect(-s/2, -s/2, s, s, 5, { fill: "prompt.box", w: DETAIL }),
   starRing: (p, { n = 8, rx = 44, ry = 36, r = 3.4 }) => {
     for (let i = 0; i < n; i++){ const a = i / n * Math.PI * 2; p.star(Math.cos(a)*rx, Math.sin(a)*ry, r, 4, 0.35, { w: DETAIL, alpha: 0.45 }); }
