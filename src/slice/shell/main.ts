@@ -1,5 +1,7 @@
 import { createRig } from '../render';
 import hero from '../render/recipes/hero.json';
+import { createTitleMark } from '../ui/slots';
+import { createSliceScreens } from '../ui/screens';
 import { createSettingsStore, type Settings } from './settings';
 import { watchAppearance } from './theme';
 import './shell.css';
@@ -11,27 +13,20 @@ if (gameRoot) gameRoot.hidden = true;
 const app = document.createElement('div');
 app.id = 'slice-root';
 document.body.append(app);
-app.innerHTML = `<main class="slice-shell"><header><h1>注音之塔</h1><p>垂直切片 (試作)</p></header>
-  <div class="slice-content"><div class="slice-settings">
-    <fieldset><legend>外觀</legend>
-      <label><input type="radio" name="theme" value="follow"> 跟隨裝置 (自動)</label>
-      <label><input type="radio" name="theme" value="light"> ☀️ 淺色</label>
-      <label><input type="radio" name="theme" value="dark"> 🌙 深色</label>
-    </fieldset>
-    <fieldset><legend>鉛筆線</legend>
-      <label><input type="radio" name="pencil" value="on"> 開</label>
-      <label><input type="radio" name="pencil" value="off"> 關</label>
-    </fieldset>
-  </div><figure aria-label="角色示意"></figure></div></main>`;
 const store = createSettingsStore();
 const rig = createRig(hero);
-app.querySelector('figure')!.append(rig.svg);
+const titleRig = createTitleMark();
 const syncControls = (settings: Settings) => {
   for (const input of app.querySelectorAll<HTMLInputElement>('input')) {
     input.checked = settings[input.name as keyof Settings] === input.value;
   }
 };
-syncControls(store.get());
+// `?seed=` only exists behind the slice flag; it makes e2e runs repeatable.
+const seedParam = new URLSearchParams(location.search).get('seed');
+const newSeed = () => seedParam && /^\d{1,9}$/.test(seedParam)
+  ? Number(seedParam)
+  : crypto.getRandomValues(new Uint32Array(1))[0]!;
+createSliceScreens(app, { heroFigure: rig.svg, titleMark: titleRig.svg, syncSettings: () => syncControls(store.get()), newSeed }).showTitle();
 app.addEventListener('change', (event) => {
   const input = event.target;
   if (!(input instanceof HTMLInputElement) || !input.checked) return;
@@ -44,9 +39,13 @@ let frame = 0;
 watchAppearance(document.documentElement, store, matchMedia('(prefers-color-scheme: dark)'), matchMedia('(prefers-reduced-motion: reduce)'), (theme, pencil) => {
   rig.setTheme(theme);
   rig.setPencil(pencil);
+  titleRig.setTheme(theme);
+  titleRig.setPencil(pencil);
   cancelAnimationFrame(frame);
   if (pencil !== 'reduced-motion') {
-    const animate = (time: number) => { rig.tick(time / 1000); frame = requestAnimationFrame(animate); };
+    // The hero is only on the title; skip redraws while the map is showing.
+    const animate = (time: number) => { if (rig.svg.isConnected) rig.tick(time / 1000);
+      if (titleRig.svg.isConnected) titleRig.tick(time / 1000); frame = requestAnimationFrame(animate); };
     frame = requestAnimationFrame(animate);
   }
 });

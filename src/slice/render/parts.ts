@@ -1,5 +1,6 @@
 import { Pen } from './pen';
 import { col } from './theme';
+import { TITLE_PARTS } from './titleParts';
 const LINE = 1.6, DETAIL = 1;
 export const PARTS: Record<string, (p: Pen, params: any) => unknown> = {
   // ---------- shared ----------
@@ -74,3 +75,6 @@ function textPart(s: string, size: number, weight: number, alpha = 1, color = "i
  const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
  t.textContent = s; t.setAttribute('data-glyph', ''); t.setAttribute('text-anchor', 'middle'); t.setAttribute('dominant-baseline', 'central'); t.setAttribute('font-family', 'PingFang TC, Noto Sans TC, Noto Sans CJK TC, Microsoft JhengHei, sans-serif'); t.setAttribute('font-size', String(size)); t.setAttribute('font-weight', String(weight)); t.setAttribute('fill', col(color)); t.setAttribute('opacity', String(alpha)); return t;
 }
+
+// VS-A08 title mark parts (declarative primitives from Art's parts.json).
+for (const [id, part] of Object.entries(TITLE_PARTS)) if (!Object.hasOwn(PARTS, id)) PARTS[id] = part;

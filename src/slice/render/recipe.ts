@@ -1,7 +1,7 @@
 import { PARTS } from './parts';
 import { roles } from './theme';
 export interface RecipeNode { id:string; part:string; at?:[number,number]; angle?:number; scale?:number; z?:number; pencil?:boolean; params?:Record<string, unknown>; children?:RecipeNode[] }
-export interface Recipe { id:string; title?:string; facing?:string; root:RecipeNode; idle?:{node:string; prop:'angle'|'y'|'scaleX'|'scaleY'; amp:number; hz:number; phase?:number}[]; control?:{node:string; prop:'angle'; min:number; max:number; label:string} }
+export interface Recipe { id:string; viewBox?:[number,number,number,number]; title?:string; facing?:string; root:RecipeNode; idle?:{node:string; prop:'angle'|'y'|'scaleX'|'scaleY'; amp:number; hz:number; phase?:number}[]; control?:{node:string; prop:'angle'; min:number; max:number; label:string} }
 export function loadRecipe(input: unknown): Recipe {
  const fail=():never=>{throw new Error('Invalid slice recipe');};
  if(!input || typeof input!=='object') return fail(); const r=input as Recipe; if(typeof r.id!=='string'||!r.id) return fail(); const ids=new Set<string>();
