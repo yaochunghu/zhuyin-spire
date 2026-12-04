@@ -213,6 +213,8 @@ export interface CombatState {
    * empty and keeps using Math.random.
    */
   shuffleRng?: () => number;
+  /** Optional transient ID source; omission keeps shipped IDs. */
+  nextEnemyId?: () => string;
   pending: CombatCard | null;
   pendingFx: CombatFx[];
   /**

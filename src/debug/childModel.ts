@@ -26,13 +26,16 @@ import {
 } from '../game/state';
 
 export const CHILD_PERSONA_IDS = ['firstGrader', 'struggling', 'strong'] as const;
-export type ChildPersonaId = (typeof CHILD_PERSONA_IDS)[number];
+export const SLICE_SIM_PERSONA_IDS = ['firstGrader', 'struggling', 'confusable', 'mistap', 'strong'] as const;
+export type ChildPersonaId = (typeof SLICE_SIM_PERSONA_IDS)[number];
 
-/** Roadmap names. P46-D01 adds `confusable` and `mistap` later. */
+/** Balance report labels. */
 export const BALANCE_PERSONA_ALIAS = {
   firstGrader: 'steady',
   struggling: 'struggling',
   strong: 'fast',
+  confusable: 'confusable',
+  mistap: 'mistap',
 } as const;
 
 export type MathTier = 1 | 2 | 3 | 4 | 5;
@@ -221,6 +224,32 @@ export const CHILD_PERSONAS: Record<ChildPersonaId, ChildPersona> = {
     zhuyinWrongToneP: 0.7,
     responseWeights: { '<5s': 0.08, '5-15s': 0.28, '15-30s': 0.4, '>30s': 0.24 },
   },
+  confusable: {
+    id: 'confusable',
+    balanceAlias: 'confusable',
+    firstTryP: { 1: 0.92, 2: 0.85, 3: 0.72, 4: 0.6, 5: 0.45 },
+    retryP: 0.55,
+    errorMix: { ...FIRST_GRADER_MIX, carryMissed: 0.35, offByOne: 0.15 },
+    zhuyinP: 0.8,
+    padTypoP: 0.03,
+    hintP: 0.06,
+    skipCastP: 0.12,
+    zhuyinWrongToneP: 0.55,
+    responseWeights: { '<5s': 0.18, '5-15s': 0.52, '15-30s': 0.24, '>30s': 0.06 },
+  },
+  mistap: {
+    id: 'mistap',
+    balanceAlias: 'mistap',
+    firstTryP: { 1: 0.92, 2: 0.85, 3: 0.72, 4: 0.6, 5: 0.45 },
+    retryP: 0.55,
+    errorMix: FIRST_GRADER_MIX,
+    zhuyinP: 0.8,
+    padTypoP: 0.03,
+    hintP: 0.06,
+    skipCastP: 0.12,
+    zhuyinWrongToneP: 0.55,
+    responseWeights: { '<5s': 0.18, '5-15s': 0.52, '15-30s': 0.24, '>30s': 0.06 },
+  },
   strong: {
     id: 'strong',
     balanceAlias: 'fast',
@@ -354,7 +383,7 @@ export function childDecisionSeed(runSeed: number): number {
 }
 
 export function isChildPersonaId(value: string): value is ChildPersonaId {
-  return (CHILD_PERSONA_IDS as readonly string[]).includes(value);
+  return (SLICE_SIM_PERSONA_IDS as readonly string[]).includes(value);
 }
 
 export function personaById(id: string): ChildPersona | null {
@@ -448,7 +477,9 @@ export function decideCast(persona: ChildPersona, ask: CastAsk, rng: () => numbe
   } else if (correct) {
     attempt = [...ask.correctTokens];
   } else if (ask.gateId === 'zhuyin') {
-    const wrong = wrongZhuyin(ask, persona.zhuyinWrongToneP, rng);
+    const wrong = persona.id === 'confusable'
+      ? confusableWrong(ask, persona.zhuyinWrongToneP, rng)
+      : wrongZhuyin(ask, persona.zhuyinWrongToneP, rng);
     attempt = wrong.tokens;
     errorTag = wrong.tag;
   } else {
@@ -459,6 +490,29 @@ export function decideCast(persona: ChildPersona, ask: CastAsk, rng: () => numbe
   if (!correct && sameAttempt(attempt, ask.correctTokens)) {
     attempt = fallbackWrong(ask, rng);
     if (errorTag === null) errorTag = 'other';
+  }
+  if (
+    persona.id === 'confusable'
+    && ask.gateId === 'zhuyin'
+    && correct
+    && !hint
+    && !ask.retried
+    && rng() < CONFUSABLE_SWAP_P
+  ) {
+    const swapped = pairedSwap(attempt, false, rng) ?? pairedSwap(attempt, true, rng);
+    if (swapped) {
+      attempt = swapped.tokens;
+      errorTag = swapped.tag;
+      correct = false;
+    }
+  }
+  if (persona.id === 'mistap' && rng() < MISTAP_P) {
+    const tapped = adjacentMistap(attempt, ask, rng);
+    if (tapped) {
+      attempt = tapped;
+      errorTag = 'mistap';
+      correct = false;
+    }
   }
   const responseMs = sampleResponseMs(drawBucket(persona, rng), rng);
   return {
@@ -756,6 +810,65 @@ function wrongMath(ask: CastAsk, tag: MathErrorTag, rng: () => number): string[]
     guess = Number.isFinite(answer) ? String(Math.max(0, answer + (answer === 0 ? 1 : -1))) : null;
   }
   return snapToWrongChoice(ask, guess, rng);
+}
+
+// These rates apply only to the two additional slice personas.
+export const CONFUSABLE_SWAP_P = 0.25;
+export const MISTAP_P = 0.08;
+const PAIRS = ['ㄅㄆ', 'ㄉㄊ', 'ㄍㄎ', 'ㄋㄌ', 'ㄓㄗ', 'ㄔㄘ', 'ㄕㄙ', 'ㄣㄥ', 'ㄢㄤ', 'ㄛㄜ', 'ㄟㄝ', 'ㄧㄩ', 'ˊˇ'];
+const DACHEN = ['ㄅㄉˇˋㄓˊ˙ㄚㄞㄢㄦ', 'ㄆㄊㄍㄐㄔㄗㄧㄛㄟㄣ', 'ㄇㄋㄎㄑㄕㄘㄨㄜㄠㄤ', 'ㄈㄌㄏㄒㄖㄙㄩㄝㄡㄥ'];
+const PAD = ['123', '456', '789', ' 0 '];
+
+function pairedSwap(
+  tokens: readonly string[],
+  tone: boolean,
+  rng: () => number,
+): { tokens: string[]; tag: string } | null {
+  const indexes = tokens
+    .map((token, i) => {
+      const paired = PAIRS.some((pair) => pair.includes(token));
+      const isTone = (TONES as readonly string[]).includes(token);
+      return paired && isTone === tone ? i : -1;
+    })
+    .filter((i) => i >= 0);
+  if (!indexes.length) return null;
+  const index = indexes[Math.floor(rng() * indexes.length)]!;
+  const pair = PAIRS.find((item) => item.includes(tokens[index]!))!;
+  const result = [...tokens];
+  result[index] = [...pair].find((symbol) => symbol !== tokens[index])!;
+  const tag = tone ? 'wrongTone' : index === 0 ? 'confusableInitial' : 'confusableFinal';
+  return { tokens: result, tag };
+}
+
+function confusableWrong(
+  ask: CastAsk,
+  wrongToneP: number,
+  rng: () => number,
+): { tokens: string[]; tag: string } {
+  const hasTone = ask.correctTokens.some((token) => (TONES as readonly string[]).includes(token));
+  const tone = hasTone && rng() < wrongToneP;
+  return pairedSwap(ask.correctTokens, tone, rng) ?? wrongZhuyin(ask, wrongToneP, rng);
+}
+
+function adjacentMistap(attempt: readonly string[], ask: CastAsk, rng: () => number): string[] | null {
+  const layout = ask.gateId === 'zhuyin' ? DACHEN : isPadMode(ask.inputMode) ? PAD : [];
+  const candidates: string[][] = [];
+  attempt.forEach((token, index) => {
+    [...token].forEach((char, offset) => {
+      layout.forEach((row, y) => {
+        const x = row.indexOf(char);
+        if (x < 0 || char === ' ') return;
+        for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) {
+          const adjacent = layout[y + dy!]?.[x + dx!];
+          if (!adjacent || adjacent === ' ') continue;
+          const changed = [...attempt];
+          changed[index] = token.slice(0, offset) + adjacent + token.slice(offset + 1);
+          if (!sameAttempt(changed, ask.correctTokens)) candidates.push(changed);
+        }
+      });
+    });
+  });
+  return candidates.length ? candidates[Math.floor(rng() * candidates.length)]! : null;
 }
 
 function wrongZhuyin(

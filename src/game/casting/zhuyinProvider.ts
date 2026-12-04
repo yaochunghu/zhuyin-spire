@@ -142,12 +142,12 @@ function strictFilteredItems(
 
 function filteredItems(
   context: CastingPromptContext,
-  preferences: CastingPreferences = getCastingPreferences(),
+  preferences: CastingPreferences = context.learner?.preferences ?? getCastingPreferences(),
 ): PromptItem[] {
   const family = context.binding.lessonFamilyId;
   let eligible = strictFilteredItems(context, preferences);
 
-  const history = getLessonProgress(`${HISTORY_PREFIX}${family}`);
+  const history = context.learner?.getProgress(`${HISTORY_PREFIX}${family}`) ?? getLessonProgress(`${HISTORY_PREFIX}${family}`);
   const struggling =
     preferences.adaptive &&
     history.recentResults.slice(-5).filter((result) => !result).length >= 2;
@@ -187,7 +187,7 @@ function drawItem(
   items: PromptItem[],
 ): PromptItem {
   const historyKey = `${HISTORY_PREFIX}${context.binding.lessonFamilyId}`;
-  const progress = getLessonProgress(historyKey);
+  const progress = context.learner?.getProgress(historyKey) ?? getLessonProgress(historyKey);
   const byAnswer = new Map<string, PromptItem[]>();
   for (const item of items) {
     const group = byAnswer.get(item.spell) ?? [];
@@ -215,7 +215,8 @@ function drawItem(
   progress.remainingPromptIdsByAnswer[answer] = promptQueue;
   progress.lastAnswerKey = answer;
   progress.lastPromptId = promptId;
-  saveLessonProgress(historyKey, progress);
+  if (context.learner) context.learner.saveProgress(historyKey, progress);
+  else saveLessonProgress(historyKey, progress);
   return group.find((item) => item.id === promptId) ?? group[0]!;
 }
 
@@ -254,9 +255,11 @@ export function ambientManaForMode(mode: CastMode): AmbientManaCue {
 export function chooseZhuyinMode(
   lessonFamilyId: string,
   rng: () => number,
+  // Omission keeps shipped profile-based mode selection.
+  learner?: CastingPromptContext['learner'],
 ): CastMode {
-  const preferences = getCastingPreferences();
-  const progress = getLessonProgress(`${HISTORY_PREFIX}${lessonFamilyId}`);
+  const preferences = learner?.preferences ?? getCastingPreferences();
+  const progress = learner?.getProgress(`${HISTORY_PREFIX}${lessonFamilyId}`) ?? getLessonProgress(`${HISTORY_PREFIX}${lessonFamilyId}`);
   const struggling =
     preferences.adaptive &&
     progress.recentResults.slice(-5).filter((result) => !result).length >= 2;
@@ -349,20 +352,20 @@ export const zhuyinProvider: CastingGateProvider = {
     // only words with no clip fall back to recognize.
     if (
       (mode === 'listen' || mode === 'listenHard') &&
-      !isSpeechAvailable() &&
+      !(context.learner?.speechAvailable ?? isSpeechAvailable()) &&
       !phraseClipKey(item.word, item.spell)
     ) {
       mode = 'recognize';
       speechFallback = true;
     }
-    const preferences = getCastingPreferences();
+    const preferences = context.learner?.preferences ?? getCastingPreferences();
     const bank = buildZhuyinTokenBank(
       item.parts,
       preferences.distractorCount,
       context.rng,
     );
     return {
-      id: `${item.id}:${Date.now().toString(36)}`,
+      id: `${item.id}:${(context.learner?.now ?? Date.now()).toString(36)}`,
       contentId: item.id,
       gateId: 'zhuyin',
       lessonFamilyId: context.binding.lessonFamilyId,
@@ -384,7 +387,7 @@ export const zhuyinProvider: CastingGateProvider = {
       correctionText: item.spell,
       ambientMana: ambientManaForMode(mode),
       speechFallback,
-      createdAt: Date.now(),
+      createdAt: context.learner?.now ?? Date.now(),
     };
   },
   validate(prompt, attempt): boolean {

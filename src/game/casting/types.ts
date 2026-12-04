@@ -105,6 +105,15 @@ export interface CastingPromptContext {
   rng: () => number;
   /** Combat warmup. Clamped into the parent band by the math provider. */
   tierOverride?: CastingTier;
+  /** Optional isolated learner; omission keeps shipped profile and clock behavior. */
+  learner?: {
+    preferences: CastingPreferences;
+    getProgress: (key: string) => LessonProgress;
+    saveProgress: (key: string, progress: LessonProgress) => void;
+    now: number;
+    /** Omission keeps shipped speech availability detection. */
+    speechAvailable?: boolean;
+  };
 }
 
 /** Opaque subject tag. The engine stores it and does not interpret the code. */
