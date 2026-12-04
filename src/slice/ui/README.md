@@ -1,4 +1,4 @@
-# Slice title and map screens (VS-04)
+# Slice title, map and battle screens (VS-04, VS-05)
 
 Behind the slice flag only (`?slice=1`). `screens.ts` renders the title and the map
 into `#slice-root`; `shell/main.ts` wires settings, theme and the hero rig. Every
@@ -31,8 +31,8 @@ is `--slice-node-icon`. The map connectors still use the (34,42)/20 body geometr
 The icon is `aria-hidden`; the button carries the label. Encounter names stay at
 least 14px, or are hidden on short landscape with the name kept on the aria-label.
 
-Chip parts are registered too. VS-04 does not render chips (fights are VS-05).
-`createIntentChip` will draw a multi-hit total only; it never adds the N×M hint.
+Chip parts are registered too. The VS-05 board renders them through
+`createIntentChip`, which draws a multi-hit total only and never the N×M hint.
 
 ## Node states (`nodeState.ts`)
 
@@ -60,12 +60,77 @@ hidden on short landscape screens with the name kept on the `aria-label`) and a
 state word (完成 / 目前 / 可選 / 未解鎖 / 沒走). Only `next` nodes are in the Tab
 order; others are `aria-disabled`. Arrow keys move between pickable nodes.
 
-## Stubs until VS-05 / VS-09
+## Battle board (VS-05)
 
-Fight, reward and rest show a heading, one action and the read-only map:
+`screens.ts` shows the board whenever `run.phase === 'fight'`; `battle.ts` builds it,
+`battleModel.ts` holds the pure parts (bindings, sizing, chips, card faces), and
+`battle.css` lays it out. The board reads only the VS-03 `SliceRun`
+(`run.combat`, `run.prompt`) and changes it only through `run.ts`: `playCard`,
+`answerCast`, `endTurn`. After every action it calls `saveSliceRun` and rebuilds
+the DOM from run state. UI-only state (picked target, tapped tokens, the last cast
+feedback line, whether the restart notice was seen) lives in the screen closure;
+it is never saved and never decides an outcome. When the phase becomes `reward` or
+`end`, the existing stubs below take over.
 
-- fight: 回到地圖 restores `run.fightStart`, the pre-fight snapshot VS-03 keeps.
-  The fight itself is saved like the real game will be, so a reload reopens it.
+Layout: header (encounter name, 生命, 回到標題), board (hero left, enemies right,
+feet on one ground line), and a bottom row with the hand and 能量 + 結束回合.
+Each enemy is a button (picks the attack target, `aria-pressed`) with its intent
+chips, HP and Block as text. Tab order is header → enemies → hand → 結束回合; arrow
+keys move within the enemy row, the hand and the cast token bank. The hand scrolls
+inside its own box on short landscape screens and wraps on narrow portrait.
+
+**Art packs.** `render/artTree.ts` draws VS-A02 card frames, the VS-A03 hero
+`hero.rurik` and the VS-A04 monsters, each against its own `parts.json`: the packs
+reuse part ids (`group`, `mouthO`, `shadow`, `eye`...) with different shapes, and
+several also exist as demo parts in `parts.ts`, so they are never merged into the
+global `PARTS`. Semantics follow Art's preview (VS-A04 `preview.html`): node
+transform `translate(at) rotate(angle) scale(sx sy)`; part art first, then
+children by z (stable); pose `angle/scale/scaleX/scaleY/part/visible/params`
+replace, `x/y` add to `at`; the root is translated to `anchor.foot`; `idle` sine
+loops add to the posed value. `states`, `control`, `aliases`, `notes` are ignored.
+`primitives.ts` gained the `arc` and `shape` ops. `hero.accent` is accepted only in
+`hero.rurik`. The copied JSON is hash-checked in `tests/unit/slice-render/vs05.test.ts`.
+
+**Sizing.** Body height on the board is `size.board` CSS px: fodder (slime, bat,
+rock) 96, boss (guardian) 160, hero 112; the svg is the whole recipe viewBox at
+`viewBox height × board / designBodyH`, its foot anchor on the bottom centre of a
+body-sized box. One shared `--board-scale` (from a ResizeObserver, 0.3 to 1.5)
+fits the board to the free space, growing or shrinking everyone alike, so the boss
+stays ~1.67× fodder. Hand cards are sized so the effect line is at least 11 CSS px
+at 1280×720 and 1024×768, and at least 9 px on the phone sizes.
+
+**Bindings.** `slimeWeak` → `monster.slime`, `bat` → `monster.bat`, `rock` →
+`monster.rock`, `boss1` and the `boss` node → `monster.guardian`; unknown ids fall
+back to the slime. Poses: idle; `defeated` for a downed enemy (it stays on the
+board); the boss holds `bigHit` while its current chip is heavy. Hurt and the hero's
+attack/hurt are not played yet. Idle loops run on requestAnimationFrame and freeze
+under reduced motion (the setting's `reduced-motion` mode or the device query).
+
+**Intents.** One chip per action from `intentForUnit`: attack/heavy/multi show
+`intentTotalDamage(intent, weak)` (the total the hero is hit for, as the shipped
+board and `playerHandler` compute it), block shows the block amount, and a summon
+step adds a summon chip with no number. Chip labels reuse `intentTotalLabel`. No
+N×M anywhere; the chip `hint` slot is never drawn.
+
+**Cards.** Frame by the slice list (VS-A02 §8): bo/po/he/ge/te attack, mo/ke block,
+le skill. Slots get live `<text data-glyph>`: cost, type word (shipped 攻擊 / 防守 /
+技能), 注音, and the shipped description as the effect line. The art window is empty.
+
+**Cast panel: STUB (VS-06).** A modal dialog with the prompt cue (emoji + word, as
+the shipped panel shows it for the adult), the token bank, the tapped tokens, 清空
+and 送出. Escape does not cancel (there is no skip). VS-06 replaces it with the real
+panel (💡 hint, clips, 再算一次).
+
+**Reload.** `loadSliceRun` restarts a saved fight (`run.restartedFight`); the board
+then shows 這一場重新開始了 until the first action.
+
+Strings: the one new kid-facing string is `NEW_VS05_STRINGS`; reused ones are in
+`REUSED_VS05`, each with its shipped file:line (a unit test checks them).
+
+## Stubs until VS-09
+
+Reward and rest show a heading, one action and the read-only map:
+
 - reward: 回到地圖 calls `pickReward(run, 'skip')`.
 - rest: 休息 calls `rest(run)`.
-- end: win line or `FAINT_TEXT`, and 回到標題.
+- end: win line or `FAINT_TEXT` (faint is the VS-09 ending), and 回到標題.

@@ -1,0 +1,481 @@
+{
+  "version": 1,
+  "item": "VS-A02",
+  "note": "Shared drawing parts for the three card frames. Every fill/stroke is a VS-A01 role name. Unknown parts are an error. Glyph flags stay false here; text slots are not parts.",
+  "parts": {
+    "group": {
+      "id": "group",
+      "glyph": false,
+      "primitives": [],
+      "note": "Layout only; draws nothing."
+    },
+    "cardShell.attack": {
+      "id": "cardShell.attack",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 75 0 L 135 0 L 155.922 -7.277 A 2.2 2.2 0 0 0 157.277 -5.922 L 150 15 L 150 195 L 157.277 215.922 A 2.2 2.2 0 0 0 155.922 217.277 L 135 210 L 15 210 L -5.922 217.277 A 2.2 2.2 0 0 0 -7.277 215.922 L 0 195 L 0 15 L -7.277 -5.922 A 2.2 2.2 0 0 0 -5.922 -7.277 L 15 0 Z",
+          "closed": true,
+          "fill": "$fill",
+          "stroke": "$stroke",
+          "w": "$w"
+        }
+      ],
+      "note": "Spike-corner silhouette (blunt outward notches). The type word 攻擊 and typeIcon.attack travel with it."
+    },
+    "stackEdge.attack": {
+      "id": "stackEdge.attack",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 75 0 L 135 0 L 155.922 -7.277 A 2.2 2.2 0 0 0 157.277 -5.922 L 150 15 L 150 195 L 157.277 215.922 A 2.2 2.2 0 0 0 155.922 217.277 L 135 210 L 15 210 L -5.922 217.277 A 2.2 2.2 0 0 0 -7.277 215.922 L 0 195 L 0 15 L -7.277 -5.922 A 2.2 2.2 0 0 0 -5.922 -7.277 L 15 0 Z",
+          "closed": true,
+          "fill": "$fill"
+        }
+      ],
+      "note": "Offset plate under the face (thin stack edge). Decorative. Fill is card.{type}.plate."
+    },
+    "shellHairline.attack": {
+      "id": "shellHairline.attack",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 75 0 L 135 0 L 155.922 -7.277 A 2.2 2.2 0 0 0 157.277 -5.922 L 150 15 L 150 195 L 157.277 215.922 A 2.2 2.2 0 0 0 155.922 217.277 L 135 210 L 15 210 L -5.922 217.277 A 2.2 2.2 0 0 0 -7.277 215.922 L 0 195 L 0 15 L -7.277 -5.922 A 2.2 2.2 0 0 0 -5.922 -7.277 L 15 0 Z",
+          "closed": true,
+          "stroke": "line",
+          "w": 1.0
+        }
+      ],
+      "note": "Crisp line hairline. Same path as cardShell.{type}. The recipe places it in a group at the face centre with scale 0.965, so it sits just inside the accent edge and keeps the type silhouette."
+    },
+    "innerFace.attack": {
+      "id": "innerFace.attack",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 12 0 H 124 A 12 12 0 0 1 136 12 V 184 A 12 12 0 0 1 124 196 H 12 A 12 12 0 0 1 0 184 V 12 A 12 12 0 0 1 12 0 Z",
+          "closed": true,
+          "fill": "$fill",
+          "stroke": "line",
+          "w": 1.0
+        }
+      ],
+      "note": "Inner tinted face, inset 7 px. Rounded, not spiked, so the spikes stay on the outer edge only."
+    },
+    "cardShell.block": {
+      "id": "cardShell.block",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 8 0 H 142 A 8 8 0 0 1 150 8 V 202 A 8 8 0 0 1 142 210 H 8 A 8 8 0 0 1 0 202 V 8 A 8 8 0 0 1 8 0 Z",
+          "closed": true,
+          "fill": "$fill",
+          "stroke": "$stroke",
+          "w": "$w"
+        }
+      ],
+      "note": "Shouldered rounded-rect, r=8. Type is also told by the shield cost bead, 防禦, and typeIcon.block."
+    },
+    "stackEdge.block": {
+      "id": "stackEdge.block",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 8 0 H 142 A 8 8 0 0 1 150 8 V 202 A 8 8 0 0 1 142 210 H 8 A 8 8 0 0 1 0 202 V 8 A 8 8 0 0 1 8 0 Z",
+          "closed": true,
+          "fill": "$fill"
+        }
+      ],
+      "note": "Offset plate under the face (thin stack edge). Decorative. Fill is card.{type}.plate."
+    },
+    "shellHairline.block": {
+      "id": "shellHairline.block",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 8 0 H 142 A 8 8 0 0 1 150 8 V 202 A 8 8 0 0 1 142 210 H 8 A 8 8 0 0 1 0 202 V 8 A 8 8 0 0 1 8 0 Z",
+          "closed": true,
+          "stroke": "line",
+          "w": 1.0
+        }
+      ],
+      "note": "Crisp line hairline. Same path as cardShell.{type}. The recipe places it in a group at the face centre with scale 0.965, so it sits just inside the accent edge and keeps the type silhouette."
+    },
+    "innerFace.block": {
+      "id": "innerFace.block",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 6 0 H 130 A 6 6 0 0 1 136 6 V 190 A 6 6 0 0 1 130 196 H 6 A 6 6 0 0 1 0 190 V 6 A 6 6 0 0 1 6 0 Z",
+          "closed": true,
+          "fill": "$fill",
+          "stroke": "line",
+          "w": 1.0
+        }
+      ],
+      "note": "Inner tinted face, inset 7 px. Rounded, not spiked, so the spikes stay on the outer edge only."
+    },
+    "cardShell.skill": {
+      "id": "cardShell.skill",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 22 0 H 128 A 22 22 0 0 1 150 22 V 188 A 22 22 0 0 1 128 210 H 22 A 22 22 0 0 1 0 188 V 22 A 22 22 0 0 1 22 0 Z",
+          "closed": true,
+          "fill": "$fill",
+          "stroke": "$stroke",
+          "w": "$w"
+        }
+      ],
+      "note": "Pebble / round-corner silhouette, r=22. Type word 技能 and typeIcon.skill travel with it."
+    },
+    "stackEdge.skill": {
+      "id": "stackEdge.skill",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 22 0 H 128 A 22 22 0 0 1 150 22 V 188 A 22 22 0 0 1 128 210 H 22 A 22 22 0 0 1 0 188 V 22 A 22 22 0 0 1 22 0 Z",
+          "closed": true,
+          "fill": "$fill"
+        }
+      ],
+      "note": "Offset plate under the face (thin stack edge). Decorative. Fill is card.{type}.plate."
+    },
+    "shellHairline.skill": {
+      "id": "shellHairline.skill",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 22 0 H 128 A 22 22 0 0 1 150 22 V 188 A 22 22 0 0 1 128 210 H 22 A 22 22 0 0 1 0 188 V 22 A 22 22 0 0 1 22 0 Z",
+          "closed": true,
+          "stroke": "line",
+          "w": 1.0
+        }
+      ],
+      "note": "Crisp line hairline. Same path as cardShell.{type}. The recipe places it in a group at the face centre with scale 0.965, so it sits just inside the accent edge and keeps the type silhouette."
+    },
+    "innerFace.skill": {
+      "id": "innerFace.skill",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 16 0 H 120 A 16 16 0 0 1 136 16 V 180 A 16 16 0 0 1 120 196 H 16 A 16 16 0 0 1 0 180 V 16 A 16 16 0 0 1 16 0 Z",
+          "closed": true,
+          "fill": "$fill",
+          "stroke": "line",
+          "w": 1.0
+        }
+      ],
+      "note": "Inner tinted face, inset 7 px. Rounded, not spiked, so the spikes stay on the outer edge only."
+    },
+    "slotWindow": {
+      "id": "slotWindow",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": 0,
+          "y": 0,
+          "width": "$width",
+          "height": "$height",
+          "r": "$r",
+          "fill": "$fill",
+          "stroke": "$stroke",
+          "w": "$w"
+        }
+      ],
+      "note": "Paper inset used for the glyph and art slots. Params: width, height, r, fill, stroke, w."
+    },
+    "rule": {
+      "id": "rule",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 0,
+          "x2": "$len",
+          "y2": 0,
+          "stroke": "line.faint",
+          "w": 1.0
+        }
+      ],
+      "note": "Quiet rule above the effect line."
+    },
+    "costBead.diamond": {
+      "id": "costBead.diamond",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M -1.202 -12.798 A 1.7 1.7 0 0 1 1.202 -12.798 L 12.798 -1.202 A 1.7 1.7 0 0 1 12.798 1.202 L 1.202 12.798 A 1.7 1.7 0 0 1 -1.202 12.798 L -12.798 1.202 A 1.7 1.7 0 0 1 -12.798 -1.202 Z",
+          "closed": true,
+          "fill": "button.primary.face",
+          "stroke": "ink.onPrimary",
+          "w": 1.4
+        }
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "note": "Attack cost bead: soft diamond. Gold fill with ink.onPrimary outline (dark line on brass in both themes; dark-theme 'line' on gold is only 1.38:1). The cost digit uses the same ink.onPrimary role."
+    },
+    "costBead.shield": {
+      "id": "costBead.shield",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 0 -12.42 H 9.625 A 3.2 3.2 0 0 1 12.825 -9.22 C 12.825 4.725 9.72 9.72 0 15.12 C -9.72 9.72 -12.825 4.725 -12.825 -9.22 A 3.2 3.2 0 0 1 -9.625 -12.42 Z",
+          "closed": true,
+          "fill": "button.primary.face",
+          "stroke": "ink.onPrimary",
+          "w": 1.4
+        }
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "note": "Block cost bead: shield shape (VS-A01 cue). Same gold + ink.onPrimary outline as the other beads."
+    },
+    "costBead.round": {
+      "id": "costBead.round",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 13,
+          "fill": "button.primary.face",
+          "stroke": "ink.onPrimary",
+          "w": 1.4
+        }
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "note": "Skill cost bead: plain circle. Same gold + ink.onPrimary outline."
+    },
+    "typeBadge": {
+      "id": "typeBadge",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": -29,
+          "y": -11,
+          "width": 58,
+          "height": 22,
+          "r": 11,
+          "fill": "card.paper",
+          "stroke": "$stroke",
+          "w": 1.2
+        }
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "note": "Type pill behind the icon + word. Paper fill so ink text keeps 7:1. Accent stroke is passed as $stroke. Pivot is the badge centre."
+    },
+    "typeIcon.attack": {
+      "id": "typeIcon.attack",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "circle",
+          "cx": -3.6,
+          "cy": 0,
+          "r": 2.15,
+          "fill": "ink",
+          "stroke": "line",
+          "w": 1.0
+        },
+        {
+          "op": "arc",
+          "cx": -3.6,
+          "cy": 0,
+          "r": 5.3,
+          "a0": -0.85,
+          "a1": 0.85,
+          "stroke": "line",
+          "w": 1.25
+        },
+        {
+          "op": "arc",
+          "cx": -3.6,
+          "cy": 0,
+          "r": 8.0,
+          "a0": -0.92,
+          "a1": 0.92,
+          "stroke": "line",
+          "w": 1.25
+        }
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "note": "Sound-ripple burst (a source dot and two arcs). Not a blade. Reads in greyscale by shape."
+    },
+    "typeIcon.block": {
+      "id": "typeIcon.block",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 0 -6.84 H 5.04 A 1.8 1.8 0 0 1 6.84 -5.04 C 6.84 2.16 5.04 5.04 0 7.92 C -5.04 5.04 -6.84 2.16 -6.84 -5.04 A 1.8 1.8 0 0 1 -5.04 -6.84 Z",
+          "closed": true,
+          "fill": "card.paper",
+          "stroke": "line",
+          "w": 1.3
+        }
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "note": "Small shield, matching the Block cost bead and the hud.block cue. Stroke is line so it stays 3:1 on paper."
+    },
+    "typeIcon.skill": {
+      "id": "typeIcon.skill",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 0 -6.2 C -1.2 -6.6 -6.4 -6.2 -7.2 -5.4 L -7.2 6 C -6.2 6.6 -1.2 6.4 0 5.8 Z",
+          "closed": true,
+          "fill": "card.paper",
+          "stroke": "line",
+          "w": 1.2
+        },
+        {
+          "op": "path",
+          "d": "M 0 -6.2 C 1.2 -6.6 6.4 -6.2 7.2 -5.4 L 7.2 6 C 6.2 6.6 1.2 6.4 0 5.8 Z",
+          "closed": true,
+          "fill": "card.paper",
+          "stroke": "line",
+          "w": 1.2
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": -5.6,
+          "x2": 0,
+          "y2": 5.6,
+          "stroke": "line",
+          "w": 1.15
+        }
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "note": "Open score / two-page book (翻譜). Shape, not colour, tells the type."
+    },
+    "cornerMark.spike": {
+      "id": "cornerMark.spike",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 5,
+          "x2": 0,
+          "y2": 0,
+          "stroke": "line",
+          "w": 1.1
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 0,
+          "x2": 5,
+          "y2": 0,
+          "stroke": "line",
+          "w": 1.1
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 0,
+          "x2": 3.4,
+          "y2": 3.4,
+          "stroke": "line",
+          "w": 1.0
+        }
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "note": "Attack inner-corner tick: an L plus a short 45° tick. Place at a bottom or side corner; rotate with angle. TL/TR are left empty so they do not collide with the bead or badge."
+    },
+    "cornerMark.bracket": {
+      "id": "cornerMark.bracket",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 6,
+          "x2": 0,
+          "y2": 0,
+          "stroke": "line",
+          "w": 1.2
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 0,
+          "x2": 6,
+          "y2": 0,
+          "stroke": "line",
+          "w": 1.2
+        }
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "note": "Block inner-corner L-bracket (shouldered). Same placement rule as cornerMark.spike."
+    },
+    "cornerMark.arc": {
+      "id": "cornerMark.arc",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "arc",
+          "cx": 6,
+          "cy": 6,
+          "r": 6,
+          "a0": 3.141592653589793,
+          "a1": 4.71238898038469,
+          "stroke": "line",
+          "w": 1.2
+        }
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "note": "Skill inner-corner quarter-circle. Same placement rule as cornerMark.spike."
+    }
+  }
+}

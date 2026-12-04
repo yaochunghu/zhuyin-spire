@@ -1,0 +1,133 @@
+{
+  "id": "layout.monsters",
+  "version": 1,
+  "item": "VS-A04",
+  "facing": "left",
+  "note": "Shared by the four VS-A04 monster recipes. Light and dark use the same layout; only roles re-resolve. Each root is translated to that recipe's foot anchor; child coordinates are foot-relative, y down, feet (or the ground point under dangling toes) at y = 0 of root. Enemies face screen-left. Intent is not drawn here — it comes from the VS-A05 chips.",
+  "monsters": {
+    "slime": {
+      "recipe": "monster.slime",
+      "title": "軟軟史萊姆",
+      "viewBox": [
+        0,
+        0,
+        220,
+        200
+      ],
+      "anchor": {
+        "foot": [
+          120,
+          160
+        ],
+        "note": "Ground-line point under the mound's seat. Place this on the battle-board floor."
+      },
+      "size": {
+        "designBodyH": 88,
+        "board": 96,
+        "small": 64,
+        "large": 256,
+        "note": "Heights in CSS px from seat to sprout tip, standing idle. Scale the whole SVG uniformly. Board 96 (a little under the hero's 112); shot sizes 64 / 128 / 256."
+      },
+      "poses": [
+        "idle",
+        "hurt",
+        "defeated"
+      ],
+      "groundY": 160
+    },
+    "bat": {
+      "recipe": "monster.bat",
+      "title": "小蝙蝠",
+      "viewBox": [
+        0,
+        0,
+        260,
+        220
+      ],
+      "anchor": {
+        "foot": [
+          140,
+          180
+        ],
+        "note": "Ground-line point under the dangling toes. The body hovers above this point. Place this on the battle-board floor."
+      },
+      "size": {
+        "designBodyH": 96,
+        "board": 96,
+        "small": 64,
+        "large": 256,
+        "note": "Heights in CSS px from dangling toes to ear tip, idle hover. The body hangs above the ground; the foot anchor is the ground point under the toes. Board 96; shot sizes 64 / 128 / 256."
+      },
+      "poses": [
+        "idle",
+        "hurt",
+        "defeated"
+      ],
+      "groundY": 180
+    },
+    "rock": {
+      "recipe": "monster.rock",
+      "title": "小石怪",
+      "viewBox": [
+        0,
+        0,
+        220,
+        200
+      ],
+      "anchor": {
+        "foot": [
+          116,
+          164
+        ],
+        "note": "Ground-line point between the planted pebble feet. Place this on the battle-board floor."
+      },
+      "size": {
+        "designBodyH": 100,
+        "board": 96,
+        "small": 64,
+        "large": 256,
+        "note": "Heights in CSS px from sole to moss tip, standing idle. Board 96; shot sizes 64 / 128 / 256."
+      },
+      "poses": [
+        "idle",
+        "hurt",
+        "defeated"
+      ],
+      "groundY": 164
+    },
+    "guardian": {
+      "recipe": "monster.guardian",
+      "title": "塔守護獸",
+      "viewBox": [
+        0,
+        0,
+        360,
+        340
+      ],
+      "anchor": {
+        "foot": [
+          196,
+          272
+        ],
+        "note": "Ground-line point between the planted feet. Place this on the battle-board floor. The boss is larger; use size.board (152) vs the fodder board (96)."
+      },
+      "size": {
+        "designBodyH": 196,
+        "board": 160,
+        "small": 64,
+        "large": 256,
+        "note": "Heights in CSS px from sole to the lantern hook (the crest sits above the head). Board 160 vs the fodder board 96, about 1.67×, so the boss is clearly larger on the board. Shot sizes 64 / 128 / 256 scale the whole SVG uniformly."
+      },
+      "poses": [
+        "idle",
+        "hurt",
+        "bigHit",
+        "defeated"
+      ],
+      "aliases": {
+        "telegraph": "bigHit"
+      },
+      "groundY": 272
+    }
+  }
+}

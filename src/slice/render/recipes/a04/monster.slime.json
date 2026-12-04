@@ -1,0 +1,375 @@
+{
+  "id": "monster.slime",
+  "version": 1,
+  "item": "VS-A04",
+  "title": "軟軟史萊姆 (VS-A04)",
+  "class": "monster",
+  "monster": "slime",
+  "facing": "left",
+  "viewBox": [
+    0,
+    0,
+    220,
+    200
+  ],
+  "anchor": {
+    "foot": [
+      120,
+      160
+    ]
+  },
+  "size": {
+    "designBodyH": 88,
+    "board": 96,
+    "small": 64,
+    "large": 256,
+    "note": "Heights in CSS px from seat to sprout tip, standing idle. Scale the whole SVG uniformly. Board 96 (a little under the hero's 112); shot sizes 64 / 128 / 256."
+  },
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "shadow",
+        "part": "contactShadow",
+        "at": [
+          0,
+          2
+        ],
+        "params": {},
+        "z": 0
+      },
+      {
+        "id": "spark1",
+        "part": "sparkle5",
+        "at": [
+          -36,
+          -70
+        ],
+        "visible": false,
+        "z": 4
+      },
+      {
+        "id": "spark2",
+        "part": "sparkle5",
+        "at": [
+          28,
+          -78
+        ],
+        "visible": false,
+        "angle": 20,
+        "z": 4
+      },
+      {
+        "id": "spark3",
+        "part": "sparkle5",
+        "at": [
+          8,
+          -30
+        ],
+        "visible": false,
+        "angle": -15,
+        "z": 4
+      },
+      {
+        "id": "hip",
+        "part": "group",
+        "at": [
+          0,
+          0
+        ],
+        "z": 1,
+        "children": [
+          {
+            "id": "body",
+            "part": "slimeBody",
+            "at": [
+              0,
+              0
+            ],
+            "z": 1,
+            "children": [
+              {
+                "id": "eyeL",
+                "part": "monsterEye",
+                "at": [
+                  -20,
+                  -34
+                ],
+                "z": 2
+              },
+              {
+                "id": "eyeR",
+                "part": "monsterEye",
+                "at": [
+                  -3,
+                  -36
+                ],
+                "z": 2,
+                "scale": 1.05
+              },
+              {
+                "id": "mouth",
+                "part": "mouthSmile",
+                "at": [
+                  -12,
+                  -20
+                ],
+                "z": 2
+              },
+              {
+                "id": "cheek",
+                "part": "blushDot",
+                "at": [
+                  -28,
+                  -24
+                ],
+                "z": 2
+              },
+              {
+                "id": "sprout",
+                "part": "sproutStem",
+                "at": [
+                  5,
+                  -57
+                ],
+                "angle": 8,
+                "z": 3,
+                "children": [
+                  {
+                    "id": "leafA",
+                    "part": "sproutLeaf",
+                    "at": [
+                      0,
+                      -16
+                    ],
+                    "angle": -28
+                  },
+                  {
+                    "id": "leafB",
+                    "part": "sproutLeafFlip",
+                    "at": [
+                      0,
+                      -13
+                    ],
+                    "angle": 30
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "poses": {
+    "idle": {},
+    "hurt": {
+      "hip": {
+        "x": 8,
+        "y": 3,
+        "angle": 6
+      },
+      "body": {
+        "scaleX": 1.18,
+        "scaleY": 0.78
+      },
+      "eyeL": {
+        "part": "monsterEyeSquint"
+      },
+      "eyeR": {
+        "part": "monsterEyeSquint"
+      },
+      "mouth": {
+        "part": "mouthO"
+      },
+      "sprout": {
+        "angle": 22
+      },
+      "spark1": {
+        "visible": false
+      },
+      "spark2": {
+        "visible": false
+      },
+      "spark3": {
+        "visible": false
+      }
+    },
+    "defeated": {
+      "hip": {
+        "x": -22,
+        "y": -26,
+        "angle": -16
+      },
+      "body": {
+        "scaleX": 0.82,
+        "scaleY": 1.22
+      },
+      "eyeL": {
+        "part": "monsterEyeHappy"
+      },
+      "eyeR": {
+        "part": "monsterEyeHappy"
+      },
+      "mouth": {
+        "part": "mouthGrin"
+      },
+      "sprout": {
+        "angle": -18
+      },
+      "leafA": {
+        "angle": -50
+      },
+      "leafB": {
+        "angle": 48
+      },
+      "shadow": {
+        "scaleX": 0.7,
+        "scaleY": 0.7,
+        "x": 16
+      },
+      "spark1": {
+        "visible": true
+      },
+      "spark2": {
+        "visible": true
+      },
+      "spark3": {
+        "visible": true
+      }
+    }
+  },
+  "idle": [
+    {
+      "node": "body",
+      "prop": "scaleY",
+      "amp": 0.06,
+      "hz": 0.7
+    },
+    {
+      "node": "body",
+      "prop": "scaleX",
+      "amp": -0.04,
+      "hz": 0.7
+    },
+    {
+      "node": "sprout",
+      "prop": "angle",
+      "amp": 10,
+      "hz": 0.7,
+      "phase": 0.8
+    },
+    {
+      "node": "leafA",
+      "prop": "angle",
+      "amp": 8,
+      "hz": 1.1
+    }
+  ],
+  "states": {
+    "idle": {
+      "pose": "idle",
+      "loop": true,
+      "duration": 2000,
+      "easing": "ease-in-out",
+      "reducedMotion": {
+        "type": "static",
+        "pose": "idle"
+      },
+      "note": "Soft squash-and-stretch breath and a swaying sprout. Same loops as the lineart-demo slime.",
+      "tracks": [
+        {
+          "node": "body",
+          "prop": "scaleY",
+          "amp": 0.06,
+          "hz": 0.7
+        },
+        {
+          "node": "body",
+          "prop": "scaleX",
+          "amp": -0.04,
+          "hz": 0.7
+        },
+        {
+          "node": "sprout",
+          "prop": "angle",
+          "amp": 10,
+          "hz": 0.7,
+          "phase": 0.8
+        },
+        {
+          "node": "leafA",
+          "prop": "angle",
+          "amp": 8,
+          "hz": 1.1
+        }
+      ]
+    },
+    "hurt": {
+      "pose": "hurt",
+      "loop": false,
+      "duration": 520,
+      "reducedMotion": {
+        "type": "static",
+        "pose": "hurt"
+      },
+      "note": "Brief squash and squint, a little recoil away from the hero. No wounds.",
+      "keyframes": [
+        {
+          "t": 0,
+          "pose": "idle",
+          "easing": "ease-out"
+        },
+        {
+          "t": 120,
+          "pose": "hurt",
+          "easing": "ease-out"
+        },
+        {
+          "t": 320,
+          "pose": "hurt",
+          "easing": "ease-in-out"
+        },
+        {
+          "t": 520,
+          "pose": "hurt"
+        }
+      ]
+    },
+    "defeated": {
+      "pose": "defeated",
+      "loop": false,
+      "duration": 800,
+      "reducedMotion": {
+        "type": "static",
+        "pose": "defeated"
+      },
+      "note": "From the flinch, boing up and off to the left with garden sparkles. Going home, not popping as a death. Reduced motion: static boing pose, sparkles still.",
+      "keyframes": [
+        {
+          "t": 0,
+          "pose": "hurt",
+          "easing": "ease-in"
+        },
+        {
+          "t": 280,
+          "pose": "defeated",
+          "easing": "ease-in-out"
+        },
+        {
+          "t": 800,
+          "pose": "defeated"
+        }
+      ]
+    }
+  },
+  "control": {
+    "node": "sprout",
+    "prop": "angle",
+    "min": -60,
+    "max": 60,
+    "label": "sprout angle (stem joint)"
+  },
+  "notes": "Slice fodder. Same creature as the lineart-demo garden slime: squat mint mound, sprout with two leaves, blush, left-facing smile. figure.garden body, figure.leaf leaves, line.onFigure outlines. Not the Dragon Quest teardrop-with-curl, not the shipped 3D figurine. HP and intent are live text in slots elsewhere; this recipe draws no text or numbers. Required poses: idle, hurt, defeated."
+}

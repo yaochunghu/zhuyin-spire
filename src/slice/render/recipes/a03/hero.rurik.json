@@ -1,0 +1,1073 @@
+{
+  "id": "hero.rurik",
+  "version": 1,
+  "item": "VS-A03",
+  "title": "共鳴武者 留里克 (VS-A03)",
+  "class": "echoMage",
+  "hero": "rurik",
+  "facing": "right",
+  "viewBox": [
+    0,
+    0,
+    260,
+    210
+  ],
+  "anchor": {
+    "foot": [
+      100,
+      176
+    ]
+  },
+  "size": {
+    "designBodyH": 142,
+    "board": 112,
+    "small": 64,
+    "large": 224
+  },
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "shadow",
+        "part": "shadow",
+        "at": [
+          2,
+          2
+        ],
+        "z": -5
+      },
+      {
+        "id": "hip",
+        "part": "group",
+        "at": [
+          0,
+          -56
+        ],
+        "z": 0,
+        "children": [
+          {
+            "id": "legB",
+            "part": "thigh",
+            "at": [
+              -6,
+              2
+            ],
+            "angle": 12,
+            "z": -1,
+            "children": [
+              {
+                "id": "shinB",
+                "part": "shin",
+                "at": [
+                  0,
+                  30
+                ],
+                "angle": -6,
+                "children": [
+                  {
+                    "id": "wrapB",
+                    "part": "ankleWrap",
+                    "at": [
+                      0,
+                      24
+                    ],
+                    "z": 1
+                  },
+                  {
+                    "id": "shoeB",
+                    "part": "shoe",
+                    "at": [
+                      0,
+                      26
+                    ],
+                    "angle": -6,
+                    "z": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "legF",
+            "part": "thigh",
+            "at": [
+              6,
+              2
+            ],
+            "angle": -12,
+            "z": 1,
+            "children": [
+              {
+                "id": "shinF",
+                "part": "shin",
+                "at": [
+                  0,
+                  30
+                ],
+                "angle": 5,
+                "children": [
+                  {
+                    "id": "wrapF",
+                    "part": "ankleWrap",
+                    "at": [
+                      0,
+                      24
+                    ],
+                    "z": 1
+                  },
+                  {
+                    "id": "shoeF",
+                    "part": "shoe",
+                    "at": [
+                      0,
+                      26
+                    ],
+                    "angle": 5,
+                    "z": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "torso",
+            "part": "jacket",
+            "at": [
+              0,
+              0
+            ],
+            "z": 2,
+            "children": [
+              {
+                "id": "collar",
+                "part": "collar",
+                "at": [
+                  1,
+                  -41
+                ],
+                "z": 3
+              },
+              {
+                "id": "sash",
+                "part": "sash",
+                "at": [
+                  0,
+                  -14
+                ],
+                "z": 4,
+                "children": [
+                  {
+                    "id": "sashTies",
+                    "part": "sashTies",
+                    "at": [
+                      13,
+                      1
+                    ],
+                    "z": 1
+                  }
+                ]
+              },
+              {
+                "id": "frog1",
+                "part": "frogKnot",
+                "at": [
+                  3,
+                  -28
+                ],
+                "angle": 18,
+                "z": 3
+              },
+              {
+                "id": "frog2",
+                "part": "frogKnot",
+                "at": [
+                  5,
+                  -20
+                ],
+                "angle": 18,
+                "z": 3
+              },
+              {
+                "id": "sprig",
+                "part": "sprig",
+                "at": [
+                  5,
+                  -26
+                ],
+                "scale": 1.3,
+                "z": 3
+              },
+              {
+                "id": "armB",
+                "part": "sleeve",
+                "at": [
+                  -7,
+                  -35
+                ],
+                "angle": -18,
+                "z": -1,
+                "children": [
+                  {
+                    "id": "cuffB",
+                    "part": "cuff",
+                    "at": [
+                      0,
+                      17
+                    ]
+                  },
+                  {
+                    "id": "foreB",
+                    "part": "forearm",
+                    "at": [
+                      0,
+                      17
+                    ],
+                    "angle": -108,
+                    "children": [
+                      {
+                        "id": "handB",
+                        "part": "fist",
+                        "at": [
+                          0,
+                          14
+                        ],
+                        "angle": 8
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "head",
+                "part": "head",
+                "at": [
+                  3,
+                  -56
+                ],
+                "angle": -8,
+                "z": 3,
+                "children": [
+                  {
+                    "id": "ear",
+                    "part": "ear",
+                    "at": [
+                      -12,
+                      1
+                    ],
+                    "z": -1
+                  },
+                  {
+                    "id": "blushL",
+                    "part": "blush",
+                    "at": [
+                      -5,
+                      5
+                    ],
+                    "z": 1
+                  },
+                  {
+                    "id": "blushR",
+                    "part": "blush",
+                    "at": [
+                      8,
+                      4.5
+                    ],
+                    "z": 1
+                  },
+                  {
+                    "id": "eyeB",
+                    "part": "eye",
+                    "at": [
+                      -3.2,
+                      -1.2
+                    ],
+                    "scale": 0.82,
+                    "z": 2
+                  },
+                  {
+                    "id": "eyeF",
+                    "part": "eye",
+                    "at": [
+                      6.2,
+                      -1.0
+                    ],
+                    "z": 2
+                  },
+                  {
+                    "id": "browB",
+                    "part": "brow",
+                    "at": [
+                      -3.2,
+                      -5.0
+                    ],
+                    "scale": 0.85,
+                    "z": 3
+                  },
+                  {
+                    "id": "browF",
+                    "part": "brow",
+                    "at": [
+                      6.2,
+                      -4.8
+                    ],
+                    "z": 3
+                  },
+                  {
+                    "id": "mouth",
+                    "part": "smile",
+                    "at": [
+                      5.0,
+                      5.5
+                    ],
+                    "z": 2
+                  },
+                  {
+                    "id": "hair",
+                    "part": "hairCap",
+                    "at": [
+                      0,
+                      0
+                    ],
+                    "z": 4
+                  },
+                  {
+                    "id": "topknot",
+                    "part": "topknot",
+                    "at": [
+                      -3,
+                      -16
+                    ],
+                    "z": 5,
+                    "children": [
+                      {
+                        "id": "ribbon",
+                        "part": "ribbon",
+                        "at": [
+                          0,
+                          1
+                        ],
+                        "z": 1
+                      }
+                    ]
+                  },
+                  {
+                    "id": "swirls",
+                    "part": "group",
+                    "at": [
+                      0,
+                      -4
+                    ],
+                    "z": 6,
+                    "visible": false,
+                    "children": [
+                      {
+                        "id": "swirl1",
+                        "part": "swirl",
+                        "at": [
+                          -20,
+                          -6
+                        ],
+                        "angle": -25,
+                        "scale": 1.15
+                      },
+                      {
+                        "id": "swirl2",
+                        "part": "swirl",
+                        "at": [
+                          18,
+                          -8
+                        ],
+                        "angle": 40
+                      },
+                      {
+                        "id": "swirl3",
+                        "part": "swirl",
+                        "at": [
+                          2,
+                          -22
+                        ],
+                        "angle": 10,
+                        "scale": 0.85
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "armF",
+                "part": "sleeve",
+                "at": [
+                  9,
+                  -36
+                ],
+                "angle": -42,
+                "z": 4,
+                "children": [
+                  {
+                    "id": "cuffF",
+                    "part": "cuff",
+                    "at": [
+                      0,
+                      17
+                    ]
+                  },
+                  {
+                    "id": "foreF",
+                    "part": "forearm",
+                    "at": [
+                      0,
+                      17
+                    ],
+                    "angle": -98,
+                    "children": [
+                      {
+                        "id": "handF",
+                        "part": "fist",
+                        "at": [
+                          0,
+                          14
+                        ],
+                        "angle": 15,
+                        "children": [
+                          {
+                            "id": "waves",
+                            "part": "group",
+                            "at": [
+                              0,
+                              8
+                            ],
+                            "z": 4,
+                            "visible": false,
+                            "children": [
+                              {
+                                "id": "wave1",
+                                "part": "soundWave",
+                                "at": [
+                                  0,
+                                  8
+                                ],
+                                "angle": 90,
+                                "scale": 0.7
+                              },
+                              {
+                                "id": "wave2",
+                                "part": "soundWave",
+                                "at": [
+                                  0,
+                                  20
+                                ],
+                                "angle": 90
+                              },
+                              {
+                                "id": "wave3",
+                                "part": "soundWave",
+                                "at": [
+                                  0,
+                                  34
+                                ],
+                                "angle": 90,
+                                "scale": 1.3
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "poses": {
+    "idle": {},
+    "attackAnticipation": {
+      "hip": {
+        "x": -4.0,
+        "angle": -6.0
+      },
+      "torso": {
+        "angle": -8.0
+      },
+      "head": {
+        "angle": -4.0
+      },
+      "armF": {
+        "angle": -28.0
+      },
+      "foreF": {
+        "angle": -120.0
+      },
+      "handF": {
+        "part": "fist",
+        "angle": 10.0
+      },
+      "armB": {
+        "angle": -8.0
+      },
+      "foreB": {
+        "angle": -90.0
+      },
+      "legF": {
+        "angle": -8.0
+      },
+      "shinF": {
+        "angle": 4.0
+      },
+      "legB": {
+        "angle": 18.0
+      },
+      "shinB": {
+        "angle": -8.0
+      },
+      "waves": {
+        "visible": false
+      }
+    },
+    "attack": {
+      "hip": {
+        "x": 8.0,
+        "angle": 6.0
+      },
+      "torso": {
+        "angle": 8.0
+      },
+      "head": {
+        "angle": 2.0
+      },
+      "armF": {
+        "angle": -92.0
+      },
+      "foreF": {
+        "angle": -12.0
+      },
+      "handF": {
+        "part": "palm",
+        "angle": 10.0
+      },
+      "armB": {
+        "angle": 8.0
+      },
+      "foreB": {
+        "angle": -50.0
+      },
+      "legF": {
+        "angle": -26.0
+      },
+      "shinF": {
+        "angle": 8.0
+      },
+      "legB": {
+        "angle": 20.0
+      },
+      "shinB": {
+        "angle": -4.0
+      },
+      "waves": {
+        "visible": true
+      },
+      "mouth": {
+        "part": "smile"
+      }
+    },
+    "attackRecover": {
+      "hip": {
+        "x": 4.0,
+        "angle": 3.0
+      },
+      "torso": {
+        "angle": 3.0
+      },
+      "head": {
+        "angle": -4.0
+      },
+      "armF": {
+        "angle": -75.0
+      },
+      "foreF": {
+        "angle": -28.0
+      },
+      "handF": {
+        "part": "palm",
+        "angle": 8.0
+      },
+      "armB": {
+        "angle": -10.0
+      },
+      "foreB": {
+        "angle": -90.0
+      },
+      "legF": {
+        "angle": -16.0
+      },
+      "shinF": {
+        "angle": 6.0
+      },
+      "legB": {
+        "angle": 14.0
+      },
+      "shinB": {
+        "angle": -6.0
+      },
+      "waves": {
+        "visible": true
+      }
+    },
+    "hurt": {
+      "hip": {
+        "x": -14.0,
+        "angle": -10.0
+      },
+      "torso": {
+        "angle": -8.0
+      },
+      "head": {
+        "angle": -16.0
+      },
+      "armF": {
+        "angle": -70.0
+      },
+      "foreF": {
+        "angle": -100.0
+      },
+      "handF": {
+        "part": "fist",
+        "angle": -15.0
+      },
+      "armB": {
+        "angle": 16.0
+      },
+      "foreB": {
+        "angle": -70.0
+      },
+      "legF": {
+        "angle": 6.0
+      },
+      "shinF": {
+        "angle": 14.0
+      },
+      "shoeF": {
+        "angle": 16.0
+      },
+      "legB": {
+        "angle": 26.0
+      },
+      "shinB": {
+        "angle": -6.0
+      },
+      "eyeF": {
+        "part": "eyeSquint"
+      },
+      "eyeB": {
+        "part": "eyeSquint"
+      },
+      "browF": {
+        "angle": 14.0
+      },
+      "browB": {
+        "angle": 10.0
+      },
+      "mouth": {
+        "part": "mouthO"
+      },
+      "waves": {
+        "visible": false
+      },
+      "swirls": {
+        "visible": false
+      }
+    },
+    "faintFall": {
+      "hip": {
+        "x": -10.0,
+        "y": 20.0,
+        "angle": -16.0
+      },
+      "torso": {
+        "angle": -38.0
+      },
+      "head": {
+        "angle": -18.0
+      },
+      "armF": {
+        "angle": -30.0
+      },
+      "foreF": {
+        "angle": -60.0
+      },
+      "handF": {
+        "part": "fist",
+        "angle": -8.0
+      },
+      "armB": {
+        "angle": 24.0
+      },
+      "foreB": {
+        "angle": -40.0
+      },
+      "legF": {
+        "angle": -28.0
+      },
+      "shinF": {
+        "angle": 22.0
+      },
+      "shoeF": {
+        "angle": 8.0
+      },
+      "legB": {
+        "angle": 36.0
+      },
+      "shinB": {
+        "angle": -18.0
+      },
+      "shoeB": {
+        "angle": -6.0
+      },
+      "eyeF": {
+        "part": "eyeSleepy"
+      },
+      "eyeB": {
+        "part": "eyeSleepy"
+      },
+      "browF": {
+        "angle": -4.0
+      },
+      "browB": {
+        "angle": -4.0
+      },
+      "mouth": {
+        "part": "mouthSleepy"
+      },
+      "shadow": {
+        "scaleX": 1.5,
+        "scaleY": 0.95,
+        "x": -4.0
+      },
+      "sashTies": {
+        "angle": 8.0
+      },
+      "ribbon": {
+        "angle": -6.0
+      },
+      "waves": {
+        "visible": false
+      },
+      "swirls": {
+        "visible": true
+      }
+    },
+    "faint": {
+      "hip": {
+        "x": -6.0,
+        "y": 44.0,
+        "angle": -12.0
+      },
+      "torso": {
+        "angle": -76.0
+      },
+      "head": {
+        "angle": -8.0
+      },
+      "armF": {
+        "angle": 50.0
+      },
+      "foreF": {
+        "angle": -30.0
+      },
+      "handF": {
+        "part": "fist",
+        "angle": 0.0
+      },
+      "armB": {
+        "angle": -50.0
+      },
+      "foreB": {
+        "angle": -40.0
+      },
+      "legF": {
+        "angle": -88.0
+      },
+      "shinF": {
+        "angle": 10.0
+      },
+      "shoeF": {
+        "angle": 4.0
+      },
+      "legB": {
+        "angle": -70.0
+      },
+      "shinB": {
+        "angle": 38.0
+      },
+      "shoeB": {
+        "angle": 8.0
+      },
+      "eyeF": {
+        "part": "eyeSleepy"
+      },
+      "eyeB": {
+        "part": "eyeSleepy"
+      },
+      "browF": {
+        "angle": -8.0
+      },
+      "browB": {
+        "angle": -8.0
+      },
+      "mouth": {
+        "part": "mouthSleepy"
+      },
+      "shadow": {
+        "scaleX": 2.2,
+        "scaleY": 0.85,
+        "x": -8.0
+      },
+      "sashTies": {
+        "angle": 20.0
+      },
+      "ribbon": {
+        "angle": -12.0
+      },
+      "waves": {
+        "visible": false
+      },
+      "swirls": {
+        "visible": true
+      }
+    }
+  },
+  "idle": [
+    {
+      "node": "torso",
+      "prop": "y",
+      "amp": -2.0,
+      "hz": 0.45
+    },
+    {
+      "node": "head",
+      "prop": "angle",
+      "amp": 3,
+      "hz": 0.35,
+      "phase": 0.6
+    },
+    {
+      "node": "ribbon",
+      "prop": "angle",
+      "amp": 10,
+      "hz": 0.7
+    },
+    {
+      "node": "sashTies",
+      "prop": "angle",
+      "amp": 6,
+      "hz": 0.5,
+      "phase": 0.8
+    },
+    {
+      "node": "armF",
+      "prop": "angle",
+      "amp": 3,
+      "hz": 0.45,
+      "phase": 1.2
+    }
+  ],
+  "states": {
+    "idle": {
+      "pose": "idle",
+      "loop": true,
+      "duration": 2200,
+      "easing": "ease-in-out",
+      "reducedMotion": {
+        "type": "static",
+        "pose": "idle"
+      },
+      "note": "Breathing loop, a listening head sway, ribbon and sash-tie drift. Ready stance is held.",
+      "tracks": [
+        {
+          "node": "torso",
+          "prop": "y",
+          "amp": -2.0,
+          "hz": 0.45,
+          "phase": 0
+        },
+        {
+          "node": "head",
+          "prop": "angle",
+          "amp": 3,
+          "hz": 0.35,
+          "phase": 0.6
+        },
+        {
+          "node": "ribbon",
+          "prop": "angle",
+          "amp": 10,
+          "hz": 0.7,
+          "phase": 0
+        },
+        {
+          "node": "sashTies",
+          "prop": "angle",
+          "amp": 6,
+          "hz": 0.5,
+          "phase": 0.8
+        },
+        {
+          "node": "armF",
+          "prop": "angle",
+          "amp": 3,
+          "hz": 0.45,
+          "phase": 1.2
+        }
+      ]
+    },
+    "attack": {
+      "pose": "attack",
+      "loop": false,
+      "duration": 720,
+      "reducedMotion": {
+        "type": "static",
+        "pose": "attack"
+      },
+      "note": "Anticipation, palm-push strike with ripples, short recover. One-shot.",
+      "keyframes": [
+        {
+          "t": 0,
+          "pose": "idle",
+          "easing": "ease-out"
+        },
+        {
+          "t": 180,
+          "pose": "attackAnticipation",
+          "easing": "ease-in"
+        },
+        {
+          "t": 340,
+          "pose": "attack",
+          "easing": "ease-out"
+        },
+        {
+          "t": 520,
+          "pose": "attack",
+          "easing": "ease-in-out"
+        },
+        {
+          "t": 720,
+          "pose": "attackRecover"
+        }
+      ]
+    },
+    "hurt": {
+      "pose": "hurt",
+      "loop": false,
+      "duration": 520,
+      "reducedMotion": {
+        "type": "static",
+        "pose": "hurt"
+      },
+      "note": "Quick flinch back, brief hold, then a soft settle toward idle if HP remains. One-shot.",
+      "keyframes": [
+        {
+          "t": 0,
+          "pose": "idle",
+          "easing": "ease-out"
+        },
+        {
+          "t": 120,
+          "pose": "hurt",
+          "easing": "ease-out"
+        },
+        {
+          "t": 320,
+          "pose": "hurt",
+          "easing": "ease-in-out"
+        },
+        {
+          "t": 520,
+          "pose": "hurt"
+        }
+      ]
+    },
+    "faint": {
+      "pose": "faint",
+      "loop": false,
+      "duration": 1100,
+      "reducedMotion": {
+        "type": "static",
+        "pose": "faint"
+      },
+      "note": "From the hurt flinch, fall, then a full lie-down with swirly gold stars around the head (bible §1.5). After 1100 ms the lie holds; the stars orbit if motion is on. Reduced motion: static lying pose with stars still, no orbit.",
+      "keyframes": [
+        {
+          "t": 0,
+          "pose": "hurt",
+          "easing": "ease-in"
+        },
+        {
+          "t": 280,
+          "pose": "faintFall",
+          "easing": "ease-in-out"
+        },
+        {
+          "t": 800,
+          "pose": "faint",
+          "easing": "ease-out"
+        },
+        {
+          "t": 1100,
+          "pose": "faint"
+        }
+      ],
+      "after": {
+        "loop": true,
+        "duration": 2800,
+        "easing": "linear",
+        "reducedMotion": {
+          "type": "static",
+          "pose": "faint"
+        },
+        "tracks": [
+          {
+            "node": "swirls",
+            "prop": "angle",
+            "from": 0,
+            "to": 360,
+            "easing": "linear",
+            "note": "Stars circle the head once per 2800 ms. A sine amp would only rock; this is a full orbit."
+          },
+          {
+            "node": "swirl1",
+            "prop": "angle",
+            "amp": 16,
+            "hz": 0.45
+          },
+          {
+            "node": "swirl2",
+            "prop": "angle",
+            "amp": 14,
+            "hz": 0.5,
+            "phase": 1.0
+          },
+          {
+            "node": "swirl3",
+            "prop": "angle",
+            "amp": 12,
+            "hz": 0.4,
+            "phase": 0.4
+          }
+        ]
+      }
+    }
+  },
+  "control": {
+    "node": "armF",
+    "prop": "angle",
+    "min": -150,
+    "max": 20,
+    "label": "armF angle (shoulder joint)"
+  },
+  "notes": "Required poses: idle, attack, hurt, faint. Defend and cast are not in the slice. hero.accent is used only in this 共鳴武者 recipe (ribbon, collar, cuffs, sash, frog knots, ankle wraps, shoe swirl). The current VS-02 loadRecipe allows hero.accent only when id === 'hero'; please accept id 'hero.rurik' / class echoMage as well. New parts are in parts.json (same primitive format as VS-A02). `poses`, `states`, `viewBox`, `anchor`, `visible`, `scaleX`/`scaleY`, and part swaps are additive on RECIPE_SPEC v1."
+}

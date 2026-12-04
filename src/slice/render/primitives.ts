@@ -7,7 +7,7 @@ import { col } from './theme';
  * come from the recipe node's params (pose params replace the base object).
  */
 export type Primitive = {
-  op: 'path' | 'circle' | 'ellipse' | 'line' | 'roundRect';
+  op: 'path' | 'circle' | 'ellipse' | 'line' | 'roundRect' | 'arc' | 'shape';
   d?: string;
   cx?: number | string;
   cy?: number | string;
@@ -28,6 +28,12 @@ export type Primitive = {
   dash?: string;
   fillRule?: string;
   alpha?: number | string;
+  /** arc: start and end angle in radians (VS-A02..A04). */
+  a0?: number | string;
+  a1?: number | string;
+  /** shape: points; closed unless `closed` is false. On `path`, `closed` is informational. */
+  pts?: [number, number][];
+  closed?: boolean;
 };
 
 const ns = 'http://www.w3.org/2000/svg';
@@ -45,9 +51,9 @@ function paint(node: SVGElement, prim: Primitive, params: Record<string, unknown
   const width = subst(prim.w, params);
   const dash = subst(prim.dash, params);
   const alpha = subst(prim.alpha, params);
-  node.setAttribute('fill', typeof fill === 'string' && fill !== 'none' ? col(fill) : 'none');
+  node.setAttribute('fill', typeof fill === 'string' && fill !== 'none' && fill !== '0' ? col(fill) : 'none');
   if (prim.fillRule) node.setAttribute('fill-rule', prim.fillRule);
-  if (typeof stroke === 'string' && stroke !== 'none') {
+  if (typeof stroke === 'string' && stroke !== 'none' && stroke !== '0') {
     node.setAttribute('stroke', col(stroke));
     node.setAttribute('stroke-width', String(width ?? 1));
     node.setAttribute('stroke-linecap', 'round');
@@ -69,8 +75,26 @@ function el(tag: string, attrs: Record<string, string | number | undefined>, pri
   return paint(node, prim, params);
 }
 
+function num(value: unknown, params: Record<string, unknown>): number {
+  const n = Number(subst(value, params));
+  if (!Number.isFinite(n)) throw new Error('Invalid slice primitive number');
+  return n;
+}
+
 export function drawPrimitive(prim: Primitive, params: Record<string, unknown> = {}): SVGElement {
   if (prim.op === 'path') return el('path', { d: prim.d }, prim, params);
+  if (prim.op === 'arc') {
+    // Same SVG arc as Art's preview renderer (VS-A04 preview.html drawPrim).
+    const [cx, cy, r, a0, a1] = [prim.cx, prim.cy, prim.r, prim.a0, prim.a1].map((v) => num(v, params)) as [number, number, number, number, number];
+    const large = Math.abs(a1 - a0) > Math.PI ? 1 : 0;
+    const sweep = a1 > a0 ? 1 : 0;
+    const d = `M ${cx + Math.cos(a0) * r} ${cy + Math.sin(a0) * r} A ${r} ${r} 0 ${large} ${sweep} ${cx + Math.cos(a1) * r} ${cy + Math.sin(a1) * r}`;
+    return el('path', { d }, { ...prim, fill: prim.fill ?? 'none' }, params);
+  }
+  if (prim.op === 'shape') {
+    const d = (prim.pts ?? []).map((p, i) => `${i ? 'L' : 'M'} ${p[0]} ${p[1]}`).join(' ') + (prim.closed !== false ? ' Z' : '');
+    return el('path', { d }, prim, params);
+  }
   if (prim.op === 'circle') return el('circle', { cx: prim.cx, cy: prim.cy, r: prim.r }, prim, params);
   if (prim.op === 'ellipse') return el('ellipse', { cx: prim.cx, cy: prim.cy, rx: prim.rx, ry: prim.ry }, prim, params);
   if (prim.op === 'line') return el('line', { x1: prim.x1, y1: prim.y1, x2: prim.x2, y2: prim.y2 }, prim, params);

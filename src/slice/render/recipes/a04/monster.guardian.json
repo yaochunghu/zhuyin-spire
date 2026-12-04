@@ -1,0 +1,604 @@
+{
+  "id": "monster.guardian",
+  "version": 1,
+  "item": "VS-A04",
+  "title": "塔守護獸 (VS-A04)",
+  "class": "monster",
+  "monster": "guardian",
+  "facing": "left",
+  "viewBox": [
+    0,
+    0,
+    360,
+    340
+  ],
+  "anchor": {
+    "foot": [
+      196,
+      272
+    ]
+  },
+  "size": {
+    "designBodyH": 196,
+    "board": 160,
+    "small": 64,
+    "large": 256,
+    "note": "Heights in CSS px from sole to the lantern hook (the crest sits above the head). Board 160 vs the fodder board 96, about 1.67×, so the boss is clearly larger on the board. Shot sizes 64 / 128 / 256 scale the whole SVG uniformly."
+  },
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "shadow",
+        "part": "contactShadow",
+        "at": [
+          0,
+          3
+        ],
+        "z": 0
+      },
+      {
+        "id": "hip",
+        "part": "group",
+        "at": [
+          0,
+          0
+        ],
+        "z": 1,
+        "children": [
+          {
+            "id": "legR",
+            "part": "guardianLeg",
+            "at": [
+              22,
+              -44
+            ],
+            "angle": -10,
+            "z": 0
+          },
+          {
+            "id": "legL",
+            "part": "guardianLeg",
+            "at": [
+              -24,
+              -44
+            ],
+            "angle": 12,
+            "z": 0
+          },
+          {
+            "id": "torso",
+            "part": "guardianBody",
+            "at": [
+              0,
+              -86
+            ],
+            "z": 1,
+            "children": [
+              {
+                "id": "maneL",
+                "part": "maneLeafFlip",
+                "at": [
+                  -18,
+                  -36
+                ],
+                "angle": -100,
+                "z": 2
+              },
+              {
+                "id": "maneR",
+                "part": "maneLeaf",
+                "at": [
+                  16,
+                  -36
+                ],
+                "angle": 100,
+                "z": 2
+              },
+              {
+                "id": "maneL2",
+                "part": "maneLeaf",
+                "at": [
+                  -8,
+                  -42
+                ],
+                "angle": -150,
+                "z": 2
+              },
+              {
+                "id": "maneR2",
+                "part": "maneLeafFlip",
+                "at": [
+                  8,
+                  -42
+                ],
+                "angle": 150,
+                "z": 2
+              },
+              {
+                "id": "armR",
+                "part": "guardianArm",
+                "at": [
+                  52,
+                  -8
+                ],
+                "angle": -32,
+                "z": 0,
+                "children": [
+                  {
+                    "id": "pawR",
+                    "part": "guardianPaw",
+                    "at": [
+                      5,
+                      84
+                    ],
+                    "angle": 10,
+                    "z": 1
+                  }
+                ]
+              },
+              {
+                "id": "armL",
+                "part": "guardianArm",
+                "at": [
+                  -52,
+                  -8
+                ],
+                "angle": 32,
+                "z": 3,
+                "children": [
+                  {
+                    "id": "pawL",
+                    "part": "guardianPaw",
+                    "at": [
+                      5,
+                      84
+                    ],
+                    "angle": -8,
+                    "z": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "head",
+            "part": "guardianHead",
+            "at": [
+              -4,
+              -138
+            ],
+            "z": 3,
+            "children": [
+              {
+                "id": "earR",
+                "part": "guardianEarR",
+                "at": [
+                  18,
+                  -8
+                ],
+                "angle": 8,
+                "z": 0
+              },
+              {
+                "id": "earL",
+                "part": "guardianEar",
+                "at": [
+                  -22,
+                  -8
+                ],
+                "angle": -8,
+                "z": 0
+              },
+              {
+                "id": "eyeL",
+                "part": "monsterEye",
+                "at": [
+                  -12,
+                  -2
+                ],
+                "z": 2
+              },
+              {
+                "id": "eyeR",
+                "part": "monsterEye",
+                "at": [
+                  6,
+                  -3
+                ],
+                "z": 2
+              },
+              {
+                "id": "mouth",
+                "part": "mouthSmile",
+                "at": [
+                  -5,
+                  12
+                ],
+                "z": 2
+              },
+              {
+                "id": "cheek",
+                "part": "blushDot",
+                "at": [
+                  -22,
+                  8
+                ],
+                "z": 2,
+                "scale": 0.85
+              },
+              {
+                "id": "lantern",
+                "part": "guardianLantern",
+                "at": [
+                  0,
+                  -62
+                ],
+                "angle": 4,
+                "z": 3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "poses": {
+    "idle": {},
+    "hurt": {
+      "hip": {
+        "x": 16,
+        "y": 4,
+        "angle": 8
+      },
+      "torso": {
+        "angle": 6
+      },
+      "head": {
+        "angle": 10
+      },
+      "armL": {
+        "angle": -16
+      },
+      "armR": {
+        "angle": 12
+      },
+      "eyeL": {
+        "part": "monsterEyeSquint"
+      },
+      "eyeR": {
+        "part": "monsterEyeSquint"
+      },
+      "mouth": {
+        "part": "mouthO"
+      },
+      "lantern": {
+        "angle": 16
+      }
+    },
+    "bigHit": {
+      "hip": {
+        "x": 18,
+        "y": -4,
+        "angle": 16,
+        "scaleY": 1.06,
+        "scaleX": 1.04
+      },
+      "torso": {
+        "angle": 8
+      },
+      "head": {
+        "angle": -8
+      },
+      "legL": {
+        "angle": 22
+      },
+      "legR": {
+        "angle": -18
+      },
+      "armL": {
+        "angle": 205
+      },
+      "armR": {
+        "angle": 155
+      },
+      "pawL": {
+        "angle": 20
+      },
+      "pawR": {
+        "angle": -16
+      },
+      "mouth": {
+        "part": "mouthO"
+      },
+      "eyeL": {
+        "part": "monsterEye"
+      },
+      "eyeR": {
+        "part": "monsterEye"
+      },
+      "lantern": {
+        "angle": -10
+      },
+      "maneL": {
+        "angle": -20
+      },
+      "maneR": {
+        "angle": 20
+      }
+    },
+    "defeated": {
+      "hip": {
+        "x": 0,
+        "y": 18,
+        "angle": -4,
+        "scaleY": 0.92,
+        "scaleX": 1.06
+      },
+      "torso": {
+        "angle": -4
+      },
+      "head": {
+        "angle": 4,
+        "y": 6
+      },
+      "legL": {
+        "angle": 28
+      },
+      "legR": {
+        "angle": -24
+      },
+      "armL": {
+        "angle": 100
+      },
+      "armR": {
+        "angle": -100
+      },
+      "pawL": {
+        "angle": 20
+      },
+      "pawR": {
+        "angle": -16
+      },
+      "eyeL": {
+        "part": "monsterEyeHappy"
+      },
+      "eyeR": {
+        "part": "monsterEyeHappy"
+      },
+      "mouth": {
+        "part": "mouthGrin"
+      },
+      "lantern": {
+        "angle": 10
+      },
+      "maneL": {
+        "angle": -18
+      },
+      "maneR": {
+        "angle": 16
+      }
+    },
+    "telegraph": {
+      "hip": {
+        "x": 18,
+        "y": -4,
+        "angle": 16,
+        "scaleY": 1.06,
+        "scaleX": 1.04
+      },
+      "torso": {
+        "angle": 8
+      },
+      "head": {
+        "angle": -8
+      },
+      "legL": {
+        "angle": 22
+      },
+      "legR": {
+        "angle": -18
+      },
+      "armL": {
+        "angle": 205
+      },
+      "armR": {
+        "angle": 155
+      },
+      "pawL": {
+        "angle": 20
+      },
+      "pawR": {
+        "angle": -16
+      },
+      "mouth": {
+        "part": "mouthO"
+      },
+      "eyeL": {
+        "part": "monsterEye"
+      },
+      "eyeR": {
+        "part": "monsterEye"
+      },
+      "lantern": {
+        "angle": -10
+      },
+      "maneL": {
+        "angle": -20
+      },
+      "maneR": {
+        "angle": 20
+      }
+    }
+  },
+  "idle": [
+    {
+      "node": "torso",
+      "prop": "y",
+      "amp": -1.6,
+      "hz": 0.4
+    },
+    {
+      "node": "head",
+      "prop": "angle",
+      "amp": 3,
+      "hz": 0.35,
+      "phase": 0.5
+    },
+    {
+      "node": "lantern",
+      "prop": "angle",
+      "amp": 6,
+      "hz": 0.55,
+      "phase": 0.2
+    },
+    {
+      "node": "maneL",
+      "prop": "angle",
+      "amp": 5,
+      "hz": 0.45,
+      "phase": 0.7
+    },
+    {
+      "node": "armL",
+      "prop": "angle",
+      "amp": 3,
+      "hz": 0.4,
+      "phase": 1.0
+    }
+  ],
+  "states": {
+    "idle": {
+      "pose": "idle",
+      "loop": true,
+      "duration": 2400,
+      "easing": "ease-in-out",
+      "reducedMotion": {
+        "type": "static",
+        "pose": "idle"
+      },
+      "note": "Slow breath, a listening head, lantern sway, a little mane drift.",
+      "tracks": [
+        {
+          "node": "torso",
+          "prop": "y",
+          "amp": -1.6,
+          "hz": 0.4
+        },
+        {
+          "node": "head",
+          "prop": "angle",
+          "amp": 3,
+          "hz": 0.35,
+          "phase": 0.5
+        },
+        {
+          "node": "lantern",
+          "prop": "angle",
+          "amp": 6,
+          "hz": 0.55,
+          "phase": 0.2
+        },
+        {
+          "node": "maneL",
+          "prop": "angle",
+          "amp": 5,
+          "hz": 0.45,
+          "phase": 0.7
+        },
+        {
+          "node": "armL",
+          "prop": "angle",
+          "amp": 3,
+          "hz": 0.4,
+          "phase": 1.0
+        }
+      ]
+    },
+    "hurt": {
+      "pose": "hurt",
+      "loop": false,
+      "duration": 520,
+      "reducedMotion": {
+        "type": "static",
+        "pose": "hurt"
+      },
+      "note": "Brief flinch back and a squint. No cracks, no wounds, lantern stays on.",
+      "keyframes": [
+        {
+          "t": 0,
+          "pose": "idle",
+          "easing": "ease-out"
+        },
+        {
+          "t": 120,
+          "pose": "hurt",
+          "easing": "ease-out"
+        },
+        {
+          "t": 320,
+          "pose": "hurt",
+          "easing": "ease-in-out"
+        },
+        {
+          "t": 520,
+          "pose": "hurt"
+        }
+      ]
+    },
+    "bigHit": {
+      "pose": "bigHit",
+      "loop": false,
+      "duration": 0,
+      "reducedMotion": {
+        "type": "static",
+        "pose": "bigHit"
+      },
+      "note": "Held pose, shown one turn ahead (the 'big hit coming' tell). Not a played animation — Dev holds this pose while the A05 heavy/attack chip is up. The wind-up must read in greyscale and at small size by silhouette alone (both arms raised, body leaning back). Colour is never the only signal. Alias pose id: telegraph.",
+      "keyframes": [
+        {
+          "t": 0,
+          "pose": "bigHit"
+        }
+      ]
+    },
+    "defeated": {
+      "pose": "defeated",
+      "loop": false,
+      "duration": 800,
+      "reducedMotion": {
+        "type": "static",
+        "pose": "defeated"
+      },
+      "note": "Sits down calmly with a friendly face. The lantern is intact. Not destroyed, not a rubble pile, not a lying corpse.",
+      "keyframes": [
+        {
+          "t": 0,
+          "pose": "hurt",
+          "easing": "ease-in"
+        },
+        {
+          "t": 280,
+          "pose": "defeated",
+          "easing": "ease-in-out"
+        },
+        {
+          "t": 800,
+          "pose": "defeated"
+        }
+      ]
+    }
+  },
+  "control": {
+    "node": "armL",
+    "prop": "angle",
+    "min": -40,
+    "max": 220,
+    "label": "front arm angle (0 = hanging down)"
+  },
+  "notes": "Act I slice boss. A chubby sitting stone beast with a mossy mane and a small gold lantern crest — a garden tower-keeper, not a dragon and not a pagoda on a back. Faces screen-left. hero.accent is not used; gold uses ink.onPrimary outlines. Required poses: idle, hurt, bigHit (held 'big hit coming' tell; RECIPE_SPEC also called this telegraph — an identical alias is included), defeated (calm, friendly, not destroyed).",
+  "aliases": {
+    "telegraph": "bigHit"
+  }
+}
