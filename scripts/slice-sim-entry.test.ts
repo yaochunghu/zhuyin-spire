@@ -6,4 +6,4 @@ it('runs the slice simulator', () => {
   const output = main();
   if (process.env.ZS_SLICE_OUTPUT) writeFileSync(process.env.ZS_SLICE_OUTPUT, output);
   else console.log(output);
-}, 180_000);
+}, 300_000);

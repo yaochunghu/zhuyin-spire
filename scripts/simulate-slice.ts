@@ -2,6 +2,7 @@ import { getCard, resolveCard } from '../src/data/cards';
 import { ENEMIES, intentTotalDamage } from '../src/data/enemies';
 import {
   CHILD_PERSONAS,
+  SLICE_SIM_PERSONA_IDS,
   childDecisionSeed,
   chooseCombatAction,
   chooseMapNode,
@@ -33,13 +34,15 @@ function assert(ok: unknown, message: string): asserts ok {
   if (!ok) throw Error(message);
 }
 
-function simulate(seed: number, personaId: ChildPersonaId, roundtrip: boolean) {
+function simulate(seed: number, personaId: ChildPersonaId, roundtrip: boolean, earlyCheckpoint = false) {
   let s = createSliceRun(seed);
   startRun(s);
   const random = createChildRng(childDecisionSeed(seed));
   const persona = CHILD_PERSONAS[personaId];
   let steps = 0;
   let casts = 0;
+  let streak = 0;
+  let maxStreak = 0;
   let ms = 0;
   let fights = 0;
   let rests = 0;
@@ -48,9 +51,12 @@ function simulate(seed: number, personaId: ChildPersonaId, roundtrip: boolean) {
   let lastTurn = 0;
   const log: string[] = [];
   let resumed = false;
+  let checkpointReached = false;
   while (s.phase !== 'end' && steps < 2000) {
     steps++;
-    if (roundtrip && !resumed && steps > 3 && ['map', 'reward', 'rest'].includes(s.phase)) {
+    const checkpoint = ['map', 'reward', 'rest'].includes(s.phase);
+    if (checkpoint && steps > 3) checkpointReached = true;
+    if (roundtrip && !resumed && checkpoint && (steps > 3 || earlyCheckpoint)) {
       let raw = '';
       const storage = {
         setItem: (_k: string, v: string) => {
@@ -126,6 +132,8 @@ function simulate(seed: number, personaId: ChildPersonaId, roundtrip: boolean) {
         const decision = decideCast(persona, castAskFromPrompt(prompt, !c.parentHintUsed), random);
         if (decision.hint) useHint(s);
         casts++;
+        streak = nextWrongStreak(streak, decision.correct);
+        maxStreak = Math.max(maxStreak, streak);
         ms += decision.responseMs;
         played++;
         log.push(`cast:${action.uid}:${JSON.stringify(prompt)}:${JSON.stringify(decision.attempt)}`);
@@ -141,7 +149,11 @@ function simulate(seed: number, personaId: ChildPersonaId, roundtrip: boolean) {
     assert(fights === 4 && rests === 1 && rewards === 4, 'invalid winning shape');
   }
   log.push(JSON.stringify(s));
-  return { log: JSON.stringify(log), ending: s.ending, steps, casts, ms };
+  return { log: JSON.stringify(log), ending: s.ending, steps, casts, ms, maxStreak, checkpointReached };
+}
+
+export function nextWrongStreak(streak: number, correct: boolean): number {
+  return correct ? 0 : streak + 1;
 }
 
 function median(values: number[]): number {
@@ -164,17 +176,14 @@ export function main(): string {
   for (const id of ids) {
     assert(ENEMIES[id]!.pattern.some((intent) => intentTotalDamage(intent) > 0), `${id} has no damaging move`);
   }
-  lines.push(`Seeds per persona: ${n}; replay runs each seed twice with a JSON save/load at the first map/reward/rest checkpoint after initial actions and compares byte-for-byte.`);
+  lines.push(`Seeds per persona: ${n}; replay runs each seed twice with a JSON save/load at the first map/reward/rest checkpoint after initial actions (initial map if a run faints before another checkpoint) and compares byte-for-byte.`);
   lines.push('Minutes include sampled cast response time only; no per-action time is specified in the child model.');
-  lines.push('persona\tn\twin %\tfaint %\tmedian steps\tmedian minutes\tmedian casts');
-  for (const [id, label] of [
-    ['firstGrader', 'steady'],
-    ['struggling', 'struggling'],
-    ['strong', 'fast'],
-  ] as const) {
+  lines.push('persona\tn\twin %\tfaint %\tmedian steps\tmedian minutes\tmedian casts\tmax wrong streak\tmedian max wrong streak');
+  for (const id of SLICE_SIM_PERSONA_IDS) {
+    const label = CHILD_PERSONAS[id].balanceAlias;
     const runs = Array.from({ length: n }, (_, seed) => {
       const a = simulate(seed, id, false);
-      const b = simulate(seed, id, true);
+      const b = simulate(seed, id, true, !a.checkpointReached);
       assert(a.log === b.log, `replay mismatch ${id} ${seed}`);
       return a;
     });
@@ -182,10 +191,9 @@ export function main(): string {
     lines.push(
       `${label}\t${n}\t${(100 * wins / n).toFixed(1)}\t${(100 * (n - wins) / n).toFixed(1)}` +
       `\t${median(runs.map((r) => r.steps)).toFixed(1)}\t${(median(runs.map((r) => r.ms)) / 60000).toFixed(2)}` +
-      `\t${median(runs.map((r) => r.casts)).toFixed(1)}`,
+      `\t${median(runs.map((r) => r.casts)).toFixed(1)}\t${Math.max(...runs.map((r) => r.maxStreak))}` +
+      `\t${median(runs.map((r) => r.maxStreak)).toFixed(1)}`,
     );
   }
-  lines.push('confusable\t—\tnot in child model yet');
-  lines.push('mistap\t—\tnot in child model yet');
   return lines.join('\n');
 }

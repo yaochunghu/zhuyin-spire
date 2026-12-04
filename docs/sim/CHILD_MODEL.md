@@ -86,8 +86,8 @@ room. That escape is not a second model.
 ## Personas
 
 Roadmap names: `firstGrader` is steady, `strong` is fast, `struggling` stays
-struggling. P46-D01 adds `confusable` and `mistap` later. These three are the
-P45-04 set.
+struggling. These three remain the P45-04 Act I and `--sample` set.
+The slice sim also includes `confusable` and `mistap`; P46-D01 owns later Act I adoption.
 
 `firstTryP` is P(correct on the first math try) by tier, before the family
 delta. Tier 5 is the grade-2 tail. It is not a live Act I prompt yet, and it
@@ -100,19 +100,19 @@ on a retry.
 注音 rate replaces it. `firstGrader` is 0.8, `struggling` is 0.7, `strong`
 is 0.9, so a persona run is also one point on that sweep.
 
-| | firstGrader (steady) | struggling | strong (fast) |
-|--|--|--|--|
-| firstTryP T1–T5 | 0.92, 0.85, 0.72, 0.60, 0.45 | 0.60 flat | 0.97, 0.97, 0.97, 0.85, 0.75 |
-| retryP | 0.55 | 0.40 | 0.80 |
-| zhuyinP | 0.80 | 0.70 | 0.90 |
-| padTypoP | 0.03 | 0.08 | 0.01 |
-| hintP | 0.06 | 0.20 | 0.02 |
-| skipCastP | 0.12 | 0.22 | 0.05 |
-| zhuyinWrongToneP | 0.55 | 0.70 | 0.35 |
-| `<5s` | 0.18 | 0.08 | 0.62 |
-| `5-15s` | 0.52 | 0.28 | 0.30 |
-| `15-30s` | 0.24 | 0.40 | 0.07 |
-| `>30s` | 0.06 | 0.24 | 0.01 |
+| | firstGrader (steady) | struggling | confusable | mistap | strong (fast) |
+|--|--|--|--|--|--|
+| firstTryP T1–T5 | 0.92, 0.85, 0.72, 0.60, 0.45 | 0.60 flat | same as steady | same as steady | 0.97, 0.97, 0.97, 0.85, 0.75 |
+| retryP | 0.55 | 0.40 | 0.55 | 0.55 | 0.80 |
+| zhuyinP | 0.80 | 0.70 | 0.80 | 0.80 | 0.90 |
+| padTypoP | 0.03 | 0.08 | 0.03 | 0.03 | 0.01 |
+| hintP | 0.06 | 0.20 | 0.06 | 0.06 | 0.02 |
+| skipCastP | 0.12 | 0.22 | 0.12 | 0.12 | 0.05 |
+| zhuyinWrongToneP | 0.55 | 0.70 | 0.55 | 0.55 | 0.35 |
+| `<5s` | 0.18 | 0.08 | 0.18 | 0.18 | 0.62 |
+| `5-15s` | 0.52 | 0.28 | 0.52 | 0.52 | 0.30 |
+| `15-30s` | 0.24 | 0.40 | 0.24 | 0.24 | 0.07 |
+| `>30s` | 0.06 | 0.24 | 0.06 | 0.06 | 0.01 |
 
 Why these, not a flat 80%:
 
@@ -141,6 +141,28 @@ Why these, not a flat 80%:
   millisecond is uniform inside the bucket (`<5s` starts at 0.8s so a tap
   is not a zero).
 
+`confusable` uses steady rates, with a higher carry-error weight. On a 注音
+miss it prefers the paired tone or symbol, falling back to the usual wrong
+answer when no partner applies. A first-try answer that would otherwise be
+correct (and was not corrected by a hint) is swapped with probability
+`confusableSwapP = 0.25` when a partner exists. Pairs are bidirectional:
+ㄅ/ㄆ, ㄉ/ㄊ, ㄍ/ㄎ, ㄋ/ㄌ, ㄓ/ㄗ, ㄔ/ㄘ, ㄕ/ㄙ, ㄣ/ㄥ, ㄢ/ㄤ,
+ㄛ/ㄜ, ㄟ/ㄝ, ㄧ/ㄩ, ˊ/ˇ.
+
+`mistap` uses steady rates and math mix. After building an attempt,
+`mistapP = 0.08` selects an adjacent key substitution that remains incorrect.
+The four-neighbour 注音 layout is Taiwan 大千 / Dachen:
+
+```text
+ㄅ ㄉ ˇ ˋ ㄓ ˊ ˙ ㄚ ㄞ ㄢ ㄦ
+ㄆ ㄊ ㄍ ㄐ ㄔ ㄗ ㄧ ㄛ ㄟ ㄣ
+ㄇ ㄋ ㄎ ㄑ ㄕ ㄘ ㄨ ㄜ ㄠ ㄤ
+ㄈ ㄌ ㄏ ㄒ ㄖ ㄙ ㄩ ㄝ ㄡ ㄥ
+```
+
+Math numberPad/build uses 1-2-3 / 4-5-6 / 7-8-9 / 0 under 8,
+also four-neighbour. Early pad submission is outside this slice simulation.
+
 ### Math error mix
 
 Weights over the tags a prompt can actually produce. A carry tag needs an
@@ -148,14 +170,14 @@ answer of at least 10. A reversed-digits tag needs two different digits.
 An operand echo needs a number in the question that is not the answer.
 Anything else falls through to off-by-one.
 
-| tag | firstGrader | struggling | strong |
-|--|--|--|--|
-| carryMissed | 0.25 | 0.15 | 0.10 |
-| offByOne | 0.25 | 0.30 | 0.40 |
-| operandEcho | 0.15 | 0.20 | 0.15 |
-| reversedDigits | 0.10 | 0.10 | 0.10 |
-| borrowMissed | 0.15 | 0.15 | 0.10 |
-| other | 0.10 | 0.10 | 0.15 |
+| tag | firstGrader | struggling | confusable | mistap | strong |
+|--|--|--|--|--|--|
+| carryMissed | 0.25 | 0.15 | 0.35 | 0.25 | 0.10 |
+| offByOne | 0.25 | 0.30 | 0.15 | 0.25 | 0.40 |
+| operandEcho | 0.15 | 0.20 | 0.15 | 0.15 | 0.15 |
+| reversedDigits | 0.10 | 0.10 | 0.10 | 0.10 | 0.10 |
+| borrowMissed | 0.15 | 0.15 | 0.15 | 0.15 | 0.10 |
+| other | 0.10 | 0.10 | 0.10 | 0.10 | 0.15 |
 
 Steady splits carry, off-by-one, and borrow the way a first grader does on
 paper. Struggling echoes an operand more and misses by one more. Strong's
@@ -289,9 +311,12 @@ Run `npm run sim:slice` (or `npm run sim:slice -- --seeds N` to change the
 sample size). The simulator asserts that runs end within the step cap, each
 slice enemy has a damaging move, winning runs include the required fights,
 rest and rewards, and each seed replays byte-for-byte after a JSON save/load at
-a map, reward or rest checkpoint. The minutes estimate counts sampled cast
-response time only. `confusable` and `mistap` are not in the child model yet;
-they are reported as unavailable. The simulator does not fail on difficulty
+a map, reward or rest checkpoint (the initial map when a run faints before a
+later checkpoint). The minutes estimate counts sampled cast
+response time only. All five personas print. The wrong-streak columns show the
+maximum across seeds and the median of each run's maximum consecutive incorrect
+casts. A correct cast, including a hinted correction, breaks the streak; fights
+and non-cast actions do not reset it. The simulator does not fail on difficulty
 bands, which remain draft.
 
 Slice tuning and lineup choices live in [`src/slice/run/config.ts`](../../src/slice/run/config.ts).

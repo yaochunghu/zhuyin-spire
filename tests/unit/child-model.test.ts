@@ -4,6 +4,7 @@ import { debugSearchEnabled, isDebugEnabled } from '../../src/debug/debugFlags';
 import {
   CHILD_PERSONA_IDS,
   CHILD_PERSONAS,
+  SLICE_SIM_PERSONA_IDS,
   CHILD_RUN_POLICY,
   ZHUYIN_P_SWEEP,
   childModelFromSearch,
@@ -74,8 +75,49 @@ describe('child-model answers', () => {
     expect(CHILD_PERSONAS.firstGrader.balanceAlias).toBe('steady');
     expect(CHILD_PERSONAS.struggling.balanceAlias).toBe('struggling');
     expect(CHILD_PERSONAS.strong.balanceAlias).toBe('fast');
+    expect(SLICE_SIM_PERSONA_IDS).toEqual(['firstGrader', 'struggling', 'confusable', 'mistap', 'strong']);
+    expect(CHILD_PERSONAS.confusable.balanceAlias).toBe('confusable');
+    expect(CHILD_PERSONAS.mistap.balanceAlias).toBe('mistap');
+    expect(childModelFromSearch('?debug&childModel=confusable')?.persona.id).toBe('confusable');
+    expect(childModelFromSearch('?debug&childModel=mistap')?.persona.id).toBe('mistap');
     expect([...ZHUYIN_P_SWEEP]).toEqual([0.7, 0.8, 0.9]);
     expect(CHILD_RUN_POLICY.takeBestRewardP).toBeGreaterThanOrEqual(0.7);
+  });
+
+  it('makes deterministic paired confusions and adjacent mistaps', () => {
+    const ask: CastAsk = { ...MATH_ASK, gateId: 'zhuyin', family: 'initial:ㄅ', inputMode: 'sequence', correctTokens: ['ㄅ', 'ˊ'], choiceTokens: ['ㄅ', 'ㄆ', 'ˊ', 'ˇ'] };
+    for (const id of ['confusable', 'mistap'] as const) {
+      const a = createChildRng(14);
+      const b = createChildRng(14);
+      let styled = 0;
+      for (let i = 0; i < 500; i++) {
+        const result = decideCast(CHILD_PERSONAS[id], ask, a);
+        expect(result).toEqual(decideCast(CHILD_PERSONAS[id], ask, b));
+        if (!result.correct) expect(result.attempt).not.toEqual(ask.correctTokens);
+        if (id === 'confusable' && result.errorTag?.startsWith('confusable')) {
+          expect(result.attempt[0]).toBe('ㄆ'); styled++;
+        }
+        if (id === 'confusable' && result.errorTag === 'wrongTone') {
+          expect(result.attempt[1]).toBe('ˇ'); styled++;
+        }
+        if (id === 'mistap' && result.errorTag === 'mistap') {
+          styled++;
+        }
+      }
+      expect(styled).toBeGreaterThan(0);
+    }
+    const forcedTap = decideCast(CHILD_PERSONAS.mistap, ask, () => 0);
+    expect(forcedTap.errorTag).toBe('mistap');
+    expect(forcedTap.attempt).toEqual(['ㄆ', 'ˊ']);
+    const pad = { ...MATH_ASK, inputMode: 'numberPad', correctTokens: ['5'] };
+    const rng = createChildRng(4);
+    const taps = Array.from({ length: 500 }, () => decideCast(CHILD_PERSONAS.mistap, pad, rng)).filter((d) => d.errorTag === 'mistap');
+    expect(taps.length).toBeGreaterThan(0);
+    for (const tap of taps) expect(tap.attempt).not.toEqual(pad.correctTokens);
+    const certain = { ...CHILD_PERSONAS.mistap, firstTryP: { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1 }, padTypoP: 0 };
+    const result = decideCast(certain, pad, () => 0);
+    expect(result.errorTag).toBe('mistap');
+    expect(['2', '4', '6', '8']).toContain(result.attempt[0]);
   });
 
   it('applies the family delta on the first try only, then clamps', () => {
