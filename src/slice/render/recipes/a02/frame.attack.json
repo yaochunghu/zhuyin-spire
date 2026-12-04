@@ -1,0 +1,270 @@
+{
+  "id": "frame.attack",
+  "version": 1,
+  "title": "Card frame: Attack (VS-A02)",
+  "viewBox": [
+    0,
+    0,
+    177,
+    238
+  ],
+  "size": {
+    "w": 150,
+    "h": 210
+  },
+  "faceOrigin": [
+    10,
+    10
+  ],
+  "plateOffset": [
+    7,
+    8
+  ],
+  "type": "attack",
+  "slots": {
+    "cost": {
+      "box": [
+        9,
+        9,
+        26,
+        26
+      ],
+      "glyph": true,
+      "role": "ink.onPrimary",
+      "align": "center",
+      "fontSize": 15,
+      "fontWeight": 700,
+      "note": "Energy cost digit. Real text, never pencilled. Sits in the cost bead."
+    },
+    "typeIcon": {
+      "box": [
+        90,
+        9,
+        16,
+        16
+      ],
+      "glyph": false,
+      "align": "center",
+      "note": "Drawn part (typeIcon.attack / .block / .skill). Colour is never the only type signal."
+    },
+    "typeLabel": {
+      "box": [
+        107,
+        6,
+        34,
+        22
+      ],
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 11,
+      "fontWeight": 700,
+      "note": "Type word 攻擊 / 防禦 / 技能. Real text, never pencilled."
+    },
+    "glyph": {
+      "box": [
+        12,
+        34,
+        126,
+        46
+      ],
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 42,
+      "fontWeight": 700,
+      "dotPad": 16,
+      "note": "注音 slot. The left 16 px (dotPad) is reserved for a 輕聲 dot before the symbols. Placement is renderer-owned (Taiwan textbook order, ˙ then symbols). Real text, never drawn, never filtered, never pencilled."
+    },
+    "art": {
+      "box": [
+        12,
+        86,
+        126,
+        70
+      ],
+      "glyph": false,
+      "note": "Picture window. Empty in this recipe; Dev fills it at VS-05. Same box on all three frames."
+    },
+    "effect": {
+      "box": [
+        14,
+        166,
+        122,
+        30
+      ],
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 12,
+      "fontWeight": 500,
+      "note": "One effect line. Real text, never pencilled. Fits a short 國語 sentence at fontSize 12."
+    }
+  },
+  "root": {
+    "id": "root",
+    "part": "group",
+    "at": [
+      10,
+      10
+    ],
+    "children": [
+      {
+        "id": "stack",
+        "part": "stackEdge.attack",
+        "at": [
+          7,
+          8
+        ],
+        "z": -1,
+        "params": {
+          "fill": "card.attack.plate"
+        }
+      },
+      {
+        "id": "shell",
+        "part": "cardShell.attack",
+        "z": 0,
+        "params": {
+          "fill": "card.paper",
+          "stroke": "card.attack.accent",
+          "w": 1.6
+        }
+      },
+      {
+        "id": "hairWrap",
+        "part": "group",
+        "at": [
+          75.0,
+          105.0
+        ],
+        "scale": 0.965,
+        "z": 1,
+        "children": [
+          {
+            "id": "hairline",
+            "part": "shellHairline.attack",
+            "at": [
+              -75.0,
+              -105.0
+            ]
+          }
+        ]
+      },
+      {
+        "id": "inner",
+        "part": "innerFace.attack",
+        "at": [
+          7,
+          7
+        ],
+        "z": 2,
+        "params": {
+          "fill": "card.attack.tint"
+        }
+      },
+      {
+        "id": "glyphWindow",
+        "part": "slotWindow",
+        "at": [
+          12,
+          34
+        ],
+        "z": 3,
+        "params": {
+          "width": 126,
+          "height": 46,
+          "r": 8,
+          "fill": "card.paper",
+          "stroke": "line",
+          "w": 1.0
+        }
+      },
+      {
+        "id": "artWindow",
+        "part": "slotWindow",
+        "at": [
+          12,
+          86
+        ],
+        "z": 3,
+        "params": {
+          "width": 126,
+          "height": 70,
+          "r": 8,
+          "fill": "card.paper",
+          "stroke": "line",
+          "w": 1.0
+        }
+      },
+      {
+        "id": "effectRule",
+        "part": "rule",
+        "at": [
+          18,
+          162
+        ],
+        "z": 3,
+        "params": {
+          "len": 114
+        }
+      },
+      {
+        "id": "markBL",
+        "part": "cornerMark.spike",
+        "at": [
+          14,
+          196
+        ],
+        "z": 4,
+        "angle": 0
+      },
+      {
+        "id": "markBR",
+        "part": "cornerMark.spike",
+        "at": [
+          136,
+          196
+        ],
+        "z": 4,
+        "angle": -90
+      },
+      {
+        "id": "typeBadge",
+        "part": "typeBadge",
+        "at": [
+          115,
+          17
+        ],
+        "z": 5,
+        "params": {
+          "stroke": "card.attack.accent"
+        }
+      },
+      {
+        "id": "typeIcon",
+        "part": "typeIcon.attack",
+        "at": [
+          98,
+          17
+        ],
+        "z": 6
+      },
+      {
+        "id": "costBead",
+        "part": "costBead.diamond",
+        "at": [
+          22,
+          22
+        ],
+        "z": 7
+      }
+    ]
+  },
+  "notes": [
+    "Slots (glyph, art, cost, effect, typeLabel, typeIcon) are boxes only. The recipe does not contain sample text. The preview injects style-sample text.",
+    "Glyph, cost, type label and effect text are real text (registry glyph: true). Never filtered, never pencilled.",
+    "Light and dark share this tree. Only role resolution changes.",
+    "Type cues besides colour: silhouette + costBead.diamond + typeIcon.attack + type word 攻擊."
+  ]
+}

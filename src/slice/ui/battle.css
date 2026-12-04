@@ -1,0 +1,147 @@
+/* VS-05 battle board. Colours come only from --r-* roles. */
+.slice-shell.slice-battle {
+  --chip-h: 52px;
+  /* Effect line is 12 of the frame's 238 viewBox units: 220px tall → 11.1px text.
+     Wide screens grow to 240px while five cards still fit beside 結束回合. */
+  --card-h: clamp(220px, min(32dvh, (100vw - 13rem) / 5 * 238 / 177), 240px);
+  max-width: 72rem; height: 100dvh; padding: .75rem 1rem;
+  display: flex; flex-direction: column; gap: .5rem; overflow: hidden;
+}
+.slice-shell.slice-battle p { margin: 0; }
+.slice-battle-bar { flex: none; }
+.slice-battle-notice {
+  flex: 0 1 auto; min-width: 0; font-size: 1rem; font-weight: 700;
+  padding: 0 .5rem; border-radius: .5rem; border: 2px solid var(--r-prompt-edge); background: var(--r-prompt-box);
+}
+.slice-battle-notice:empty { display: none; }
+
+/* Board: hero on the left, enemies on the right, feet on one ground line.
+   The row is centred vertically in the free space (align-content). */
+.slice-board {
+  --board-scale: 1;
+  position: relative; flex: 1 1 0; min-height: 0;
+  display: flex; flex-wrap: wrap; align-items: flex-end; align-content: center;
+  justify-content: space-around; gap: 1.5rem;
+  border-bottom: 3px solid var(--r-line-faint); padding: 0 .5rem;
+}
+.slice-enemies { display: flex; align-items: flex-end; gap: 1.5rem; }
+.slice-board-col { display: flex; flex-direction: column; align-items: center; gap: .25rem; }
+.slice-fig {
+  position: relative; flex: none;
+  width: calc(var(--box-w) * var(--board-scale) * 1px);
+  height: calc(var(--body-h) * var(--board-scale) * 1px);
+  /* Room for art drawn below the foot anchor (the hero's shoes), measured by fitBoard. */
+  margin-bottom: calc(var(--fig-drop, 0) * var(--board-scale) * 1px);
+}
+/* The whole recipe viewBox, its foot anchor on the box's bottom centre. */
+.slice-fig-art {
+  position: absolute; pointer-events: none; overflow: hidden;
+  width: calc(var(--svg-w) * var(--board-scale) * 1px);
+  height: calc(var(--svg-h) * var(--board-scale) * 1px);
+  left: calc(50% - var(--foot-x) * var(--board-scale) * 1px);
+  top: calc(100% - var(--foot-y) * var(--board-scale) * 1px);
+}
+.slice-stats {
+  display: flex; flex-direction: column; align-items: center;
+  font-size: 1rem; font-weight: 700; line-height: 1.2; white-space: nowrap;
+}
+.slice-hero .slice-stats { position: relative; z-index: 1; min-height: 2.4em; }
+
+/* The hero column has the enemy button's box so the feet share one line. */
+.slice-hero, .slice-enemy { position: relative; padding: .25rem .375rem; border: 3px dashed transparent; border-radius: .75rem; }
+.slice-enemy {
+  min-width: 3rem; min-height: 3rem;
+  font: inherit; color: var(--r-ink); background: transparent; cursor: pointer;
+}
+.slice-enemy[aria-pressed="true"] { border-color: var(--r-node-current-edge); border-style: solid; }
+.slice-enemy:disabled { cursor: default; }
+.slice-enemy .slice-stats, .slice-chips { position: relative; z-index: 1; }
+.slice-chips { display: flex; gap: .25rem; min-height: var(--chip-h); align-items: center; }
+.slice-chip { display: block; height: var(--chip-h); width: calc(var(--chip-h) * var(--chip-ar)); }
+.slice-chip text { font-family: inherit; }
+
+/* Bottom: the hand (scrolls inside its own box) and energy + end turn. */
+.slice-bottom {
+  flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; align-items: center;
+}
+.slice-hand {
+  display: flex; gap: .375rem; overflow-x: auto; overflow-y: hidden;
+  padding: .375rem; scroll-padding: .375rem; min-width: 0;
+}
+.slice-card {
+  flex: none; height: var(--card-h); width: calc(var(--card-h) * 177 / 238);
+  padding: 0; margin: 0; border: 0; border-radius: .75rem; background: transparent; cursor: pointer;
+}
+.slice-card:disabled { opacity: .5; cursor: default; }
+.slice-card-art { display: block; width: 100%; height: 100%; }
+.slice-card-art text { font-family: inherit; }
+.slice-side { display: flex; flex-direction: column; align-items: stretch; gap: .375rem; }
+.slice-energy { font-size: 1.125rem; font-weight: 700; text-align: center; white-space: nowrap; }
+.slice-end-turn { min-height: 4rem; white-space: nowrap; }
+
+/* STUB (VS-06) cast panel. */
+.slice-cast-backdrop {
+  position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
+  background: var(--r-scrim); padding: .75rem;
+}
+.slice-cast {
+  display: flex; flex-direction: column; align-items: center; gap: .625rem;
+  max-width: 34rem; width: 100%; max-height: 100%; overflow: auto;
+  padding: 1rem; border-radius: 1rem; background: var(--r-panel); border: 2px solid var(--r-line);
+}
+.slice-cast-cue { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.slice-cast-emoji { font-size: 2.5rem; line-height: 1; }
+.slice-cast .slice-cast-word { font-size: 1.5rem; font-weight: 700; color: var(--r-ink); opacity: 1; }
+.slice-cast-kid { font-size: 1.125rem; }
+.slice-cast-slots { display: flex; gap: .375rem; }
+.slice-cast-slot {
+  min-width: 3rem; height: 3rem; display: flex; align-items: center; justify-content: center;
+  font-size: 1.75rem; font-weight: 700; border: 2px dashed var(--r-prompt-edge); border-radius: .5rem;
+  background: var(--r-prompt-box);
+}
+.slice-cast-slot[data-filled="true"] { border-style: solid; }
+.slice-cast-bank { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.slice-cast-token {
+  min-width: 3.5rem; min-height: 3.5rem; font: inherit; font-size: 1.75rem; font-weight: 700;
+  color: var(--r-ink); background: var(--r-button-face); border: 2px solid var(--r-button-edge);
+  border-radius: .75rem; cursor: pointer;
+}
+.slice-cast-token:disabled { opacity: .4; cursor: default; }
+.slice-cast-controls { display: flex; gap: .75rem; }
+.slice-cast-ctrl { min-width: 4rem; min-height: 3.5rem; font-size: 1.5rem; }
+.slice-cast-ctrl:disabled { opacity: .5; cursor: default; }
+
+/* Short landscape phones: one screen, no page scroll. */
+@media (max-height: 500px) {
+  /* 180px tall cards → 9.1px effect text; the hand scrolls sideways when 5 don't fit. */
+  .slice-shell.slice-battle { --chip-h: 36px; --card-h: 180px; padding: .375rem .75rem; gap: .25rem; }
+  .slice-battle-bar h2 { font-size: 1.0625rem; }
+  .slice-battle-bar .slice-hp { font-size: 1rem; }
+  .slice-battle-bar .slice-btn { min-height: 2.75rem; padding: .25rem .875rem; font-size: 1rem; }
+  .slice-battle-notice { font-size: .875rem; }
+  .slice-stats { font-size: .875rem; flex-direction: row; gap: .5rem; }
+  .slice-hero .slice-stats { min-height: 0; }
+  .slice-hero, .slice-enemy { padding: 0 .25rem; }
+  /* Chips beside the monster instead of above it, so the figures keep their height. */
+  .slice-enemy { display: grid; grid-template-columns: auto auto; align-items: end; justify-items: center; gap: .25rem; }
+  .slice-enemy .slice-chips { flex-direction: column; align-self: start; }
+  .slice-enemy .slice-stats { grid-column: 1 / -1; }
+  .slice-hand { padding: .25rem; }
+  .slice-end-turn { min-height: 3rem; padding: .25rem .75rem; }
+  .slice-energy { font-size: 1rem; }
+  .slice-cast { padding: .5rem; gap: .375rem; }
+  .slice-cast-emoji { font-size: 1.75rem; }
+  .slice-cast .slice-cast-word { font-size: 1.25rem; }
+  .slice-cast-token, .slice-cast-ctrl { min-height: 3rem; min-width: 3rem; font-size: 1.375rem; }
+  .slice-cast-slot { height: 2.5rem; min-width: 2.5rem; font-size: 1.375rem; }
+}
+
+/* Narrow portrait: one row of cards that scrolls sideways (a part of the next
+   card shows); end turn spans the width. 200px tall cards → 10.1px effect text. */
+@media (orientation: portrait) and (max-width: 640px) {
+  .slice-shell.slice-battle { --chip-h: 44px; --card-h: 200px; padding: .5rem .75rem; }
+  .slice-board, .slice-enemies { gap: .75rem; }
+  .slice-bottom { grid-template-columns: minmax(0, 1fr); }
+  .slice-side { flex-direction: row; align-items: center; justify-content: space-between; }
+  .slice-end-turn { flex: 1 1 auto; }
+}

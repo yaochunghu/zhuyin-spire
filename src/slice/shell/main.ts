@@ -26,7 +26,14 @@ const seedParam = new URLSearchParams(location.search).get('seed');
 const newSeed = () => seedParam && /^\d{1,9}$/.test(seedParam)
   ? Number(seedParam)
   : crypto.getRandomValues(new Uint32Array(1))[0]!;
-createSliceScreens(app, { heroFigure: rig.svg, titleMark: titleRig.svg, syncSettings: () => syncControls(store.get()), newSeed }).showTitle();
+const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)');
+let reduced = reducedQuery.matches;
+const screens = createSliceScreens(app, {
+  heroFigure: rig.svg, titleMark: titleRig.svg, syncSettings: () => syncControls(store.get()), newSeed,
+  // Idle loops freeze under reduced motion from the device, whatever the pencil setting.
+  reducedMotion: () => reduced || reducedQuery.matches,
+});
+screens.showTitle();
 app.addEventListener('change', (event) => {
   const input = event.target;
   if (!(input instanceof HTMLInputElement) || !input.checked) return;
@@ -36,7 +43,9 @@ app.addEventListener('change', (event) => {
   store.set(settings);
 });
 let frame = 0;
-watchAppearance(document.documentElement, store, matchMedia('(prefers-color-scheme: dark)'), matchMedia('(prefers-reduced-motion: reduce)'), (theme, pencil) => {
+watchAppearance(document.documentElement, store, matchMedia('(prefers-color-scheme: dark)'), reducedQuery, (theme, pencil) => {
+  reduced = pencil === 'reduced-motion';
+  screens.refreshMotion();
   rig.setTheme(theme);
   rig.setPencil(pencil);
   titleRig.setTheme(theme);

@@ -1,0 +1,394 @@
+{
+  "id": "monster.rock",
+  "version": 1,
+  "item": "VS-A04",
+  "title": "小石怪 (VS-A04)",
+  "class": "monster",
+  "monster": "rock",
+  "facing": "left",
+  "viewBox": [
+    0,
+    0,
+    220,
+    200
+  ],
+  "anchor": {
+    "foot": [
+      116,
+      164
+    ]
+  },
+  "size": {
+    "designBodyH": 100,
+    "board": 96,
+    "small": 64,
+    "large": 256,
+    "note": "Heights in CSS px from sole to moss tip, standing idle. Board 96; shot sizes 64 / 128 / 256."
+  },
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "shadow",
+        "part": "contactShadow",
+        "at": [
+          0,
+          2
+        ],
+        "z": 0
+      },
+      {
+        "id": "spark1",
+        "part": "sparkle5",
+        "at": [
+          -34,
+          -88
+        ],
+        "visible": false,
+        "z": 4
+      },
+      {
+        "id": "spark2",
+        "part": "sparkle5",
+        "at": [
+          30,
+          -80
+        ],
+        "visible": false,
+        "angle": 24,
+        "z": 4
+      },
+      {
+        "id": "hip",
+        "part": "group",
+        "at": [
+          0,
+          0
+        ],
+        "z": 1,
+        "children": [
+          {
+            "id": "legR",
+            "part": "stubbyLeg",
+            "at": [
+              18,
+              -20
+            ],
+            "angle": -14,
+            "z": 0
+          },
+          {
+            "id": "legL",
+            "part": "stubbyLeg",
+            "at": [
+              -20,
+              -20
+            ],
+            "angle": 14,
+            "z": 0
+          },
+          {
+            "id": "body",
+            "part": "pebbleLower",
+            "at": [
+              0,
+              -22
+            ],
+            "z": 1,
+            "children": [
+              {
+                "id": "armR",
+                "part": "stubbyArm",
+                "at": [
+                  28,
+                  -4
+                ],
+                "angle": -18,
+                "z": 0
+              },
+              {
+                "id": "armL",
+                "part": "stubbyArm",
+                "at": [
+                  -28,
+                  -4
+                ],
+                "angle": 16,
+                "z": 2
+              }
+            ]
+          },
+          {
+            "id": "head",
+            "part": "pebbleHead",
+            "at": [
+              -3,
+              -58
+            ],
+            "z": 2,
+            "children": [
+              {
+                "id": "eyeL",
+                "part": "monsterEye",
+                "at": [
+                  -11,
+                  -2
+                ],
+                "z": 2,
+                "scale": 0.9
+              },
+              {
+                "id": "eyeR",
+                "part": "monsterEye",
+                "at": [
+                  5,
+                  -3
+                ],
+                "z": 2,
+                "scale": 0.88
+              },
+              {
+                "id": "mouth",
+                "part": "mouthSmile",
+                "at": [
+                  -4,
+                  8
+                ],
+                "z": 2,
+                "scale": 0.8
+              },
+              {
+                "id": "cheek",
+                "part": "blushDot",
+                "at": [
+                  -17,
+                  4
+                ],
+                "z": 2,
+                "scale": 0.65
+              },
+              {
+                "id": "moss",
+                "part": "mossTuft",
+                "at": [
+                  1,
+                  -17
+                ],
+                "angle": -10,
+                "z": 3,
+                "scale": 1.15
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "poses": {
+    "idle": {},
+    "hurt": {
+      "hip": {
+        "x": 10,
+        "y": 3,
+        "angle": 8,
+        "scaleX": 1.08,
+        "scaleY": 0.9
+      },
+      "armL": {
+        "angle": -40
+      },
+      "armR": {
+        "angle": 36
+      },
+      "head": {
+        "angle": 6
+      },
+      "eyeL": {
+        "part": "monsterEyeSquint"
+      },
+      "eyeR": {
+        "part": "monsterEyeSquint"
+      },
+      "mouth": {
+        "part": "mouthO"
+      },
+      "moss": {
+        "angle": 16
+      },
+      "spark1": {
+        "visible": false
+      },
+      "spark2": {
+        "visible": false
+      }
+    },
+    "defeated": {
+      "hip": {
+        "x": 8,
+        "y": 6,
+        "angle": 28,
+        "scaleX": 1.06,
+        "scaleY": 0.92
+      },
+      "legL": {
+        "visible": false
+      },
+      "legR": {
+        "visible": false
+      },
+      "armL": {
+        "angle": 70,
+        "y": 8
+      },
+      "armR": {
+        "angle": -70,
+        "y": 8
+      },
+      "head": {
+        "y": 10,
+        "angle": 8
+      },
+      "eyeL": {
+        "part": "monsterEyeSleepy"
+      },
+      "eyeR": {
+        "part": "monsterEyeSleepy"
+      },
+      "mouth": {
+        "part": "mouthSmile"
+      },
+      "moss": {
+        "angle": 28
+      },
+      "spark1": {
+        "visible": true
+      },
+      "spark2": {
+        "visible": true
+      }
+    }
+  },
+  "idle": [
+    {
+      "node": "hip",
+      "prop": "angle",
+      "amp": 3,
+      "hz": 0.4
+    },
+    {
+      "node": "head",
+      "prop": "angle",
+      "amp": 4,
+      "hz": 0.4,
+      "phase": 0.5
+    },
+    {
+      "node": "moss",
+      "prop": "angle",
+      "amp": 8,
+      "hz": 0.6,
+      "phase": 0.8
+    }
+  ],
+  "states": {
+    "idle": {
+      "pose": "idle",
+      "loop": true,
+      "duration": 2400,
+      "easing": "ease-in-out",
+      "reducedMotion": {
+        "type": "static",
+        "pose": "idle"
+      },
+      "note": "A tiny rock-and-settle and a moss sway.",
+      "tracks": [
+        {
+          "node": "hip",
+          "prop": "angle",
+          "amp": 3,
+          "hz": 0.4
+        },
+        {
+          "node": "head",
+          "prop": "angle",
+          "amp": 4,
+          "hz": 0.4,
+          "phase": 0.5
+        },
+        {
+          "node": "moss",
+          "prop": "angle",
+          "amp": 8,
+          "hz": 0.6,
+          "phase": 0.8
+        }
+      ]
+    },
+    "hurt": {
+      "pose": "hurt",
+      "loop": false,
+      "duration": 520,
+      "reducedMotion": {
+        "type": "static",
+        "pose": "hurt"
+      },
+      "note": "A brief squeeze and squint, arms jump up. No cracks, no wounds.",
+      "keyframes": [
+        {
+          "t": 0,
+          "pose": "idle",
+          "easing": "ease-out"
+        },
+        {
+          "t": 120,
+          "pose": "hurt",
+          "easing": "ease-out"
+        },
+        {
+          "t": 320,
+          "pose": "hurt",
+          "easing": "ease-in-out"
+        },
+        {
+          "t": 520,
+          "pose": "hurt"
+        }
+      ]
+    },
+    "defeated": {
+      "pose": "defeated",
+      "loop": false,
+      "duration": 800,
+      "reducedMotion": {
+        "type": "static",
+        "pose": "defeated"
+      },
+      "note": "Tucks into a sleepy ball and rolls a little to the side, two sleepy sparkles. Going to rest, not destroyed. Legs hide; the body stays a round pebble, never a lying-flat corpse.",
+      "keyframes": [
+        {
+          "t": 0,
+          "pose": "hurt",
+          "easing": "ease-in"
+        },
+        {
+          "t": 280,
+          "pose": "defeated",
+          "easing": "ease-in-out"
+        },
+        {
+          "t": 800,
+          "pose": "defeated"
+        }
+      ]
+    }
+  },
+  "control": {
+    "node": "head",
+    "prop": "angle",
+    "min": -30,
+    "max": 30,
+    "label": "head pebble tilt"
+  },
+  "notes": "Slice tank fodder. Two stacked cream pebbles, stubby limbs, a little moss tuft. Not a moss golem, not glowing eyes. Faces screen-left. Required poses: idle, hurt, defeated."
+}

@@ -1,0 +1,392 @@
+{
+  "id": "monster.bat",
+  "version": 1,
+  "item": "VS-A04",
+  "title": "小蝙蝠 (VS-A04)",
+  "class": "monster",
+  "monster": "bat",
+  "facing": "left",
+  "viewBox": [
+    0,
+    0,
+    260,
+    220
+  ],
+  "anchor": {
+    "foot": [
+      140,
+      180
+    ]
+  },
+  "size": {
+    "designBodyH": 96,
+    "board": 96,
+    "small": 64,
+    "large": 256,
+    "note": "Heights in CSS px from dangling toes to ear tip, idle hover. The body hangs above the ground; the foot anchor is the ground point under the toes. Board 96; shot sizes 64 / 128 / 256."
+  },
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "shadow",
+        "part": "contactShadow",
+        "at": [
+          0,
+          2
+        ],
+        "z": 0
+      },
+      {
+        "id": "puff",
+        "part": "puffCloud",
+        "at": [
+          10,
+          -18
+        ],
+        "visible": false,
+        "z": 0
+      },
+      {
+        "id": "hip",
+        "part": "group",
+        "at": [
+          0,
+          0
+        ],
+        "z": 1,
+        "children": [
+          {
+            "id": "wingR",
+            "part": "batWingR",
+            "at": [
+              8,
+              -40
+            ],
+            "angle": 8,
+            "z": 0
+          },
+          {
+            "id": "wingL",
+            "part": "batWingL",
+            "at": [
+              -8,
+              -40
+            ],
+            "angle": -8,
+            "z": 2
+          },
+          {
+            "id": "body",
+            "part": "batBody",
+            "at": [
+              0,
+              -32
+            ],
+            "z": 1,
+            "children": [
+              {
+                "id": "belly",
+                "part": "batBelly",
+                "at": [
+                  0,
+                  0
+                ],
+                "z": 1
+              }
+            ]
+          },
+          {
+            "id": "footL",
+            "part": "batFoot",
+            "at": [
+              -5,
+              -16
+            ],
+            "z": 1
+          },
+          {
+            "id": "footR",
+            "part": "batFoot",
+            "at": [
+              6,
+              -16
+            ],
+            "z": 1,
+            "scale": 0.92
+          },
+          {
+            "id": "head",
+            "part": "batHead",
+            "at": [
+              -4,
+              -54
+            ],
+            "z": 3,
+            "children": [
+              {
+                "id": "earR",
+                "part": "batEarR",
+                "at": [
+                  8,
+                  -12
+                ],
+                "angle": 12,
+                "z": 0
+              },
+              {
+                "id": "earL",
+                "part": "batEarL",
+                "at": [
+                  -8,
+                  -12
+                ],
+                "angle": -8,
+                "z": 1
+              },
+              {
+                "id": "eyeL",
+                "part": "monsterEye",
+                "at": [
+                  -8,
+                  -1
+                ],
+                "z": 2,
+                "scale": 0.85
+              },
+              {
+                "id": "eyeR",
+                "part": "monsterEye",
+                "at": [
+                  4,
+                  -2
+                ],
+                "z": 2,
+                "scale": 0.82
+              },
+              {
+                "id": "mouth",
+                "part": "mouthSmile",
+                "at": [
+                  -3,
+                  8
+                ],
+                "z": 2,
+                "scale": 0.75
+              },
+              {
+                "id": "cheek",
+                "part": "blushDot",
+                "at": [
+                  -13,
+                  6
+                ],
+                "z": 2,
+                "scale": 0.7
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "poses": {
+    "idle": {},
+    "hurt": {
+      "hip": {
+        "x": 14,
+        "y": 4,
+        "angle": 10
+      },
+      "wingL": {
+        "angle": 28
+      },
+      "wingR": {
+        "angle": -24
+      },
+      "head": {
+        "angle": 8
+      },
+      "eyeL": {
+        "part": "monsterEyeSquint"
+      },
+      "eyeR": {
+        "part": "monsterEyeSquint"
+      },
+      "mouth": {
+        "part": "mouthO"
+      },
+      "puff": {
+        "visible": false
+      }
+    },
+    "defeated": {
+      "hip": {
+        "x": -28,
+        "y": -52,
+        "angle": -18
+      },
+      "wingL": {
+        "angle": -28
+      },
+      "wingR": {
+        "angle": 22
+      },
+      "head": {
+        "angle": -8
+      },
+      "eyeL": {
+        "part": "monsterEyeHappy"
+      },
+      "eyeR": {
+        "part": "monsterEyeHappy"
+      },
+      "mouth": {
+        "part": "mouthGrin"
+      },
+      "puff": {
+        "visible": true
+      },
+      "shadow": {
+        "scaleX": 0.55,
+        "scaleY": 0.55,
+        "x": 20
+      }
+    }
+  },
+  "idle": [
+    {
+      "node": "hip",
+      "prop": "y",
+      "amp": -3.0,
+      "hz": 0.55
+    },
+    {
+      "node": "wingL",
+      "prop": "angle",
+      "amp": 10,
+      "hz": 0.9
+    },
+    {
+      "node": "wingR",
+      "prop": "angle",
+      "amp": -8,
+      "hz": 0.9,
+      "phase": 0.15
+    },
+    {
+      "node": "earL",
+      "prop": "angle",
+      "amp": 6,
+      "hz": 0.7,
+      "phase": 0.4
+    }
+  ],
+  "states": {
+    "idle": {
+      "pose": "idle",
+      "loop": true,
+      "duration": 2000,
+      "easing": "ease-in-out",
+      "reducedMotion": {
+        "type": "static",
+        "pose": "idle"
+      },
+      "note": "Gentle hover bob and a small wing flap. Under reduced motion the hover freezes.",
+      "tracks": [
+        {
+          "node": "hip",
+          "prop": "y",
+          "amp": -3.0,
+          "hz": 0.55
+        },
+        {
+          "node": "wingL",
+          "prop": "angle",
+          "amp": 10,
+          "hz": 0.9
+        },
+        {
+          "node": "wingR",
+          "prop": "angle",
+          "amp": -8,
+          "hz": 0.9,
+          "phase": 0.15
+        },
+        {
+          "node": "earL",
+          "prop": "angle",
+          "amp": 6,
+          "hz": 0.7,
+          "phase": 0.4
+        }
+      ]
+    },
+    "hurt": {
+      "pose": "hurt",
+      "loop": false,
+      "duration": 520,
+      "reducedMotion": {
+        "type": "static",
+        "pose": "hurt"
+      },
+      "note": "Wings tuck, a little recoil, brief squint. No wounds.",
+      "keyframes": [
+        {
+          "t": 0,
+          "pose": "idle",
+          "easing": "ease-out"
+        },
+        {
+          "t": 120,
+          "pose": "hurt",
+          "easing": "ease-out"
+        },
+        {
+          "t": 320,
+          "pose": "hurt",
+          "easing": "ease-in-out"
+        },
+        {
+          "t": 520,
+          "pose": "hurt"
+        }
+      ]
+    },
+    "defeated": {
+      "pose": "defeated",
+      "loop": false,
+      "duration": 800,
+      "reducedMotion": {
+        "type": "static",
+        "pose": "defeated"
+      },
+      "note": "Flutters up and off toward the left with a little puff left on the ground. Going home, not falling dead.",
+      "keyframes": [
+        {
+          "t": 0,
+          "pose": "hurt",
+          "easing": "ease-in"
+        },
+        {
+          "t": 280,
+          "pose": "defeated",
+          "easing": "ease-in-out"
+        },
+        {
+          "t": 800,
+          "pose": "defeated"
+        }
+      ]
+    }
+  },
+  "control": {
+    "node": "wingL",
+    "prop": "angle",
+    "min": -50,
+    "max": 40,
+    "label": "front wing angle"
+  },
+  "notes": "Slice swarm fodder. A silly garden bat: cream head and tummy, act.garden wings and ears, no fangs, no claws, modest rounded ears. Faces screen-left. Required poses: idle, hurt, defeated."
+}

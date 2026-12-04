@@ -1,0 +1,27 @@
+{
+  "id": "hero.rurik.layout",
+  "version": 1,
+  "viewBox": [
+    0,
+    0,
+    260,
+    210
+  ],
+  "anchor": {
+    "foot": [
+      100,
+      176
+    ],
+    "note": "Ground-line point between the standing feet. Place this on the battle-board floor."
+  },
+  "size": {
+    "designBodyH": 142,
+    "board": 112,
+    "small": 64,
+    "large": 224,
+    "note": "Heights in CSS px from sole to bun-top. Scale the whole SVG uniformly; do not restack parts. Board 112, small 64 (readability), large 224."
+  },
+  "facing": "right",
+  "groundY": 176,
+  "notes": "Shared by hero.rurik.json. Light and dark use this same layout; only roles re-resolve. Root is translated to the foot anchor; child coordinates are foot-relative with y down and feet at y = 0."
+}

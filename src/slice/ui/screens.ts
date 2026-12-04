@@ -1,6 +1,7 @@
 import { FAINT_TEXT, availableChoices, chooseNode, createSliceRun, pickReward, rest, startRun, type SliceRun } from '../run/run';
 import { loadSliceRun, saveSliceRun } from '../run/save';
 import { canContinue, deriveMapNodes, KIND_WORD, nodeLabel, STATE_WORD, type MapNodeView } from './nodeState';
+import { createBattleScreen } from './battle';
 import { renderNodeIcon, titleStartBox } from './slots';
 import { REUSED_CHEER, REUSED_TITLE_LABELS, STRINGS } from './strings';
 import './ui.css';
@@ -37,18 +38,35 @@ export function createSliceScreens(app: HTMLElement, opts: {
   titleMark: SVGSVGElement;
   syncSettings: () => void;
   newSeed: () => number;
+  /** True under reduced motion (setting or device): idle loops freeze. */
+  reducedMotion?: () => boolean;
 }) {
   let run: SliceRun | null = null;
   let screen: 'title' | 'run' = 'title';
   let links: ResizeObserver | null = null;
+  let battle: ReturnType<typeof createBattleScreen> | null = null;
 
   function show(next: 'title' | 'run', focus = true): void {
     screen = next;
     links?.disconnect();
     links = null;
+    battle?.destroy();
+    battle = null;
     if (screen === 'title') renderTitle();
+    else if (run?.phase === 'fight') renderBattle();
     else renderRun();
     if (focus) app.querySelector<HTMLElement>('[data-screen-heading]')?.focus();
+  }
+
+  /** VS-05: the board reads and writes only the VS-03 run, through run.ts. */
+  function renderBattle(): void {
+    battle = createBattleScreen(app, {
+      run: () => run!,
+      persist,
+      leftFight: () => show('run'),
+      reducedMotion: () => opts.reducedMotion?.() ?? false,
+    });
+    battle.render(null);
   }
 
   function persist(): void {
@@ -108,15 +126,11 @@ export function createSliceScreens(app: HTMLElement, opts: {
     const actions = document.createElement('div');
     actions.className = 'slice-bar-actions';
 
-    // Fights, rewards and rest are VS-05/VS-09. Until they land, each phase shows
-    // a stub heading and one action above a read-only map.
+    // Fights are the VS-05 board (renderBattle). Rewards and rest are VS-09; until
+    // they land, each shows a stub heading and one action above a read-only map.
     switch (s.phase) {
       case 'map':
         heading.textContent = STRINGS.pickPrompt;
-        break;
-      case 'fight':
-        heading.textContent = STRINGS.stubFight;
-        actions.append(button(STRINGS.toMap, 'leave-fight', true));
         break;
       case 'reward':
         heading.textContent = STRINGS.stubReward;
@@ -226,18 +240,6 @@ export function createSliceScreens(app: HTMLElement, opts: {
       case 'title':
         show('title');
         break;
-      case 'leave-fight':
-        // STUB (VS-05). Decision: the fight transition is persisted like the real
-        // game will (chooseNode, save; a reload restarts it via loadSliceRun), so the
-        // map shows the fought node as current. Leaving restores the pre-fight
-        // snapshot VS-03 itself stores in run.fightStart; nothing outside the run
-        // state is used, and src/slice/run stays untouched.
-        if (run?.phase === 'fight' && run.fightStart) {
-          run = structuredClone(run.fightStart);
-          persist();
-        }
-        show('run');
-        break;
       case 'skip-reward':
         // STUB (VS-05): the real reward screen offers run.rewards; skipping is a VS-03 move.
         if (run?.phase === 'reward') {
@@ -273,6 +275,8 @@ export function createSliceScreens(app: HTMLElement, opts: {
   return {
     showTitle: (focus = false) => show('title', focus),
     get run() { return run; },
+    /** Reduced motion changed: freeze or restart the battle idle loops. */
+    refreshMotion: () => battle?.refreshMotion(),
   };
 }
 

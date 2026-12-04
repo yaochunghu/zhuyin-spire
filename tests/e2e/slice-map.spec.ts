@@ -146,7 +146,7 @@ async function expectNode(page: Page, id: string, state: State) {
   await expect(node.locator(`[data-mark="${STATE_MARKS[state]}"]`)).toHaveCount(1);
 }
 
-test('keyboard only: title → map → stub fight → map → title, with visible focus', async ({ page }) => {
+test('keyboard only: title → map → fight board → title, with visible focus', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto(URL);
   await expect(page.locator('#slice-root').getByRole('button', { name: '開始爬塔' })).toBeVisible();
@@ -161,12 +161,10 @@ test('keyboard only: title → map → stub fight → map → title, with visibl
   await tabTo(page, '戰鬥 史萊姆雙人組，可選');
   await expectFocusRing(page);
   await page.keyboard.press('Space');
-  await expect(heading).toHaveText('戰鬥還沒做好');
+  // VS-05: the fight is the real battle board (tests/e2e/slice-battle.spec.ts).
+  await expect(page.locator('[data-screen="fight"] .slice-board')).toBeVisible();
+  await expect(heading).toHaveText('史萊姆雙人組');
   await expect(heading).toBeFocused();
-  await tabTo(page, '回到地圖');
-  await expectFocusRing(page);
-  await page.keyboard.press('Enter');
-  await expect(heading).toHaveText('選一個地方出發');
   await tabTo(page, '回到標題');
   await page.keyboard.press('Enter');
   await expect(page.locator('h1')).toBeFocused();
@@ -200,8 +198,9 @@ for (const viewport of VIEWPORTS) {
       expect(await layoutProblems(page), 'map').toEqual([]);
       await expectEncounterNames(page);
       await page.locator('[data-node="slimePair"]').click();
-      await expect(page.locator('h2')).toHaveText('戰鬥還沒做好');
-      expect(await layoutProblems(page), 'fight stub').toEqual([]);
+      // VS-05: the battle board's own fit checks live in slice-battle.spec.ts.
+      await expect(page.locator('[data-screen="fight"] .slice-board')).toBeVisible();
+      await expect(page.locator('h2')).toHaveText('史萊姆雙人組');
     });
   }
 }
@@ -213,8 +212,9 @@ test('node states are told apart without colour', async ({ page }) => {
   await expectNode(page, 'swarmFodder', 'locked');
   await expectNode(page, 'boss', 'locked');
   await page.locator('[data-node="slimePair"]').click();
-  await expectNode(page, 'slimePair', 'current');
-  await expect(page.locator('[data-node="slimePair"] [data-mark="pin"]')).toHaveCount(1);
+  // VS-05: the fight replaces the map with the battle board; the current-node
+  // state during a fight stays covered by tests/unit/slice-shell/vs04.test.ts.
+  await expect(page.locator('[data-screen="fight"] .slice-board')).toBeVisible();
 
   await seedRun(page, 'fork');
   await page.goto(URL);
@@ -283,17 +283,12 @@ test('a saved run continues where it was; an ended run offers a new start', asyn
   await expectNode(page, 'slimePair', 'next');
   await expect(page.locator('.slice-hp-value')).toHaveText('40 / 40');
 
-  // A saved fight reopens the stub; leaving restores the map before the fight.
+  // A saved fight reopens the battle board for that fight (VS-05).
   await seedRun(page, 'forkFight');
   await page.goto(URL);
   await page.locator('#slice-root').getByRole('button', { name: '繼續爬塔' }).click();
-  await expectNode(page, 'swarmFodder', 'current');
-  await expectNode(page, 'tankFodder', 'locked');
-  await page.locator('#slice-root').getByRole('button', { name: '回到地圖' }).click();
-  await expectNode(page, 'swarmFodder', 'next');
-  await page.reload();
-  await page.locator('#slice-root').getByRole('button', { name: '繼續爬塔' }).click();
-  await expectNode(page, 'tankFodder', 'next');
+  await expect(page.locator('[data-screen="fight"] .slice-board')).toBeVisible();
+  await expect(page.locator('h2')).toHaveText('蝠與黏液');
 
   await seedRun(page, 'faint');
   await page.goto(URL);
@@ -326,7 +321,7 @@ test('slice storage keys use the slice prefix', async ({ page, browser }) => {
   await page.goto(URL);
   await page.locator('#slice-root').getByRole('button', { name: '開始爬塔' }).click();
   await page.locator('[data-node="slimePair"]').click();
-  await page.locator('#slice-root').getByRole('button', { name: '回到地圖' }).click();
+  await expect(page.locator('[data-screen="fight"] .slice-board')).toBeVisible();
   await page.locator('#slice-root').getByRole('button', { name: '回到標題' }).click();
   await page.getByLabel('🌙 深色').check();
   // The hidden shipped game may write its own keys; compare with a flag-off baseline.

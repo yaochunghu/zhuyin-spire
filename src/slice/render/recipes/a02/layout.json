@@ -1,0 +1,103 @@
+{
+  "id": "frame.layout",
+  "version": 1,
+  "size": {
+    "w": 150,
+    "h": 210
+  },
+  "viewBox": [
+    0,
+    0,
+    177,
+    238
+  ],
+  "faceOrigin": [
+    10,
+    10
+  ],
+  "plateOffset": [
+    7,
+    8
+  ],
+  "slots": {
+    "cost": {
+      "box": [
+        9,
+        9,
+        26,
+        26
+      ],
+      "glyph": true,
+      "role": "ink.onPrimary",
+      "align": "center",
+      "fontSize": 15,
+      "fontWeight": 700,
+      "note": "Energy cost digit. Real text, never pencilled. Sits in the cost bead."
+    },
+    "typeIcon": {
+      "box": [
+        90,
+        9,
+        16,
+        16
+      ],
+      "glyph": false,
+      "align": "center",
+      "note": "Drawn part (typeIcon.attack / .block / .skill). Colour is never the only type signal."
+    },
+    "typeLabel": {
+      "box": [
+        107,
+        6,
+        34,
+        22
+      ],
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 11,
+      "fontWeight": 700,
+      "note": "Type word 攻擊 / 防禦 / 技能. Real text, never pencilled."
+    },
+    "glyph": {
+      "box": [
+        12,
+        34,
+        126,
+        46
+      ],
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 42,
+      "fontWeight": 700,
+      "dotPad": 16,
+      "note": "注音 slot. The left 16 px (dotPad) is reserved for a 輕聲 dot before the symbols. Placement is renderer-owned (Taiwan textbook order, ˙ then symbols). Real text, never drawn, never filtered, never pencilled."
+    },
+    "art": {
+      "box": [
+        12,
+        86,
+        126,
+        70
+      ],
+      "glyph": false,
+      "note": "Picture window. Empty in this recipe; Dev fills it at VS-05. Same box on all three frames."
+    },
+    "effect": {
+      "box": [
+        14,
+        166,
+        122,
+        30
+      ],
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 12,
+      "fontWeight": 500,
+      "note": "One effect line. Real text, never pencilled. Fits a short 國語 sentence at fontSize 12."
+    }
+  },
+  "notes": "Shared by frame.attack, frame.block and frame.skill. Slot boxes are in face space (0,0 = top-left of the 150×210 card face). Light and dark use this same layout; only roles re-resolve. All three types share the same slot boxes so Dev can fill them uniformly."
+}
