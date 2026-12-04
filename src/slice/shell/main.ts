@@ -4,8 +4,13 @@ import { createSettingsStore, type Settings } from './settings';
 import { watchAppearance } from './theme';
 import './shell.css';
 
-const app = document.querySelector<HTMLElement>('#app');
-if (!app) throw new Error('Missing app root');
+// The shipped game boots statically so its test hooks exist at load. With the flag on,
+// the slice mounts in its own root and hides the game root instead of sharing it.
+const gameRoot = document.querySelector<HTMLElement>('#app');
+if (gameRoot) gameRoot.hidden = true;
+const app = document.createElement('div');
+app.id = 'slice-root';
+document.body.append(app);
 app.innerHTML = `<main class="slice-shell"><header><h1>注音之塔</h1><p>垂直切片 (試作)</p></header>
   <div class="slice-content"><div class="slice-settings">
     <fieldset><legend>外觀</legend>

@@ -13,3 +13,4 @@ body { margin: 0; }
 .slice-shell input:focus-visible { outline: 3px solid var(--r-focus-ring); outline-offset: 3px; }
 .slice-shell figure { width: 12rem; height: 14rem; margin: 0; }
 .slice-shell figure svg { width: 100%; height: 100%; }
+#app[hidden]{display:none!important}

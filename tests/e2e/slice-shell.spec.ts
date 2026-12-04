@@ -7,7 +7,7 @@ test('flag off loads shipped title without slice requests', async ({ page }) => 
   await expect(page.locator('a[href*="slice"]')).toHaveCount(0);
   expect(requests.filter(url => /slice\/(shell|render)\/|slice-shell|slice-render/.test(url))).toEqual([]);
 });
-test('appearance follows device, persists, and preserves layout', async ({ page }) => {
+test('appearance follows device, persists, and preserves layout', async ({ page, browser }) => {
   const external: string[] = []; page.on('request', r => { if (new URL(r.url()).hostname !== '127.0.0.1') external.push(r.url()); });
   await page.emulateMedia({ colorScheme: 'light' }); await page.goto('/?slice=1');
   await expect(page.getByText('垂直切片 (試作)')).toBeVisible();
@@ -24,6 +24,13 @@ test('appearance follows device, persists, and preserves layout', async ({ page 
     boxes.push(await page.locator('fieldset, legend, label, input, figure').evaluateAll(els => els.map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height, getComputedStyle(e).fontFamily]; })));
   }
   for (const box of boxes.slice(1)) expect(box).toEqual(boxes[0]);
-  expect(await page.evaluate(() => Object.keys(localStorage).every(k => k.startsWith('zhuyin-spire-slice-')))).toBe(true);
+  // The shipped game boots too (hidden) and may write its own keys, so compare with a
+  // flag-off baseline: everything the slice adds must sit under its own prefix.
+  const baselineCtx = await browser.newContext(); const base = await baselineCtx.newPage();
+  await base.goto('/'); await expect(base.locator('#app')).toContainText('注音之塔');
+  const baseline = await base.evaluate(() => Object.keys(localStorage)); await baselineCtx.close();
+  const keys = await page.evaluate(() => Object.keys(localStorage));
+  expect(keys).toContain('zhuyin-spire-slice-settings-v1');
+  expect(keys.filter(k => !baseline.includes(k)).every(k => k.startsWith('zhuyin-spire-slice-'))).toBe(true);
   expect(external).toEqual([]);
 });
