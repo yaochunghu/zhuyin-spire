@@ -3,7 +3,7 @@ import type { SliceRun } from '../run/run';
 import { STRINGS } from './strings';
 
 export type NodeKind = 'fight' | 'rest' | 'boss';
-export type NodeState = 'done' | 'current' | 'next' | 'locked';
+export type NodeState = 'done' | 'current' | 'next' | 'locked' | 'skipped';
 export interface MapNodeView {
   id: string;
   kind: NodeKind;
@@ -14,18 +14,19 @@ export interface MapNodeView {
 }
 
 /** The only run fields the map reads. A plain JSON SliceRun works. */
-export type MapRunView = Pick<SliceRun, 'phase' | 'step' | 'encounter' | 'ending'>;
+export type MapRunView = Pick<SliceRun, 'phase' | 'step' | 'encounter' | 'ending'> & { branchTaken?: string | null };
 
 /**
- * Derive every map node's state from the VS-03 run alone (AC5):
- * - column < step: done. VS-03 does not record which fork branch was taken once a
- *   fight is over (encounter is cleared by pickReward), so every node of a passed
- *   column shows as done: the column is complete, not a claim about the branch.
+ * Derive every map node's state from the slice run alone (AC5):
+ * - column < step: done, except a fork node the child did not take (see
+ *   branchTaken) which is skipped. Old saves may omit branchTaken; then a passed
+ *   fork column stays done, because the branch cannot be recovered.
  * - column > step: locked.
  * - column == step: next while phase is 'map'; while fighting, at a reward, or
  *   resting, the node in play (run.encounter, or the rest node) is current and its
- *   siblings are locked; at 'end' a win marks it done and a faint marks the fight
- *   current. Before startRun ('title') nothing is pickable, so it is locked.
+ *   siblings are locked; at 'end' a win marks it done (skipped fork node stays
+ *   skipped) and a faint marks the fight current. Before startRun ('title')
+ *   nothing is pickable, so it is locked.
  */
 export function deriveMapNodes(run: MapRunView): MapNodeView[] {
   return SLICE_MAP.flatMap((column, index) => column.map((node): MapNodeView => {
@@ -40,8 +41,17 @@ export function deriveMapNodes(run: MapRunView): MapNodeView[] {
   }));
 }
 
+function skippedIfUntaken(run: MapRunView, column: number, id: string): NodeState {
+  const siblings = SLICE_MAP[column] ?? [];
+  const taken = run.branchTaken ?? null;
+  if (siblings.length > 1 && taken && siblings.some((node) => node.id === taken)) {
+    return taken === id ? 'done' : 'skipped';
+  }
+  return 'done';
+}
+
 function nodeState(run: MapRunView, column: number, id: string, kind: NodeKind): NodeState {
-  if (column < run.step) return 'done';
+  if (column < run.step) return skippedIfUntaken(run, column, id);
   if (column > run.step) return 'locked';
   switch (run.phase) {
     case 'map': return 'next';
@@ -49,7 +59,7 @@ function nodeState(run: MapRunView, column: number, id: string, kind: NodeKind):
     case 'reward': return run.encounter === id ? 'current' : 'locked';
     case 'rest': return kind === 'rest' ? 'current' : 'locked';
     case 'end':
-      if (run.ending === 'win') return 'done';
+      if (run.ending === 'win') return skippedIfUntaken(run, column, id);
       return run.encounter === id ? 'current' : 'locked';
     default: return 'locked';
   }
@@ -70,6 +80,7 @@ export const STATE_WORD: Record<NodeState, string> = {
   current: STRINGS.stateCurrent,
   next: STRINGS.stateNext,
   locked: STRINGS.stateLocked,
+  skipped: STRINGS.stateSkipped,
 };
 
 /** Accessible name: the visible kind, name and state words in reading order. */

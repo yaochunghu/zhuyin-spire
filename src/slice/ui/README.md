@@ -41,21 +41,24 @@ VS-03 `SliceRun`:
 
 | Column vs `run.step` | State |
 |---|---|
-| before | done |
+| before | done, except an untaken fork node (see `branchTaken`) which is skipped |
 | after | locked |
 | same, phase `map` | next (pickable; matches `availableChoices`) |
 | same, phase `fight`/`reward` | `run.encounter` current, siblings locked |
 | same, phase `rest` | rest node current |
-| same, phase `end` | win: done; faint: `run.encounter` current |
+| same, phase `end` | win: done, with the untaken fork node skipped; faint: `run.encounter` current |
 | same, phase `title` | locked |
 
-VS-03 does not record which fork branch was taken once its fight is over, so both
-fork nodes show as done after that column is passed: the column is complete, not a
-claim about the branch. Recording the branch would need a change to the run state.
+`branchTaken` on the slice run records the fork node the child picked, and is
+persisted under `zhuyin-spire-slice-run-v1`. `chooseNode` sets it when the current
+column has more than one node. Old saves that omit the field still load
+(`branchTaken` becomes null); a passed fork column then shows both nodes as done,
+because the branch cannot be recovered.
 
-Each node shows its kind word, the shipped name (not for rest) and a state word
-(完成 / 目前 / 可選 / 未解鎖). Only `next` nodes are in the Tab order; others are
-`aria-disabled`. Arrow keys move between pickable nodes.
+Each node shows its kind word, the shipped name (not for rest; at least 14px, or
+hidden on short landscape screens with the name kept on the `aria-label`) and a
+state word (完成 / 目前 / 可選 / 未解鎖 / 沒走). Only `next` nodes are in the Tab
+order; others are `aria-disabled`. Arrow keys move between pickable nodes.
 
 ## Stubs until VS-05 / VS-09
 

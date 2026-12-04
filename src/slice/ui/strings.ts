@@ -16,7 +16,7 @@ export const STRINGS = {
   stateLocked: '未解鎖',
   hp: '生命',
   pickPrompt: '選一個地方出發',
-  win: '你過關了！',
+  stateSkipped: '沒走',
   // STUB (VS-05/VS-09), removed when the real screen lands
   stubFight: '戰鬥還沒做好',
   // STUB (VS-05/VS-09), removed when the real screen lands
@@ -30,6 +30,12 @@ export const STRINGS = {
  * Source: src/ui/screens.ts (aria-label of the start, continue and new-game
  * buttons in renderTitle). A unit test checks they still match that file.
  */
+/**
+ * Reused, not new: the shipped end-screen cheer, word for word.
+ * Source: src/ui/screens.ts (the kid-prompt in renderEnd when the run is won).
+ */
+export const REUSED_CHEER = '好棒！';
+
 export const REUSED_TITLE_LABELS = {
   start: '開始爬塔',
   continue: '繼續爬塔',

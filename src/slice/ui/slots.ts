@@ -68,7 +68,8 @@ export function titleStartBox(): { hit: Record<'left' | 'top' | 'width' | 'heigh
  * recipes with poses done/current/next/locked replace this function only.
  * The shape differs by kind (disc, rounded square, hexagon) and each state adds a
  * colour-free mark (data-mark): done = check, current = thick ring and pin,
- * next = dashed double outline, locked = hatching and a lock.
+ * next = dashed double outline, locked = hatching and a lock,
+ * skipped = a minus badge (locked colours; no new role).
  */
 export function renderNodeIcon(kind: NodeKind, state: NodeState): SVGSVGElement {
   const svg = el('svg', {
@@ -76,8 +77,9 @@ export function renderNodeIcon(kind: NodeKind, state: NodeState): SVGSVGElement 
     'data-slot': 'node-icon', 'data-stub': 'true', 'data-kind': kind, 'data-state': state,
     class: 'slice-node-icon',
   });
-  const fill = col(`node.${state}.fill`);
-  const edge = col(`node.${state}.edge`);
+  const role = state === 'skipped' ? 'locked' : state;
+  const fill = col(`node.${role}.fill`);
+  const edge = col(`node.${role}.edge`);
   let bodyFill = fill;
   if (state === 'locked') {
     const id = `slice-hatch-${++uid}`;
@@ -131,6 +133,11 @@ export function renderNodeIcon(kind: NodeKind, state: NodeState): SVGSVGElement 
     const g = el('g', { 'data-mark': 'lock' }, svg);
     el('rect', { x: 27, y: 39, width: 14, height: 11, rx: 2, fill: col('panel.raised'), stroke: edge, 'stroke-width': 2 }, g);
     el('path', { d: 'M30 39 V35 A4 4 0 0 1 38 35 V39', fill: 'none', stroke: edge, 'stroke-width': 2 }, g);
+  }
+  if (state === 'skipped') {
+    const g = el('g', { 'data-mark': 'skip' }, svg);
+    el('circle', { cx: 54, cy: 20, r: 9, fill: col('panel.raised'), stroke: edge, 'stroke-width': 2 }, g);
+    el('path', { d: 'M49 20 H59', fill: 'none', stroke: edge, 'stroke-width': 2.5, 'stroke-linecap': 'round' }, g);
   }
   return svg;
 }

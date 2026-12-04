@@ -110,10 +110,24 @@ function validFight(s: SliceRun): boolean {
   return !!s.combat && Array.isArray(s.combat.hand) && Array.isArray(s.combat.enemies);
 }
 
+function validBranch(s: SliceRun): boolean {
+  // Old saves omit the field; treat that as null. A set value must be a map node.
+  const taken = (s as SliceRun & { branchTaken?: string | null }).branchTaken;
+  if (taken === undefined || taken === null) return true;
+  if (typeof taken !== 'string') return false;
+  return SLICE_MAP.some((column) => column.some((node) => node.id === taken));
+}
+
 function valid(value: unknown): value is SliceRun {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
   const s = value as SliceRun;
-  return validBasics(s) && validRng(s) && validLearner(s) && validProgress(s) && validFight(s);
+  return validBasics(s) && validRng(s) && validLearner(s) && validProgress(s) && validFight(s) && validBranch(s);
+}
+
+function normalizeBranch(s: SliceRun): SliceRun {
+  if (!Object.hasOwn(s, 'branchTaken')) s.branchTaken = null;
+  if (s.fightStart && !Object.hasOwn(s.fightStart, 'branchTaken')) s.fightStart.branchTaken = null;
+  return s;
 }
 
 export function saveSliceRun(state: SliceRun, storage?: StorageLike): boolean {
@@ -135,7 +149,8 @@ export function loadSliceRun(storage?: StorageLike): SliceRun | null {
     if (!raw || raw.length > MAX_SLICE_SAVE_SIZE) return null;
     const parsed: unknown = JSON.parse(raw);
     if (!valid(parsed)) return null;
-    return parsed.phase === 'fight' ? restartFight(parsed) : parsed;
+    const state = normalizeBranch(parsed);
+    return state.phase === 'fight' ? restartFight(state) : state;
   } catch {
     return null;
   }

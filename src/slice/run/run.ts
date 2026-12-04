@@ -52,6 +52,8 @@ export interface SliceRun {
   /** VS-04+ must tell the child that the fight restarted when this is true. */
   restartedFight: boolean;
   fightStart: SliceRun | null;
+  /** The fork node the child picked. Null until a fork choice, and on old saves. */
+  branchTaken: string | null;
 }
 
 /** All mutators modify a plain JSON state and retain no process-global state. */
@@ -81,6 +83,7 @@ export function createSliceRun(seed: number, opts: { preferences?: CastingPrefer
     enemyCounter: 0,
     restartedFight: false,
     fightStart: null,
+    branchTaken: null,
   };
 }
 
@@ -151,6 +154,9 @@ function initiateFight(s: SliceRun, id: string): void {
 
 export function chooseNode(s: SliceRun, id: string): void {
   if (!availableChoices(s).includes(id) || s.phase !== 'map') throw Error('Invalid node');
+  // Record the fork branch as soon as it is picked, so the map can show the
+  // other fork node as not taken once this column is behind the run.
+  if ((SLICE_MAP[s.step] ?? []).length > 1) s.branchTaken = id;
   if (id === SLICE_CONFIG.lineup.rest) {
     s.phase = 'rest';
     return;

@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import * as run from '../../../src/slice/run/run';
 import { SLICE_CONFIG } from '../../../src/slice/run/config';
 import { canContinue, deriveMapNodes, nodeLabel, type NodeState } from '../../../src/slice/ui/nodeState';
-import { STRINGS } from '../../../src/slice/ui/strings';
+import { loadSliceRun, saveSliceRun } from '../../../src/slice/run/save';
+import { REUSED_CHEER, REUSED_TITLE_LABELS, STRINGS } from '../../../src/slice/ui/strings';
 
 function fight(s: run.SliceRun) {
   let count = 0;
@@ -60,12 +61,12 @@ describe('VS-04 map node states', () => {
     expect(states(s)).toMatchObject({ tankFodder: 'current', swarmFodder: 'locked' });
   });
 
-  it('third fight, rest and boss follow the step; a passed fork column reads as done', () => {
+  it('third fight, rest and boss follow the step; the untaken fork branch is skipped', () => {
     const s = started();
     win(s, 'slimePair');
     win(s, 'swarmFodder');
-    // VS-03 does not record the branch taken, so the whole passed column is done.
-    expect(states(s)).toMatchObject({ swarmFodder: 'done', tankFodder: 'done', slimeTriple: 'next', rest: 'locked' });
+    expect(s.branchTaken).toBe('swarmFodder');
+    expect(states(s)).toMatchObject({ swarmFodder: 'done', tankFodder: 'skipped', slimeTriple: 'next', rest: 'locked' });
     win(s, 'slimeTriple');
     expect(states(s)).toMatchObject({ slimeTriple: 'done', rest: 'next', boss: 'locked' });
     run.chooseNode(s, 'rest');
@@ -74,12 +75,25 @@ describe('VS-04 map node states', () => {
     expect(states(s)).toMatchObject({ rest: 'done', boss: 'next' });
   });
 
-  it('end: a win marks every column done; a faint marks the fight current', () => {
+  it('end: a win marks taken columns done and the untaken fork skipped; a faint marks the fight current', () => {
     const base = { step: 4, encounter: 'boss' } as const;
+    expect(states({ ...base, phase: 'end', ending: 'win', branchTaken: 'swarmFodder' }))
+      .toMatchObject({ slimePair: 'done', swarmFodder: 'done', tankFodder: 'skipped', slimeTriple: 'done', rest: 'done', boss: 'done' });
     expect(Object.values(states({ ...base, phase: 'end', ending: 'win' }))).toEqual(Array(6).fill('done'));
-    expect(states({ ...base, phase: 'end', ending: 'faint' }).boss).toBe('current');
-    expect(states({ step: 1, encounter: 'swarmFodder', phase: 'end', ending: 'faint' }))
+    expect(states({ ...base, phase: 'end', ending: 'faint', branchTaken: 'tankFodder' }).boss).toBe('current');
+    expect(states({ step: 1, encounter: 'swarmFodder', phase: 'end', ending: 'faint', branchTaken: 'swarmFodder' }))
       .toMatchObject({ slimePair: 'done', swarmFodder: 'current', tankFodder: 'locked', boss: 'locked' });
+  });
+
+  it('the other fork branch is skipped after tankFodder is taken, and first-fight picks do not set the field', () => {
+    const s = started();
+    expect(s.branchTaken).toBeNull();
+    win(s, 'slimePair');
+    expect(s.branchTaken).toBeNull();
+    win(s, 'tankFodder');
+    expect(s.branchTaken).toBe('tankFodder');
+    expect(states(s)).toMatchObject({ tankFodder: 'done', swarmFodder: 'skipped', slimeTriple: 'next' });
+    expect(nodeLabel(deriveMapNodes(s).find((n) => n.id === 'swarmFodder')!)).toBe('戰鬥 蝠與黏液，沒走');
   });
 
   it('reads only the SliceRun, so a plain JSON copy gives the same result', () => {
@@ -87,8 +101,8 @@ describe('VS-04 map node states', () => {
     win(s, 'slimePair');
     const json = JSON.parse(JSON.stringify(s)) as run.SliceRun;
     expect(deriveMapNodes(json)).toEqual(deriveMapNodes(s));
-    const { phase, step, encounter, ending } = s;
-    expect(deriveMapNodes({ phase, step, encounter, ending })).toEqual(deriveMapNodes(s));
+    const { phase, step, encounter, ending, branchTaken } = s;
+    expect(deriveMapNodes({ phase, step, encounter, ending, branchTaken })).toEqual(deriveMapNodes(s));
     // The node list is fixed; the run decides states. The map has no state of its own.
     expect(deriveMapNodes(s).map((n) => run.availableChoices(s).includes(n.id))).toEqual(
       deriveMapNodes(s).map((n) => n.state === 'next'),
@@ -140,11 +154,44 @@ describe('VS-04 leaves slice config alone', () => {
 });
 
 describe('VS-04 reused title labels', () => {
-  it('match the shipped title screen word for word', async () => {
-    const { REUSED_TITLE_LABELS } = await import('../../../src/slice/ui/strings');
+  it('match the shipped title screen word for word', () => {
     const shipped = readFileSync('src/ui/screens.ts', 'utf8');
     for (const label of Object.values(REUSED_TITLE_LABELS)) {
       expect(shipped, label).toContain(`setAttribute('aria-label', '${label}')`);
     }
+    expect(shipped, REUSED_CHEER).toContain(`<div class="kid-prompt">${REUSED_CHEER}</div>`);
+  });
+});
+
+describe('VS-04 branchTaken saves', () => {
+  it('loads an old save that omits the field, and keeps a recorded branch', () => {
+    const storage = (() => {
+      const map = new Map<string, string>();
+      return { getItem: (k: string) => map.get(k) ?? null, setItem: (k: string, v: string) => { map.set(k, v); } };
+    })();
+    const s = started();
+    expect(saveSliceRun(s, storage)).toBe(true);
+    const raw = JSON.parse(storage.getItem('zhuyin-spire-slice-run-v1')!);
+    expect(raw.branchTaken).toBeNull();
+    delete raw.branchTaken;
+    storage.setItem('zhuyin-spire-slice-run-v1', JSON.stringify(raw));
+    const loaded = loadSliceRun(storage)!;
+    expect(loaded.branchTaken).toBeNull();
+    expect(states(loaded).slimePair).toBe('next');
+
+    win(s, 'slimePair');
+    win(s, 'swarmFodder');
+    expect(saveSliceRun(s, storage)).toBe(true);
+    const kept = loadSliceRun(storage)!;
+    expect(kept.branchTaken).toBe('swarmFodder');
+    expect(states(kept)).toMatchObject({ swarmFodder: 'done', tankFodder: 'skipped' });
+
+    const legacy = JSON.parse(storage.getItem('zhuyin-spire-slice-run-v1')!);
+    delete legacy.branchTaken;
+    storage.setItem('zhuyin-spire-slice-run-v1', JSON.stringify(legacy));
+    const old = loadSliceRun(storage)!;
+    expect(old.branchTaken).toBeNull();
+    // Without the field the branch cannot be recovered, so both fork nodes stay done.
+    expect(states(old)).toMatchObject({ swarmFodder: 'done', tankFodder: 'done' });
   });
 });

@@ -15,8 +15,8 @@ const MODES = [
   { name: 'set-dark', theme: 'dark', scheme: 'light', expected: 'dark' },
 ] as const;
 const URL = '/?slice=1&seed=7';
-const STATE_WORDS = { done: '完成', current: '目前', next: '可選', locked: '未解鎖' } as const;
-const STATE_MARKS = { done: 'check', current: 'ring', next: 'dashed', locked: 'lock' } as const;
+const STATE_WORDS = { done: '完成', current: '目前', next: '可選', locked: '未解鎖', skipped: '沒走' } as const;
+const STATE_MARKS = { done: 'check', current: 'ring', next: 'dashed', locked: 'lock', skipped: 'skip' } as const;
 type State = keyof typeof STATE_WORDS;
 
 async function useSettings(page: Page, theme: string) {
@@ -117,6 +117,27 @@ async function layoutProblems(page: Page): Promise<string[]> {
   });
 }
 
+
+/** Visible encounter names are at least 14px; when hidden, the aria-label still names them. */
+async function expectEncounterNames(page: Page) {
+  const report = await page.evaluate(() => {
+    return [...document.querySelectorAll<HTMLElement>('.slice-node')].map((node) => {
+      const name = node.querySelector<HTMLElement>('.slice-node-name');
+      const label = node.getAttribute('aria-label') ?? '';
+      if (!name) return { id: node.dataset.node, hasName: false, label, hidden: true, font: 0 };
+      const r = name.getBoundingClientRect();
+      const cs = getComputedStyle(name);
+      const hidden = cs.display === 'none' || cs.visibility === 'hidden' || r.width === 0 || r.height === 0;
+      return { id: node.dataset.node, hasName: true, text: name.textContent ?? '', label, hidden, font: parseFloat(cs.fontSize) };
+    });
+  });
+  for (const row of report) {
+    if (!row.hasName) continue;
+    if (!row.hidden) expect(row.font, `${row.id} font`).toBeGreaterThanOrEqual(14);
+    expect(row.label, `${row.id} aria-label`).toContain(row.text ?? '');
+  }
+}
+
 async function expectNode(page: Page, id: string, state: State) {
   const node = page.locator(`[data-node="${id}"]`);
   await expect(node).toHaveAttribute('data-state', state);
@@ -177,6 +198,7 @@ for (const viewport of VIEWPORTS) {
       await page.locator('#slice-root').getByRole('button', { name: '開始爬塔' }).click();
       await expect(page.locator('.slice-node')).toHaveCount(6);
       expect(await layoutProblems(page), 'map').toEqual([]);
+      await expectEncounterNames(page);
       await page.locator('[data-node="slimePair"]').click();
       await expect(page.locator('h2')).toHaveText('戰鬥還沒做好');
       expect(await layoutProblems(page), 'fight stub').toEqual([]);
@@ -208,6 +230,39 @@ test('node states are told apart without colour', async ({ page }) => {
   await expect(page.locator('[data-node="slimePair"]')).toHaveAttribute('aria-disabled', 'true');
   await expect(page.locator('[data-node="swarmFodder"]')).not.toHaveAttribute('aria-disabled', 'true');
 });
+
+test('the untaken fork branch is marked 沒走 and stays readable without colour', async ({ page }) => {
+  await page.goto(URL);
+  await seedRun(page, 'forkFight');
+  await page.evaluate(async () => {
+    const load = (path: string) => import(/* @vite-ignore */ path);
+    const run = await load('/src/slice/run/run.ts');
+    const save = await load('/src/slice/run/save.ts');
+    const s = save.loadSliceRun();
+    for (let i = 0; s.phase === 'fight' && i < 200; i++) {
+      const c = s.combat;
+      const card = c.hand.find((x: { defId: string }) => x.defId === 'bo' && c.energy >= 1);
+      if (card) {
+        const prompt = run.playCard(s, card.uid);
+        run.answerCast(s, prompt.answerTokens);
+      } else {
+        run.endTurn(s);
+      }
+    }
+    if (s.phase !== 'reward') throw Error('fork fight did not finish');
+    run.pickReward(s, 'skip');
+    if (!save.saveSliceRun(s)) throw Error('did not save');
+  });
+  await page.goto(URL);
+  await page.locator('#slice-root').getByRole('button', { name: '繼續爬塔' }).click();
+  await page.emulateMedia({ forcedColors: 'none' });
+  await page.addStyleTag({ content: 'html{filter:grayscale(1)}' });
+  await expectNode(page, 'swarmFodder', 'done');
+  await expectNode(page, 'tankFodder', 'skipped');
+  await expect(page.locator('[data-node="tankFodder"] .slice-node-state')).toBeVisible();
+  await expect(page.locator('[data-node="tankFodder"]')).toHaveAttribute('aria-label', /，沒走$/);
+});
+
 
 test('a saved run continues where it was; an ended run offers a new start', async ({ page }) => {
   await page.goto(URL);

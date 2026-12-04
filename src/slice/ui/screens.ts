@@ -2,7 +2,7 @@ import { FAINT_TEXT, availableChoices, chooseNode, createSliceRun, pickReward, r
 import { loadSliceRun, saveSliceRun } from '../run/save';
 import { canContinue, deriveMapNodes, KIND_WORD, nodeLabel, STATE_WORD, type MapNodeView } from './nodeState';
 import { renderNodeIcon, titleStartBox } from './slots';
-import { REUSED_TITLE_LABELS, STRINGS } from './strings';
+import { REUSED_CHEER, REUSED_TITLE_LABELS, STRINGS } from './strings';
 import './ui.css';
 
 const ns = 'http://www.w3.org/2000/svg';
@@ -127,7 +127,7 @@ export function createSliceScreens(app: HTMLElement, opts: {
         actions.append(button(STRINGS.kindRest, 'rest', true));
         break;
       default:
-        heading.textContent = s.ending === 'win' ? STRINGS.win : FAINT_TEXT;
+        heading.textContent = s.ending === 'win' ? REUSED_CHEER : FAINT_TEXT;
     }
     actions.append(button(STRINGS.toTitle, 'title'));
     bar.append(heading, hp, actions);
