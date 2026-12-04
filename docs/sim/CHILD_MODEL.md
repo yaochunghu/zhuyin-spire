@@ -282,3 +282,16 @@ success. A4 is the persona runs above, cast on.
 
 The same map seed is `seed + runIndex` for a multi-run job, and the bare
 `--seed` for `--sample`, so the six persona runs share a map.
+
+## Slice engine sim (VS-03)
+
+Run `npm run sim:slice` (or `npm run sim:slice -- --seeds N` to change the
+sample size). The simulator asserts that runs end within the step cap, each
+slice enemy has a damaging move, winning runs include the required fights,
+rest and rewards, and each seed replays byte-for-byte after a JSON save/load at
+a map, reward or rest checkpoint. The minutes estimate counts sampled cast
+response time only. `confusable` and `mistap` are not in the child model yet;
+they are reported as unavailable. The simulator does not fail on difficulty
+bands, which remain draft.
+
+Slice tuning and lineup choices live in [`src/slice/run/config.ts`](../../src/slice/run/config.ts).

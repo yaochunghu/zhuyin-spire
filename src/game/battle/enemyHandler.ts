@@ -17,13 +17,14 @@ import type { CombatState, EnemyUnit } from './types';
 
 let enemyUid = 0;
 
-export function spawnEnemies(defIds: string[]): EnemyUnit[] {
+// Omitting nextId keeps the shipped enemy ID source.
+export function spawnEnemies(defIds: string[], nextId?: () => string): EnemyUnit[] {
   return defIds.slice(0, 3).map((defId) => {
     const def = ENEMIES[defId];
     if (!def) throw new Error(`Unknown enemy ${defId}`);
-    enemyUid += 1;
+    const id = nextId ? nextId() : `e${++enemyUid}`;
     return {
-      id: `e${enemyUid}`,
+      id,
       defId,
       hp: def.maxHp,
       maxHp: def.maxHp,
@@ -231,9 +232,8 @@ function trySummon(state: CombatState, unit: EnemyUnit, defId: string | undefine
   const def = ENEMIES[defId];
   const actor = ENEMIES[unit.defId];
   if (!def || state.enemies.length >= 3) return;
-  enemyUid += 1;
   state.enemies.push({
-    id: `e${enemyUid}`,
+    id: state.nextEnemyId ? state.nextEnemyId() : `e${++enemyUid}`,
     defId,
     hp: def.maxHp,
     maxHp: def.maxHp,

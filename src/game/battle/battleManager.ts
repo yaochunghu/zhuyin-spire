@@ -31,6 +31,10 @@ export function createCombat(
   encounterId?: string,
   rules: CombatRules = ECHO_COMBAT_RULES,
   shuffleRng?: () => number,
+  // The default factory keeps shipped card IDs unchanged.
+  cardFactory: typeof makeCard = makeCard,
+  // Omission keeps the shipped enemy ID source.
+  nextEnemyId?: () => string,
 ): CombatState {
   const defIds = Array.isArray(enemyIdOrIds)
     ? enemyIdOrIds
@@ -41,10 +45,10 @@ export function createCombat(
   const startBlock = mods.startBlock;
   const turn1Energy = mods.firstTurnEnergy;
 
-  const enemies = spawnEnemies(defIds);
+  const enemies = spawnEnemies(defIds, nextEnemyId);
   const names = enemies.map((e) => ENEMIES[e.defId]?.name ?? e.defId).join('、');
 
-  const drawPile = shuffle(deckDefIds.map(makeCard), shuffleRng ?? Math.random);
+  const drawPile = shuffle(deckDefIds.map(cardFactory), shuffleRng ?? Math.random);
   const state: CombatState = {
     heroHp,
     heroMaxHp,
