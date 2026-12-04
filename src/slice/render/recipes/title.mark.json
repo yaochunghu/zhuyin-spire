@@ -1,0 +1,156 @@
+{
+  "id": "title.mark",
+  "version": 1,
+  "item": "VS-A08",
+  "part": "title-mark",
+  "title": "Title mark · 注音之塔",
+  "viewBox": [
+    0,
+    0,
+    360,
+    400
+  ],
+  "faceOrigin": [
+    0,
+    0
+  ],
+  "slots": {
+    "title": {
+      "box": [
+        52,
+        210,
+        256,
+        60
+      ],
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 48,
+      "fontSizeMin": 36,
+      "fontSizeMax": 56,
+      "fontWeight": 700,
+      "letterSpacing": "0.06em",
+      "note": "Live game name 注音之塔. Real text, never drawn as paths, never pencilled. The box is sized for those four characters at 36–56 px (recommended 48)."
+    },
+    "startLabel": {
+      "box": [
+        122,
+        314,
+        162,
+        48
+      ],
+      "glyph": true,
+      "role": "ink.onPrimary",
+      "align": "center",
+      "fontSize": 24,
+      "fontSizeMin": 18,
+      "fontSizeMax": 28,
+      "fontWeight": 700,
+      "note": "Live press-start wording, filled by Dev (e.g. 開始 or 開始爬塔). Drawn as real text, never as paths, never pencilled. This recipe does not choose the words."
+    }
+  },
+  "affordance": {
+    "start": {
+      "box": [
+        60,
+        302,
+        240,
+        72
+      ],
+      "note": "The whole gold button is the press-start affordance and recommended hit area. Height 72 (≥64, role table). A blunt chevron is the non-text 'go' cue; colour is never the only signal (gold fill + outline + chevron + size)."
+    }
+  },
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "hill",
+        "part": "titleHill",
+        "at": [
+          180,
+          182
+        ]
+      },
+      {
+        "id": "tower",
+        "part": "titleTower",
+        "at": [
+          180,
+          132
+        ]
+      },
+      {
+        "id": "lanternSwing",
+        "part": "group",
+        "at": [
+          180,
+          86
+        ],
+        "children": [
+          {
+            "id": "lantern",
+            "part": "titleLantern",
+            "at": [
+              0,
+              4
+            ],
+            "pencil": false,
+            "scale": 0.92
+          }
+        ]
+      },
+      {
+        "id": "plate",
+        "part": "titlePlate",
+        "at": [
+          40,
+          198
+        ]
+      },
+      {
+        "id": "start",
+        "part": "titleStart",
+        "at": [
+          60,
+          302
+        ]
+      },
+      {
+        "id": "chevron",
+        "part": "titleChevron",
+        "at": [
+          96,
+          338
+        ],
+        "pencil": false
+      }
+    ]
+  },
+  "poses": {
+    "idle": {}
+  },
+  "idle": [
+    {
+      "node": "lanternSwing",
+      "prop": "angle",
+      "amp": 3.5,
+      "hz": 0.28,
+      "phase": 0
+    }
+  ],
+  "states": {
+    "idle": {
+      "pose": "idle",
+      "loop": true,
+      "duration": 3600,
+      "easing": "ease-in-out",
+      "reducedMotion": {
+        "type": "static",
+        "pose": "idle"
+      },
+      "note": "A very small lantern sway. Prefers-reduced-motion holds the lantern upright (pose idle, no loop)."
+    }
+  },
+  "notes": "Title mark for the VS-04 title screen. Tells the child: this is 注音之塔, press start. The name and the start wording are live text in slots. No 注音 symbols are drawn as art. hero.accent is not used. Gold (lantern and start button) keeps an ink.onPrimary outline. Campfire / end / sticker are out of scope for this part."
+}

@@ -1,0 +1,72 @@
+{
+  "id": "chip.block",
+  "version": 1,
+  "title": "Intent chip · block",
+  "kind": "block",
+  "viewBox": [
+    0,
+    0,
+    68,
+    60
+  ],
+  "size": [
+    56,
+    48
+  ],
+  "faceOrigin": [
+    6,
+    6
+  ],
+  "slots": {
+    "icon": {
+      "box": [
+        3,
+        6,
+        24,
+        36
+      ],
+      "glyph": false,
+      "pencil": false,
+      "align": "center",
+      "note": "Drawn intent glyph (pencil-exempt). Colour is never the only kind signal."
+    },
+    "value": {
+      "box": [
+        27,
+        6,
+        26,
+        36
+      ],
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 20,
+      "fontWeight": 700,
+      "note": "Live damage or block number. Real text, never drawn, never pencilled."
+    }
+  },
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "shell",
+        "part": "chipShell.block",
+        "at": [
+          6,
+          6
+        ]
+      },
+      {
+        "id": "icon",
+        "part": "intentIcon.block",
+        "at": [
+          21.0,
+          30.0
+        ],
+        "pencil": false
+      }
+    ]
+  },
+  "notes": "Guard-hood + live block amount. Capsule plate, distinct from attack and from the Block-card heater badge."
+}

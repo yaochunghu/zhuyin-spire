@@ -2,7 +2,7 @@ import { Rig } from './rig';
 import type { Theme } from './theme';
 import type { PencilMode } from './pencil';
 export { Rig } from './rig';
-export { loadRecipe } from './recipe';
+export { loadRecipe, applyPose } from './recipe';
 export type { Recipe, RecipeNode } from './recipe';
 export type { Theme } from './theme';
 export type { PencilMode } from './pencil';

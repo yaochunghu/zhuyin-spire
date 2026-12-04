@@ -1,0 +1,67 @@
+{
+  "id": "title.mark.layout",
+  "version": 1,
+  "viewBox": [
+    0,
+    0,
+    360,
+    400
+  ],
+  "faceOrigin": [
+    0,
+    0
+  ],
+  "display": {
+    "recommended": 360,
+    "half": 240,
+    "double": 720,
+    "unit": "css width px (viewBox 360×400)"
+  },
+  "slots": {
+    "title": {
+      "box": [
+        52,
+        210,
+        256,
+        60
+      ],
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 48,
+      "fontSizeMin": 36,
+      "fontSizeMax": 56,
+      "fontWeight": 700,
+      "letterSpacing": "0.06em",
+      "note": "Live game name 注音之塔. Real text, never drawn as paths, never pencilled. The box is sized for those four characters at 36–56 px (recommended 48)."
+    },
+    "startLabel": {
+      "box": [
+        122,
+        314,
+        162,
+        48
+      ],
+      "glyph": true,
+      "role": "ink.onPrimary",
+      "align": "center",
+      "fontSize": 24,
+      "fontSizeMin": 18,
+      "fontSizeMax": 28,
+      "fontWeight": 700,
+      "note": "Live press-start wording, filled by Dev (e.g. 開始 or 開始爬塔). Drawn as real text, never as paths, never pencilled. This recipe does not choose the words."
+    }
+  },
+  "affordance": {
+    "start": {
+      "box": [
+        60,
+        302,
+        240,
+        72
+      ],
+      "note": "The whole gold button is the press-start affordance and recommended hit area. Height 72 (≥64, role table). A blunt chevron is the non-text 'go' cue; colour is never the only signal (gold fill + outline + chevron + size)."
+    }
+  },
+  "notes": "VS-A08 part 1, title mark only. Slot boxes are in viewBox space (faceOrigin [0, 0]). Light and dark use this same layout; only roles re-resolve. Campfire, end screen and sticker frame are later parts of VS-A08 and are not in this folder."
+}

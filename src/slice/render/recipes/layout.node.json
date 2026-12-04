@@ -1,0 +1,48 @@
+{
+  "id": "node.layout",
+  "version": 1,
+  "viewBox": [
+    0,
+    0,
+    68,
+    80
+  ],
+  "bodyCenter": [
+    34,
+    42
+  ],
+  "bodySize": 40,
+  "display": {
+    "recommended": 48,
+    "half": 24,
+    "double": 96,
+    "unit": "body px"
+  },
+  "types": [
+    "fight",
+    "rest",
+    "boss"
+  ],
+  "states": [
+    "done",
+    "current",
+    "next",
+    "locked"
+  ],
+  "marks": {
+    "check": [
+      50.5,
+      58.5
+    ],
+    "lock": [
+      50.5,
+      58.5
+    ],
+    "pin": [
+      34,
+      13
+    ],
+    "ringR": 26
+  },
+  "notes": "Shared node layout. Body is 40 design units (fight disc diameter / rest side / boss body). viewBox 68×80 includes the current halo, the hero pin and the done/lock badges. To show a 48 px body, scale the SVG by 48/40 (css size 81.6×96). The four states share this layout; only fills, dashes, visibility and a 1.08 current scale change. Light and dark use the same layout; only roles re-resolve. No live-text slots on nodes."
+}

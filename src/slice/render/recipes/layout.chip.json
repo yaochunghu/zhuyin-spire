@@ -1,0 +1,218 @@
+{
+  "id": "chip.layout",
+  "version": 1,
+  "faceOrigin": [
+    6,
+    6
+  ],
+  "height": 48,
+  "display": {
+    "recommended": 48,
+    "half": 24,
+    "double": 96,
+    "unit": "face height px"
+  },
+  "kinds": {
+    "attack": {
+      "size": [
+        56,
+        48
+      ],
+      "viewBox": [
+        0,
+        0,
+        68,
+        60
+      ],
+      "slots": {
+        "icon": {
+          "box": [
+            3,
+            6,
+            24,
+            36
+          ],
+          "glyph": false,
+          "pencil": false,
+          "align": "center",
+          "note": "Drawn intent glyph (pencil-exempt). Colour is never the only kind signal."
+        },
+        "value": {
+          "box": [
+            27,
+            6,
+            26,
+            36
+          ],
+          "glyph": true,
+          "role": "ink",
+          "align": "center",
+          "fontSize": 20,
+          "fontWeight": 700,
+          "note": "Live damage or block number. Real text, never drawn, never pencilled."
+        }
+      }
+    },
+    "block": {
+      "size": [
+        56,
+        48
+      ],
+      "viewBox": [
+        0,
+        0,
+        68,
+        60
+      ],
+      "slots": {
+        "icon": {
+          "box": [
+            3,
+            6,
+            24,
+            36
+          ],
+          "glyph": false,
+          "pencil": false,
+          "align": "center",
+          "note": "Drawn intent glyph (pencil-exempt). Colour is never the only kind signal."
+        },
+        "value": {
+          "box": [
+            27,
+            6,
+            26,
+            36
+          ],
+          "glyph": true,
+          "role": "ink",
+          "align": "center",
+          "fontSize": 20,
+          "fontWeight": 700,
+          "note": "Live damage or block number. Real text, never drawn, never pencilled."
+        }
+      }
+    },
+    "multiHit": {
+      "size": [
+        84,
+        48
+      ],
+      "viewBox": [
+        0,
+        0,
+        96,
+        60
+      ],
+      "slots": {
+        "icon": {
+          "box": [
+            3,
+            6,
+            24,
+            36
+          ],
+          "glyph": false,
+          "pencil": false,
+          "align": "center",
+          "note": "Three small swipe glyphs (pencil-exempt)."
+        },
+        "value": {
+          "box": [
+            29,
+            3,
+            28,
+            26
+          ],
+          "glyph": true,
+          "role": "ink",
+          "align": "center",
+          "fontSize": 20,
+          "fontWeight": 700,
+          "note": "Kid-facing TOTAL damage (style follows the shipped intent label). Real text, never pencilled."
+        },
+        "hint": {
+          "box": [
+            29,
+            29,
+            51,
+            16
+          ],
+          "glyph": true,
+          "role": "ink",
+          "align": "center",
+          "fontSize": 13,
+          "fontWeight": 700,
+          "note": "Live N×M hint (e.g. 3×4), hits × per-hit. Real text, never pencilled. Uses ink (not ink.soft): dark ink.soft on intent.multiHit.fill is 6.20:1."
+        }
+      }
+    },
+    "heavy": {
+      "size": [
+        76,
+        48
+      ],
+      "viewBox": [
+        0,
+        0,
+        88,
+        60
+      ],
+      "slots": {
+        "icon": {
+          "box": [
+            4,
+            4,
+            28,
+            40
+          ],
+          "glyph": false,
+          "pencil": false,
+          "align": "center",
+          "note": "Toy-mallet glyph (pencil-exempt). Wider chip, larger icon."
+        },
+        "value": {
+          "box": [
+            34,
+            4,
+            38,
+            40
+          ],
+          "glyph": true,
+          "role": "ink",
+          "align": "center",
+          "fontSize": 24,
+          "fontWeight": 700,
+          "note": "Live heavy-hit number, drawn larger. Real text, never pencilled."
+        }
+      }
+    },
+    "summon": {
+      "size": [
+        56,
+        48
+      ],
+      "viewBox": [
+        0,
+        0,
+        68,
+        60
+      ],
+      "slots": {
+        "icon": {
+          "box": [
+            12,
+            6,
+            32,
+            36
+          ],
+          "glyph": false,
+          "pencil": false,
+          "align": "center",
+          "note": "Plus-sign swirl (pencil-exempt). No number slot — role table: summon has no number."
+        }
+      }
+    }
+  },
+  "notes": "Shared chip layout. Slot boxes are in face space (0,0 = top-left of the 48-tall face). Light and dark use this same layout; only roles re-resolve. Numbers are live text in slots, never drawn. Summon has no number slot. Multi-hit carries a kid-facing total (value) plus an N×M hint."
+}

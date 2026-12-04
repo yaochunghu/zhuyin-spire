@@ -1,0 +1,72 @@
+{
+  "id": "chip.heavy",
+  "version": 1,
+  "title": "Intent chip · heavy",
+  "kind": "heavy",
+  "viewBox": [
+    0,
+    0,
+    88,
+    60
+  ],
+  "size": [
+    76,
+    48
+  ],
+  "faceOrigin": [
+    6,
+    6
+  ],
+  "slots": {
+    "icon": {
+      "box": [
+        4,
+        4,
+        28,
+        40
+      ],
+      "glyph": false,
+      "pencil": false,
+      "align": "center",
+      "note": "Toy-mallet glyph (pencil-exempt). Wider chip, larger icon."
+    },
+    "value": {
+      "box": [
+        34,
+        4,
+        38,
+        40
+      ],
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 24,
+      "fontWeight": 700,
+      "note": "Live heavy-hit number, drawn larger. Real text, never pencilled."
+    }
+  },
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "shell",
+        "part": "chipShell.heavy",
+        "at": [
+          6,
+          6
+        ]
+      },
+      {
+        "id": "icon",
+        "part": "intentIcon.heavy",
+        "at": [
+          24.0,
+          30.0
+        ],
+        "pencil": false
+      }
+    ]
+  },
+  "notes": "Toy mallet + a larger live number. Wider, squarer plate and a heavier outline."
+}
