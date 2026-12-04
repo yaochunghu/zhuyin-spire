@@ -1,0 +1,58 @@
+{
+  "id": "chip.summon",
+  "version": 1,
+  "title": "Intent chip · summon",
+  "kind": "summon",
+  "viewBox": [
+    0,
+    0,
+    68,
+    60
+  ],
+  "size": [
+    56,
+    48
+  ],
+  "faceOrigin": [
+    6,
+    6
+  ],
+  "slots": {
+    "icon": {
+      "box": [
+        12,
+        6,
+        32,
+        36
+      ],
+      "glyph": false,
+      "pencil": false,
+      "align": "center",
+      "note": "Plus-sign swirl (pencil-exempt). No number slot — role table: summon has no number."
+    }
+  },
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "shell",
+        "part": "chipShell.summon",
+        "at": [
+          6,
+          6
+        ]
+      },
+      {
+        "id": "icon",
+        "part": "intentIcon.summon",
+        "at": [
+          34.0,
+          30.0
+        ],
+        "pencil": false
+      }
+    ]
+  },
+  "notes": "Plus-sign swirl, no number slot (role table: no number). Soft pebble plate."
+}

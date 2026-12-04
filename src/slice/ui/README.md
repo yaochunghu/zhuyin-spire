@@ -19,20 +19,20 @@ label slot `[122,314,162,48]`. The label is the shipped title screen's own wordi
 (`REUSED_TITLE_LABELS` in `strings.ts`, from `src/ui/screens.ts`). The rig draws the
 shapes with clean strokes (no pencil jitter), which Art's notes allow.
 
-**Node icons (VS-A05): still a stub.** `renderNodeIcon` returns a plain
-`SVGSVGElement` that the screens mount, so Art's assets replace one function.
-The placeholder carries `data-slot` and `data-stub="true"`.
+**Node icons (VS-A05): wired** (QA passed 2026-12-04). `renderNodeIcon` builds
+Art's `node.{fight,rest,boss}` recipes (`render/recipes/node.*.json`, `parts.json`,
+`layout.node.json`) through the VS-02 rig, viewBox `0 0 68 80`, body 40 at (34,42).
+Poses `done` / `current` / `next` / `locked` come from the recipe. Skipped (沒走)
+uses the locked pose without the padlock, plus the minus badge, so it does not
+read as 完成 or 未解鎖. Colour is never the only state signal (`data-mark`:
+`check`, `ring`+`pin`, `next`, `lock` + hatch, `skip`). An Art rev of the fight
+icon and rest lantern is planned for VS-09 and is not wired here. Displayed width
+is `--slice-node-icon`. The map connectors still use the (34,42)/20 body geometry.
+The icon is `aria-hidden`; the button carries the label. Encounter names stay at
+least 14px, or are hidden on short landscape with the name kept on the aria-label.
 
-- `renderNodeIcon(kind: 'fight' | 'rest' | 'boss', state: NodeState): SVGSVGElement`
-  — VS-A05 node icons. Same geometry as Art's `layout.node.json`: viewBox
-  `0 0 68 80`, body 40 centred at (34,42). Art's `node.{fight,rest,boss}` recipes,
-  with poses `done/current/next/locked`, plug in here. Displayed width is the CSS
-  variable `--slice-node-icon` (4.25rem; 3rem on short landscape, 3.5rem on narrow
-  portrait). The map connectors use the (34,42)/20 body geometry to trim lines, so
-  keep it if the art changes. Placeholder shapes: disc (fight), rounded square
-  (rest), hexagon (boss). States add colour-free marks (`data-mark`): `check`
-  (done), `ring` + `pin` (current), `dashed` (next), `lock` + hatching (locked).
-  The icon is `aria-hidden`; the button carries the label.
+Chip parts are registered too. VS-04 does not render chips (fights are VS-05).
+`createIntentChip` will draw a multi-hit total only; it never adds the N×M hint.
 
 ## Node states (`nodeState.ts`)
 

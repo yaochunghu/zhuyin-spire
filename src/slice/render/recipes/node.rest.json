@@ -1,0 +1,183 @@
+{
+  "id": "node.rest",
+  "version": 1,
+  "title": "Map node · rest",
+  "type": "rest",
+  "viewBox": [
+    0,
+    0,
+    68,
+    80
+  ],
+  "size": [
+    40,
+    40
+  ],
+  "bodyCenter": [
+    34,
+    42
+  ],
+  "bodySize": 40,
+  "display": {
+    "recommended": 48,
+    "half": 24,
+    "double": 96,
+    "unit": "body px"
+  },
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "ring",
+        "part": "nodeRing.rest",
+        "at": [
+          34,
+          42
+        ],
+        "visible": false,
+        "pencil": false
+      },
+      {
+        "id": "shell",
+        "part": "nodeShell.rest",
+        "at": [
+          34,
+          42
+        ],
+        "params": {
+          "fill": "node.next.fill",
+          "stroke": "node.next.edge",
+          "w": 1.7,
+          "dash": "none"
+        }
+      },
+      {
+        "id": "hatch",
+        "part": "nodeHatch",
+        "at": [
+          34,
+          42
+        ],
+        "visible": false,
+        "pencil": false
+      },
+      {
+        "id": "icon",
+        "part": "nodeIcon.rest",
+        "at": [
+          34,
+          42
+        ],
+        "pencil": false,
+        "params": {
+          "fill": "none",
+          "stroke": "ink",
+          "w": 1.55
+        }
+      },
+      {
+        "id": "pin",
+        "part": "mark.pin",
+        "at": [
+          34,
+          13
+        ],
+        "visible": false,
+        "pencil": false
+      },
+      {
+        "id": "check",
+        "part": "mark.check",
+        "at": [
+          50.5,
+          58.5
+        ],
+        "visible": false,
+        "pencil": false
+      },
+      {
+        "id": "lock",
+        "part": "mark.lock",
+        "at": [
+          50.5,
+          58.5
+        ],
+        "visible": false,
+        "pencil": false
+      }
+    ]
+  },
+  "poses": {
+    "next": {},
+    "done": {
+      "shell": {
+        "params": {
+          "fill": "node.done.fill",
+          "stroke": "node.done.edge",
+          "w": 1.7,
+          "dash": "none"
+        }
+      },
+      "icon": {
+        "params": {
+          "fill": "ink",
+          "stroke": "ink",
+          "w": 1.15
+        }
+      },
+      "check": {
+        "visible": true
+      }
+    },
+    "current": {
+      "ring": {
+        "visible": true
+      },
+      "shell": {
+        "params": {
+          "fill": "node.current.fill",
+          "stroke": "ink.onPrimary",
+          "w": 2.0,
+          "dash": "none"
+        },
+        "scale": 1.08
+      },
+      "icon": {
+        "params": {
+          "fill": "ink.onPrimary",
+          "stroke": "ink.onPrimary",
+          "w": 1.2
+        },
+        "scale": 1.08
+      },
+      "pin": {
+        "visible": true
+      }
+    },
+    "locked": {
+      "shell": {
+        "params": {
+          "fill": "node.locked.fill",
+          "stroke": "node.locked.edge",
+          "w": 1.7,
+          "dash": "3.2 2.5"
+        }
+      },
+      "hatch": {
+        "visible": true
+      },
+      "icon": {
+        "params": {
+          "fill": "ink",
+          "stroke": "ink",
+          "w": 1.15
+        }
+      },
+      "lock": {
+        "visible": true
+      }
+    }
+  },
+  "notes": "Rounded-square body + lantern (not a campfire). Same four state marks as fight."
+}

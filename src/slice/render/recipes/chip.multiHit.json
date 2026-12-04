@@ -1,0 +1,86 @@
+{
+  "id": "chip.multiHit",
+  "version": 1,
+  "title": "Intent chip · multi-hit",
+  "kind": "multiHit",
+  "viewBox": [
+    0,
+    0,
+    96,
+    60
+  ],
+  "size": [
+    84,
+    48
+  ],
+  "faceOrigin": [
+    6,
+    6
+  ],
+  "slots": {
+    "icon": {
+      "box": [
+        3,
+        6,
+        24,
+        36
+      ],
+      "glyph": false,
+      "pencil": false,
+      "align": "center",
+      "note": "Three small swipe glyphs (pencil-exempt)."
+    },
+    "value": {
+      "box": [
+        29,
+        3,
+        28,
+        26
+      ],
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 20,
+      "fontWeight": 700,
+      "note": "Kid-facing TOTAL damage (style follows the shipped intent label). Real text, never pencilled."
+    },
+    "hint": {
+      "box": [
+        29,
+        29,
+        51,
+        16
+      ],
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 13,
+      "fontWeight": 700,
+      "note": "Live N×M hint (e.g. 3×4), hits × per-hit. Real text, never pencilled. Uses ink (not ink.soft): dark ink.soft on intent.multiHit.fill is 6.20:1."
+    }
+  },
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "shell",
+        "part": "chipShell.multiHit",
+        "at": [
+          6,
+          6
+        ]
+      },
+      {
+        "id": "icon",
+        "part": "intentIcon.multiHit",
+        "at": [
+          21.0,
+          30.0
+        ],
+        "pencil": false
+      }
+    ]
+  },
+  "notes": "Three swipes + live TOTAL in value and live N×M hint (e.g. 3×4). Wider scalloped plate. Follows the shipped kid-first label (total first, hits as a hint) and the role-table 'x count' cue."
+}

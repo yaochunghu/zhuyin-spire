@@ -16,7 +16,7 @@ const MODES = [
 ] as const;
 const URL = '/?slice=1&seed=7';
 const STATE_WORDS = { done: '完成', current: '目前', next: '可選', locked: '未解鎖', skipped: '沒走' } as const;
-const STATE_MARKS = { done: 'check', current: 'ring', next: 'dashed', locked: 'lock', skipped: 'skip' } as const;
+const STATE_MARKS = { done: 'check', current: 'ring', next: 'next', locked: 'lock', skipped: 'skip' } as const;
 type State = keyof typeof STATE_WORDS;
 
 async function useSettings(page: Page, theme: string) {
