@@ -1,0 +1,15 @@
+:root { font-family: system-ui, sans-serif; background: var(--r-ground); color: var(--r-ink); }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.slice-shell { max-width: 60rem; margin: auto; padding: 2rem; }
+.slice-shell h1 { margin: 0; }
+.slice-shell p { margin: .5rem 0 2rem; }
+.slice-content { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; }
+.slice-settings { flex: 1 1 20rem; }
+.slice-shell fieldset { border: 2px solid var(--r-line); background: var(--r-panel); border-radius: 1rem; margin: 0 0 1rem; padding: 1rem; }
+.slice-shell legend { font-weight: 700; padding: 0 .4rem; }
+.slice-shell label { display: flex; align-items: center; min-height: 3rem; gap: .6rem; cursor: pointer; }
+.slice-shell input { width: 1.25rem; height: 1.25rem; accent-color: var(--r-ink); }
+.slice-shell input:focus-visible { outline: 3px solid var(--r-focus-ring); outline-offset: 3px; }
+.slice-shell figure { width: 12rem; height: 14rem; margin: 0; }
+.slice-shell figure svg { width: 100%; height: 100%; }
