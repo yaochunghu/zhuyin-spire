@@ -884,6 +884,54 @@ export const CARD_ART = {
     'ab_m015',
     new URL('../assets/art/cards/card-ab-m015.webp', import.meta.url).href,
   ),
+  cardAbM016: abacusCardArt(
+    'ab_m016',
+    new URL('../assets/art/cards/card-ab-m016.webp', import.meta.url).href,
+  ),
+  cardAbM017: abacusCardArt(
+    'ab_m017',
+    new URL('../assets/art/cards/card-ab-m017.webp', import.meta.url).href,
+  ),
+  cardAbM018: abacusCardArt(
+    'ab_m018',
+    new URL('../assets/art/cards/card-ab-m018.webp', import.meta.url).href,
+  ),
+  cardAbM019: abacusCardArt(
+    'ab_m019',
+    new URL('../assets/art/cards/card-ab-m019.webp', import.meta.url).href,
+  ),
+  cardAbM020: abacusCardArt(
+    'ab_m020',
+    new URL('../assets/art/cards/card-ab-m020.webp', import.meta.url).href,
+  ),
+  cardAbM021: abacusCardArt(
+    'ab_m021',
+    new URL('../assets/art/cards/card-ab-m021.webp', import.meta.url).href,
+  ),
+  cardAbM022: abacusCardArt(
+    'ab_m022',
+    new URL('../assets/art/cards/card-ab-m022.webp', import.meta.url).href,
+  ),
+  cardAbM023: abacusCardArt(
+    'ab_m023',
+    new URL('../assets/art/cards/card-ab-m023.webp', import.meta.url).href,
+  ),
+  cardAbM024: abacusCardArt(
+    'ab_m024',
+    new URL('../assets/art/cards/card-ab-m024.webp', import.meta.url).href,
+  ),
+  cardAbM025: abacusCardArt(
+    'ab_m025',
+    new URL('../assets/art/cards/card-ab-m025.webp', import.meta.url).href,
+  ),
+  cardAbM026: abacusCardArt(
+    'ab_m026',
+    new URL('../assets/art/cards/card-ab-m026.webp', import.meta.url).href,
+  ),
+  cardAbM027: abacusCardArt(
+    'ab_m027',
+    new URL('../assets/art/cards/card-ab-m027.webp', import.meta.url).href,
+  ),
 } as const satisfies Record<string, ArtAsset>;
 
 export type CardArtKey = keyof typeof CARD_ART;
@@ -904,6 +952,18 @@ export const CARD_ART_BY_CARD_ID: Readonly<Record<string, CardArtKey>> = {
   ab_m013: 'cardAbM013',
   ab_m014: 'cardAbM014',
   ab_m015: 'cardAbM015',
+  ab_m016: 'cardAbM016',
+  ab_m017: 'cardAbM017',
+  ab_m018: 'cardAbM018',
+  ab_m019: 'cardAbM019',
+  ab_m020: 'cardAbM020',
+  ab_m021: 'cardAbM021',
+  ab_m022: 'cardAbM022',
+  ab_m023: 'cardAbM023',
+  ab_m024: 'cardAbM024',
+  ab_m025: 'cardAbM025',
+  ab_m026: 'cardAbM026',
+  ab_m027: 'cardAbM027',
 };
 
 export function cardArtKeyFor(cardId: string): CardArtKey | null {

@@ -17,7 +17,7 @@ import {
 } from '../../src/ui/cards';
 
 const RYUU_ART_CARD_IDS = Array.from(
-  { length: 15 },
+  { length: 27 },
   (_, i) => `ab_m${String(i + 1).padStart(3, '0')}`,
 );
 
@@ -45,7 +45,7 @@ function emojiCardFaceHtml(def: CardDef | ReturnType<typeof getCard>, cost = def
 }
 
 describe('card art', () => {
-  it('maps exactly the fifteen Ryuu cards ab_m001..ab_m015, one art key each', () => {
+  it('maps exactly the twenty-seven Ryuu cards ab_m001..ab_m027, one art key each', () => {
     expect(Object.keys(CARD_ART_BY_CARD_ID).sort()).toEqual(RYUU_ART_CARD_IDS);
     const keys = Object.values(CARD_ART_BY_CARD_ID);
     expect(new Set(keys).size).toBe(keys.length);
