@@ -1,4 +1,4 @@
-# Slice title, map and battle screens (VS-04, VS-05)
+# Slice title, map, battle screens and cast panel (VS-04, VS-05, VS-06)
 
 Behind the slice flag only (`?slice=1`). `screens.ts` renders the title and the map
 into `#slice-root`; `shell/main.ts` wires settings, theme and the hero rig. Every
@@ -116,16 +116,85 @@ N×M anywhere; the chip `hint` slot is never drawn.
 le skill. Slots get live `<text data-glyph>`: cost, type word (shipped 攻擊 / 防守 /
 技能), 注音, and the shipped description as the effect line. The art window is empty.
 
-**Cast panel: STUB (VS-06).** A modal dialog with the prompt cue (emoji + word, as
-the shipped panel shows it for the adult), the token bank, the tapped tokens, 清空
-and 送出. Escape does not cancel (there is no skip). VS-06 replaces it with the real
-panel (💡 hint, clips, 再算一次).
+**Cast panel.** The VS-06 panel below (it replaced the VS-05 stub).
 
 **Reload.** `loadSliceRun` restarts a saved fight (`run.restartedFight`); the board
 then shows 這一場重新開始了 until the first action.
 
 Strings: the one new kid-facing string is `NEW_VS05_STRINGS`; reused ones are in
 `REUSED_VS05`, each with its shipped file:line (a unit test checks them).
+
+## Cast panel (VS-06)
+
+Modules:
+
+- `castPanel.ts`: the dialog. Opened by `battle.ts` whenever `run.prompt` is set
+  (every card play: `playCard` always makes a prompt, AC5). Reads and writes the
+  run only through `answerCastOutcome` and `useHint`, then the host's `persist`
+  (`saveSliceRun`). Closure-only state: tapped tokens, FX phase, read-aloud shown,
+  speaker pose. `role="dialog"`, `aria-modal`, the board behind is `inert`; no
+  close, skip or Escape (the slice has no debug flag).
+- `castModel.ts`: pure helpers: VS-A06 recipe bindings (own part table, params
+  `merge`), `tokenKind` (21 聲母 list; tones as shipped; the rest 韻母),
+  `showPicture` (recognize only, as castView.ts:315-334), slot offsets/roles,
+  `fxFrame` keyframe tweening, `aimWrongFx`.
+- `castVoice.ts`: 老師. Mirrors voiceDirector.ts (`cueWordVoiceKey`, `sayCueWord`,
+  `voiceCastOpen`, `voiceReplayCue`) on top of `game/voice.ts`, `game/speech.ts`
+  and `game/phraseClipLookup.ts` only; voiceDirector, castView, state and runtime
+  are never imported (a unit test walks the import graph). Mute and volume are
+  voice.ts's own.
+- `cast.css`: layout. Two columns in landscape (speaker, picture, 💡 | kid line,
+  slots, bank, controls), one column on narrow portrait. Never scrolls.
+- `../run/castBank.ts`: the G1 bank.
+
+VS-A06 wiring: every control is a real `<button>` (aria-label set) sized to the
+recipe's `hitTarget.box`; the face SVG sits behind it and may reach past it
+(shadow, halo). `--k` = CSS px per viewBox unit: tokens 56px face (48px on short
+screens), primary controls 64px (speaker, 💡, 再算一次; ⌫ 🗑️ ✓ and 繼續 ▶ are
+plain slice buttons ≥ 64px). Glyphs, the word, the read-aloud line and labels are
+live HTML text on the slot boxes. Token poses idle / pressed (pointer down) /
+selected (tapped, gold, `ink.onPrimary` text, 2 units lower) / hint (the next
+correct token after 💡). Tone glyphs use one size, `min(32px, 32 units)`, in every
+state, in a CJK font stack (Noto Sans CJK TC first), so ˇ is U+02C7, never V.
+
+Flow:
+
+1. Open: speaker plays the shipped frame (`zy.recognize` / `zy.listen` /
+   `zy.listenHard`, `fallback: 'none'`), then the word's batch-3 clip (Web Speech
+   of the word if the clip fails; listen modes read it twice). 🔊 = 再聽一次.
+2. Picture frame (emoji + word) only in recognize; listen modes show 👂 拼注音.
+3. Read-aloud fallback: the speaker turns `unavailable` and its `readAloud` slot
+   shows 請大人念：「word」 (castView.ts:54 wording) when Web Speech is missing,
+   the prompt is a `speechFallback` prompt, or speech.ts fires
+   `zhuyin-speech-fallback` with this cue's speechText.
+4. Tap tokens into the 拼寫區 slots; ⌫ 倒退, 🗑️ 清空, ✓ 送出 (enabled once every
+   slot is filled; no auto-submit, no timer).
+5. 💡 家長協助（顯示完整拼法，本場一次）: `useHint` once per fight; shows 答案：spelling,
+   lights the next token; then 家長協助已用完 and the bulb `off`.
+6. Right: `data-fx="right"`, fx.right keyframes (620 ms), then `finished` →
+   the board re-renders (the run changed at once; the board waits).
+7. Wrong: card and Energy already spent (fizzle). `data-fx="wrong"`, fx.wrong
+   (700 ms) turned so its arrowhead points at the slots, which now show the right
+   answer under 💡 正確答案; the word is spoken again. Then `data-fx="done"` and
+   繼續 ▶ (focused; waits for a tap). No retry for 注音.
+8. Reduced motion: both FX draw their `static` pose (right holds 500 ms).
+
+G1 bank (`castBank.ts`): correct tokens + `preferences.distractorCount`
+distractors, first the confusable partners of the correct tokens, then other
+symbols of the END_STATE table (same pairs as childModel PAIRS; ˊ/ˇ are its only
+tones, and at most 2 tone distractors anyway), no duplicates, tones last.
+`playCard` builds it with the same cast-stream rng right after the shipped
+provider, and sets both `choiceTokens` and `symbolBank`.
+
+再算一次 hook: `answerCastOutcome` returns `'retry'` only for a wrong math prompt
+that is not already the retry, had no 💡, while `combat.mathRetryUsed` is false
+(shipped state.ts:1318-1340); nothing is spent and the prompt gets `retry: true`.
+`answerCast` stays the boolean wrapper. The panel shows the VS-A06 再算一次 button
+only after a `'retry'`, so never with today's 注音-only slice. VS-14 adds the math
+panel itself (three cast.choice options, math voice, 再數數看 line, question art).
+
+Strings: `NEW_VS06_STRINGS` is empty; reused ones are in `REUSED_VS06` with their
+shipped file:line (a unit test checks them).
 
 ## Stubs until VS-09
 

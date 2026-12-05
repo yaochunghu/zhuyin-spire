@@ -1,0 +1,566 @@
+{
+  "id": "fx.right",
+  "version": 1,
+  "item": "VS-A06",
+  "class": "castFx",
+  "part": "fxRight",
+  "title": "Right FX · gentle sparkle burst, then the card takes effect",
+  "viewBox": [
+    0,
+    0,
+    200,
+    200
+  ],
+  "faceBox": [
+    0,
+    0,
+    200,
+    200
+  ],
+  "anchor": {
+    "center": [
+      100,
+      100
+    ]
+  },
+  "display": {
+    "recommended": 160,
+    "unit": "css px (whole SVG)",
+    "note": "Centre the SVG on the card or the tapped token; it is purely visual and never takes pointer events."
+  },
+  "slots": {},
+  "poses": {
+    "gather": {
+      "glow": {
+        "scale": 0.6
+      },
+      "ring": {
+        "scale": 0.5
+      },
+      "burst": {
+        "angle": -12
+      },
+      "spoke0": {
+        "scale": 0.34
+      },
+      "mini0": {
+        "scale": 0.34
+      },
+      "spoke1": {
+        "scale": 0.34
+      },
+      "mini1": {
+        "scale": 0.34
+      },
+      "spoke2": {
+        "scale": 0.34
+      },
+      "mini2": {
+        "scale": 0.34
+      },
+      "spoke3": {
+        "scale": 0.34
+      },
+      "mini3": {
+        "scale": 0.34
+      },
+      "spoke4": {
+        "scale": 0.34
+      },
+      "mini4": {
+        "scale": 0.34
+      },
+      "spoke5": {
+        "scale": 0.34
+      },
+      "mini5": {
+        "scale": 0.34
+      },
+      "spoke6": {
+        "scale": 0.34
+      },
+      "mini6": {
+        "scale": 0.34
+      }
+    },
+    "burst": {
+      "glow": {
+        "scale": 1.0
+      },
+      "ring": {
+        "scale": 0.85
+      },
+      "burst": {
+        "angle": 0
+      },
+      "spoke0": {
+        "scale": 0.8
+      },
+      "mini0": {
+        "scale": 0.8
+      },
+      "spoke1": {
+        "scale": 0.8
+      },
+      "mini1": {
+        "scale": 0.8
+      },
+      "spoke2": {
+        "scale": 0.8
+      },
+      "mini2": {
+        "scale": 0.8
+      },
+      "spoke3": {
+        "scale": 0.8
+      },
+      "mini3": {
+        "scale": 0.8
+      },
+      "spoke4": {
+        "scale": 0.8
+      },
+      "mini4": {
+        "scale": 0.8
+      },
+      "spoke5": {
+        "scale": 0.8
+      },
+      "mini5": {
+        "scale": 0.8
+      },
+      "spoke6": {
+        "scale": 0.8
+      },
+      "mini6": {
+        "scale": 0.8
+      }
+    },
+    "spread": {
+      "glow": {
+        "scale": 1.15
+      },
+      "ring": {
+        "scale": 1.12
+      },
+      "burst": {
+        "angle": 10
+      },
+      "spoke0": {
+        "scale": 1.0
+      },
+      "mini0": {
+        "scale": 1.0
+      },
+      "spoke1": {
+        "scale": 1.0
+      },
+      "mini1": {
+        "scale": 1.0
+      },
+      "spoke2": {
+        "scale": 1.0
+      },
+      "mini2": {
+        "scale": 1.0
+      },
+      "spoke3": {
+        "scale": 1.0
+      },
+      "mini3": {
+        "scale": 1.0
+      },
+      "spoke4": {
+        "scale": 1.0
+      },
+      "mini4": {
+        "scale": 1.0
+      },
+      "spoke5": {
+        "scale": 1.0
+      },
+      "mini5": {
+        "scale": 1.0
+      },
+      "spoke6": {
+        "scale": 1.0
+      },
+      "mini6": {
+        "scale": 1.0
+      }
+    },
+    "static": {
+      "glow": {
+        "scale": 1.0
+      },
+      "ring": {
+        "scale": 0.85
+      },
+      "burst": {
+        "angle": 0
+      },
+      "spoke0": {
+        "scale": 0.8
+      },
+      "mini0": {
+        "scale": 0.8
+      },
+      "spoke1": {
+        "scale": 0.8
+      },
+      "mini1": {
+        "scale": 0.8
+      },
+      "spoke2": {
+        "scale": 0.8
+      },
+      "mini2": {
+        "scale": 0.8
+      },
+      "spoke3": {
+        "scale": 0.8
+      },
+      "mini3": {
+        "scale": 0.8
+      },
+      "spoke4": {
+        "scale": 0.8
+      },
+      "mini4": {
+        "scale": 0.8
+      },
+      "spoke5": {
+        "scale": 0.8
+      },
+      "mini5": {
+        "scale": 0.8
+      },
+      "spoke6": {
+        "scale": 0.8
+      },
+      "mini6": {
+        "scale": 0.8
+      }
+    }
+  },
+  "states": {
+    "right": {
+      "pose": "burst",
+      "loop": false,
+      "duration": 620,
+      "easing": "ease-out",
+      "keyframes": [
+        {
+          "t": 0,
+          "pose": "gather",
+          "easing": "ease-out",
+          "opacity": 0.0
+        },
+        {
+          "t": 120,
+          "pose": "gather",
+          "opacity": 1.0
+        },
+        {
+          "t": 300,
+          "pose": "burst",
+          "easing": "ease-out",
+          "opacity": 1.0
+        },
+        {
+          "t": 460,
+          "pose": "spread",
+          "easing": "ease-in-out",
+          "opacity": 0.85
+        },
+        {
+          "t": 620,
+          "pose": "spread",
+          "opacity": 0.0
+        }
+      ],
+      "after": "Card effect plays after t=620 (or on completion). Dev owns that hand-off.",
+      "opacityNote": "keyframe `opacity` is an adapter-owned fade of the whole FX group (additive key).",
+      "reducedMotion": {
+        "type": "static",
+        "pose": "static",
+        "holdMs": 500,
+        "note": "One static frame: the ring and sparkles at mid burst, fully opaque, held about 500 ms, then removed."
+      }
+    }
+  },
+  "notes": "Shape language: outward-pointing five-point stars and round dots on seven spokes (odd count, so it can never collapse to an X), a round ring, warm gold glow. Colour is not the only signal: it is the only FX built from filled pointed stars.",
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "glow",
+        "part": "castFxGlow",
+        "at": [
+          100,
+          100
+        ],
+        "pencil": false
+      },
+      {
+        "id": "ring",
+        "part": "castFxRingRight",
+        "at": [
+          100,
+          100
+        ],
+        "scale": 0.85,
+        "pencil": false
+      },
+      {
+        "id": "burst",
+        "part": "group",
+        "at": [
+          100,
+          100
+        ],
+        "children": [
+          {
+            "id": "spoke0",
+            "part": "group",
+            "angle": 0.0,
+            "scale": 0.8,
+            "children": [
+              {
+                "id": "bit0",
+                "part": "castFxStar",
+                "at": [
+                  0,
+                  -64
+                ],
+                "pencil": false
+              }
+            ]
+          },
+          {
+            "id": "spoke1",
+            "part": "group",
+            "angle": 51.429,
+            "scale": 0.8,
+            "children": [
+              {
+                "id": "bit1",
+                "part": "castFxDot",
+                "at": [
+                  0,
+                  -64
+                ],
+                "pencil": false
+              }
+            ]
+          },
+          {
+            "id": "spoke2",
+            "part": "group",
+            "angle": 102.857,
+            "scale": 0.8,
+            "children": [
+              {
+                "id": "bit2",
+                "part": "castFxStarSmall",
+                "at": [
+                  0,
+                  -64
+                ],
+                "pencil": false
+              }
+            ]
+          },
+          {
+            "id": "spoke3",
+            "part": "group",
+            "angle": 154.286,
+            "scale": 0.8,
+            "children": [
+              {
+                "id": "bit3",
+                "part": "castFxDot",
+                "at": [
+                  0,
+                  -64
+                ],
+                "pencil": false
+              }
+            ]
+          },
+          {
+            "id": "spoke4",
+            "part": "group",
+            "angle": 205.714,
+            "scale": 0.8,
+            "children": [
+              {
+                "id": "bit4",
+                "part": "castFxStar",
+                "at": [
+                  0,
+                  -64
+                ],
+                "pencil": false
+              }
+            ]
+          },
+          {
+            "id": "spoke5",
+            "part": "group",
+            "angle": 257.143,
+            "scale": 0.8,
+            "children": [
+              {
+                "id": "bit5",
+                "part": "castFxDot",
+                "at": [
+                  0,
+                  -64
+                ],
+                "pencil": false
+              }
+            ]
+          },
+          {
+            "id": "spoke6",
+            "part": "group",
+            "angle": 308.571,
+            "scale": 0.8,
+            "children": [
+              {
+                "id": "bit6",
+                "part": "castFxStarSmall",
+                "at": [
+                  0,
+                  -64
+                ],
+                "pencil": false
+              }
+            ]
+          },
+          {
+            "id": "mini0",
+            "part": "group",
+            "angle": 25.714,
+            "scale": 0.8,
+            "children": [
+              {
+                "id": "minibit0",
+                "part": "castFxDotSmall",
+                "at": [
+                  0,
+                  -50
+                ],
+                "pencil": false
+              }
+            ]
+          },
+          {
+            "id": "mini1",
+            "part": "group",
+            "angle": 77.143,
+            "scale": 0.8,
+            "children": [
+              {
+                "id": "minibit1",
+                "part": "castFxDotSmall",
+                "at": [
+                  0,
+                  -50
+                ],
+                "pencil": false
+              }
+            ]
+          },
+          {
+            "id": "mini2",
+            "part": "group",
+            "angle": 128.571,
+            "scale": 0.8,
+            "children": [
+              {
+                "id": "minibit2",
+                "part": "castFxDotSmall",
+                "at": [
+                  0,
+                  -50
+                ],
+                "pencil": false
+              }
+            ]
+          },
+          {
+            "id": "mini3",
+            "part": "group",
+            "angle": 180.0,
+            "scale": 0.8,
+            "children": [
+              {
+                "id": "minibit3",
+                "part": "castFxDotSmall",
+                "at": [
+                  0,
+                  -50
+                ],
+                "pencil": false
+              }
+            ]
+          },
+          {
+            "id": "mini4",
+            "part": "group",
+            "angle": 231.429,
+            "scale": 0.8,
+            "children": [
+              {
+                "id": "minibit4",
+                "part": "castFxDotSmall",
+                "at": [
+                  0,
+                  -50
+                ],
+                "pencil": false
+              }
+            ]
+          },
+          {
+            "id": "mini5",
+            "part": "group",
+            "angle": 282.857,
+            "scale": 0.8,
+            "children": [
+              {
+                "id": "minibit5",
+                "part": "castFxDotSmall",
+                "at": [
+                  0,
+                  -50
+                ],
+                "pencil": false
+              }
+            ]
+          },
+          {
+            "id": "mini6",
+            "part": "group",
+            "angle": 334.286,
+            "scale": 0.8,
+            "children": [
+              {
+                "id": "minibit6",
+                "part": "castFxDotSmall",
+                "at": [
+                  0,
+                  -50
+                ],
+                "pencil": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

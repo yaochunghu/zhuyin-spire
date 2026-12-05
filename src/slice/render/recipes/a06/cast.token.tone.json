@@ -1,0 +1,264 @@
+{
+  "id": "cast.token.tone",
+  "version": 1,
+  "item": "VS-A06",
+  "class": "castPart",
+  "part": "tone",
+  "title": "Token face · 聲調 (diamond seal)",
+  "kind": "聲調",
+  "viewBox": [
+    0,
+    0,
+    84,
+    90
+  ],
+  "faceCenter": [
+    42,
+    40
+  ],
+  "faceBox": [
+    15.0,
+    13.0,
+    54,
+    54
+  ],
+  "hitTarget": {
+    "min": [
+      48,
+      48
+    ],
+    "box": [
+      15.0,
+      13.0,
+      54,
+      54
+    ],
+    "note": "Real DOM button. Hit box = the face rect; scale the whole SVG so the face meets the minimum."
+  },
+  "display": {
+    "min": 48,
+    "recommended": 56,
+    "unit": "face height px"
+  },
+  "slots": {
+    "glyph": {
+      "box": [
+        22,
+        20,
+        40,
+        40
+      ],
+      "glyph": true,
+      "pencil": false,
+      "role": "ink",
+      "stateRoles": {
+        "idle": "ink",
+        "pressed": "ink",
+        "selected": "ink.onPrimary",
+        "hint": "ink"
+      },
+      "align": "center",
+      "fontSize": 32,
+      "fontRange": [
+        26,
+        40
+      ],
+      "fontWeight": 700,
+      "pressedOffset": [
+        0,
+        3
+      ],
+      "selectedOffset": [
+        0,
+        2
+      ],
+      "note": "Live 聲調 mark (e.g. ˇ). Real text, never drawn. Tone marks are tiny: use the large font."
+    }
+  },
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "halo",
+        "part": "castHalo.tone",
+        "at": [
+          42,
+          40
+        ],
+        "visible": false,
+        "pencil": false
+      },
+      {
+        "id": "shadow",
+        "part": "castShadow.tone",
+        "at": [
+          42,
+          44
+        ],
+        "pencil": false
+      },
+      {
+        "id": "face",
+        "part": "castFace.tone",
+        "at": [
+          42,
+          40
+        ],
+        "params": {
+          "fill": "button.face",
+          "stroke": "button.edge",
+          "w": 3.4
+        },
+        "children": [
+          {
+            "id": "inset",
+            "part": "castInset.tone",
+            "visible": false,
+            "params": {
+              "stroke": "button.edge"
+            },
+            "pencil": false
+          }
+        ]
+      },
+      {
+        "id": "spark0",
+        "part": "castSpark5",
+        "at": [
+          16,
+          11
+        ],
+        "visible": false,
+        "pencil": false,
+        "angle": -14
+      },
+      {
+        "id": "spark1",
+        "part": "castSpark5",
+        "at": [
+          68,
+          12
+        ],
+        "visible": false,
+        "pencil": false,
+        "angle": 12
+      },
+      {
+        "id": "spark2",
+        "part": "castSpark5",
+        "at": [
+          42,
+          80
+        ],
+        "visible": false,
+        "pencil": false,
+        "angle": 6
+      }
+    ]
+  },
+  "poses": {
+    "idle": {},
+    "pressed": {
+      "face": {
+        "y": 3,
+        "params": {
+          "fill": "panel",
+          "w": 3.4
+        }
+      },
+      "shadow": {
+        "visible": false
+      },
+      "inset": {
+        "visible": true,
+        "params": {
+          "stroke": "button.edge"
+        }
+      }
+    },
+    "hint": {
+      "halo": {
+        "visible": true
+      },
+      "spark0": {
+        "visible": true
+      },
+      "spark1": {
+        "visible": true
+      },
+      "spark2": {
+        "visible": true
+      }
+    },
+    "selected": {
+      "face": {
+        "y": 2,
+        "params": {
+          "fill": "button.primary.face",
+          "stroke": "ink.onPrimary",
+          "w": 4.2
+        }
+      },
+      "shadow": {
+        "visible": false
+      },
+      "inset": {
+        "visible": true,
+        "params": {
+          "stroke": "ink.onPrimary"
+        }
+      }
+    }
+  },
+  "states": {
+    "idle": {
+      "pose": "idle",
+      "loop": false,
+      "reducedMotion": {
+        "type": "static",
+        "pose": "idle"
+      },
+      "note": "Raised toy-block face with a soft shadow plate."
+    },
+    "pressed": {
+      "pose": "pressed",
+      "loop": false,
+      "duration": 120,
+      "note": "Face sinks 3 px, shadow plate hides, an inset dent line appears. Live text moves down 3 px with it.",
+      "reducedMotion": {
+        "type": "static",
+        "pose": "pressed"
+      }
+    },
+    "hint": {
+      "pose": "hint",
+      "loop": true,
+      "duration": 1600,
+      "easing": "ease-in-out",
+      "note": "Hint-lit: halo ring + glow + three gold sparkles outside the face. The face and text are unchanged; the halo draws no answer. Dev decides which face is lit.",
+      "tracks": [
+        {
+          "node": "halo",
+          "prop": "scale",
+          "amp": 0.035,
+          "hz": 0.7
+        }
+      ],
+      "reducedMotion": {
+        "type": "static",
+        "pose": "hint"
+      }
+    },
+    "selected": {
+      "pose": "selected",
+      "loop": false,
+      "note": "Selected / placed: gold face, heavy ink.onPrimary edge and an inset ring, sits 2 px down with no shadow. No tick mark (a tick would say 'correct').",
+      "reducedMotion": {
+        "type": "static",
+        "pose": "selected"
+      }
+    }
+  },
+  "notes": "聲調 = small DIAMOND seal (corners rounded), one HEAVY edge. Diamond is drawn 54 px across so the 48 px hit target still fits."
+}

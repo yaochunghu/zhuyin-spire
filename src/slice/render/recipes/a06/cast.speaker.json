@@ -1,0 +1,254 @@
+{
+  "id": "cast.speaker",
+  "version": 1,
+  "item": "VS-A06",
+  "class": "castPart",
+  "part": "speaker",
+  "title": "Cast panel · speaker (tap to hear again)",
+  "viewBox": [
+    0,
+    0,
+    232,
+    72
+  ],
+  "faceBox": [
+    8,
+    8,
+    56,
+    56
+  ],
+  "hitTarget": {
+    "min": [
+      48,
+      48
+    ],
+    "box": [
+      8,
+      8,
+      56,
+      56
+    ],
+    "note": "Real DOM button. Hit box = the 56 px round face; scale the whole SVG so the face is at least 48 px."
+  },
+  "slots": {
+    "readAloud": {
+      "box": [
+        90,
+        14,
+        122,
+        44
+      ],
+      "glyph": true,
+      "pencil": false,
+      "role": "ink",
+      "align": "left-center",
+      "fontSize": 18,
+      "fontRange": [
+        14,
+        22
+      ],
+      "fontWeight": 600,
+      "visibleIn": [
+        "unavailable"
+      ],
+      "plate": "readPlate (panel.raised); ink on panel.raised is gated at 7:1",
+      "note": "Live adult read-aloud line, shown only when speech fails. Real text. Never drawn. Wrap or shrink within the box; the plate may grow with Dev's layout, the tail stays at the speaker."
+    }
+  },
+  "poses": {
+    "idle": {},
+    "playing": {
+      "face": {
+        "params": {
+          "fill": "button.primary.face",
+          "stroke": "ink.onPrimary",
+          "w": 2.6
+        }
+      },
+      "glyph": {
+        "params": {
+          "fill": "ink.onPrimary"
+        }
+      },
+      "wave1": {
+        "params": {
+          "stroke": "ink.onPrimary"
+        }
+      },
+      "wave2": {
+        "visible": true,
+        "params": {
+          "stroke": "ink.onPrimary"
+        }
+      },
+      "wave3": {
+        "visible": true,
+        "params": {
+          "stroke": "ink.onPrimary"
+        }
+      },
+      "ring": {
+        "visible": true
+      }
+    },
+    "unavailable": {
+      "wave1": {
+        "visible": false
+      },
+      "bars": {
+        "visible": true
+      },
+      "readPlate": {
+        "visible": true
+      }
+    }
+  },
+  "states": {
+    "idle": {
+      "pose": "idle",
+      "loop": false,
+      "note": "Calm speaker with one small wave: 'tap to hear again'.",
+      "reducedMotion": {
+        "type": "static",
+        "pose": "idle"
+      }
+    },
+    "playing": {
+      "pose": "playing",
+      "loop": true,
+      "duration": 1200,
+      "easing": "ease-in-out",
+      "note": "Gold face, outer ring, three waves; the waves breathe while sound plays.",
+      "tracks": [
+        {
+          "node": "waves",
+          "prop": "scaleX",
+          "amp": 0.08,
+          "hz": 1.6
+        },
+        {
+          "node": "ring",
+          "prop": "scale",
+          "amp": 0.03,
+          "hz": 0.8
+        }
+      ],
+      "reducedMotion": {
+        "type": "static",
+        "pose": "playing"
+      }
+    },
+    "unavailable": {
+      "pose": "unavailable",
+      "loop": false,
+      "note": "Speech failed. Same face as idle (not greyed, not crossed, not slashed); three 'words' bars replace the wave and a soft bubble holds the live read-aloud line.",
+      "reducedMotion": {
+        "type": "static",
+        "pose": "unavailable"
+      }
+    }
+  },
+  "notes": "idle 1 wave / playing gold + ring + 3 waves / unavailable bars + bubble. The three differ by shape, not only colour, so they hold in greyscale.",
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "readPlate",
+        "part": "castReadPlate",
+        "visible": false,
+        "pencil": false
+      },
+      {
+        "id": "shadow",
+        "part": "castSpeakerShadow",
+        "at": [
+          36,
+          39
+        ],
+        "pencil": false
+      },
+      {
+        "id": "ring",
+        "part": "castSpeakerRing",
+        "at": [
+          36,
+          36
+        ],
+        "visible": false
+      },
+      {
+        "id": "face",
+        "part": "castSpeakerFace",
+        "at": [
+          36,
+          36
+        ],
+        "params": {
+          "fill": "button.face",
+          "stroke": "button.edge",
+          "w": 2.2
+        },
+        "children": [
+          {
+            "id": "glyph",
+            "part": "castSpeakerGlyph",
+            "at": [
+              -8,
+              0
+            ],
+            "params": {
+              "fill": "ink"
+            },
+            "pencil": false
+          },
+          {
+            "id": "waves",
+            "part": "group",
+            "at": [
+              -1,
+              0
+            ],
+            "children": [
+              {
+                "id": "wave1",
+                "part": "castWave1",
+                "params": {
+                  "stroke": "ink"
+                }
+              },
+              {
+                "id": "wave2",
+                "part": "castWave2",
+                "params": {
+                  "stroke": "ink"
+                },
+                "visible": false
+              },
+              {
+                "id": "wave3",
+                "part": "castWave3",
+                "params": {
+                  "stroke": "ink"
+                },
+                "visible": false
+              }
+            ]
+          },
+          {
+            "id": "bars",
+            "part": "castSpeakerBars",
+            "at": [
+              3,
+              0
+            ],
+            "params": {
+              "stroke": "ink"
+            },
+            "visible": false
+          }
+        ]
+      }
+    ]
+  }
+}

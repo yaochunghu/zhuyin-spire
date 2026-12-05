@@ -1,0 +1,634 @@
+{
+  "id": "layout.cast",
+  "version": 1,
+  "item": "VS-A06",
+  "note": "Same layout in light and dark; only roles re-resolve. Each recipe is drawn in its own viewBox with parts placed by `at` (A05 style, no foot anchor). `faceBox` is the visible face; `hitTarget.box` is what the real DOM button covers. Scale each SVG uniformly so the face height meets display.min. Live text goes in `slots` (box in viewBox units); a slot's role changes with state via `stateRoles`; when a face moves (pressed 3 px, selected 2 px) move its slot text by the same offset. No recipe draws any glyph, number, option text or read-aloud line.",
+  "recipes": {
+    "speaker": {
+      "recipe": "cast.speaker",
+      "file": "cast.speaker.json",
+      "viewBox": [
+        0,
+        0,
+        232,
+        72
+      ],
+      "faceBox": [
+        8,
+        8,
+        56,
+        56
+      ],
+      "hitTarget": {
+        "min": [
+          48,
+          48
+        ],
+        "box": [
+          8,
+          8,
+          56,
+          56
+        ],
+        "note": "Real DOM button. Hit box = the 56 px round face; scale the whole SVG so the face is at least 48 px."
+      },
+      "display": null,
+      "slots": {
+        "readAloud": {
+          "box": [
+            90,
+            14,
+            122,
+            44
+          ],
+          "glyph": true,
+          "pencil": false,
+          "role": "ink",
+          "align": "left-center",
+          "fontSize": 18,
+          "fontRange": [
+            14,
+            22
+          ],
+          "fontWeight": 600,
+          "visibleIn": [
+            "unavailable"
+          ],
+          "plate": "readPlate (panel.raised); ink on panel.raised is gated at 7:1",
+          "note": "Live adult read-aloud line, shown only when speech fails. Real text. Never drawn. Wrap or shrink within the box; the plate may grow with Dev's layout, the tail stays at the speaker."
+        }
+      },
+      "states": [
+        "idle",
+        "playing",
+        "unavailable"
+      ],
+      "poses": [
+        "idle",
+        "playing",
+        "unavailable"
+      ]
+    },
+    "pictureFrame": {
+      "recipe": "cast.pictureFrame",
+      "file": "cast.pictureFrame.json",
+      "viewBox": [
+        0,
+        0,
+        176,
+        196
+      ],
+      "faceBox": [
+        8,
+        8,
+        160,
+        180
+      ],
+      "hitTarget": null,
+      "display": null,
+      "slots": {
+        "picture": {
+          "box": [
+            26,
+            26,
+            124,
+            102
+          ],
+          "glyph": true,
+          "pencil": false,
+          "role": "ink.onPrimary",
+          "align": "center",
+          "note": "Live picture (emoji or image) on the light plate. If this slot ever holds TEXT use ink.onPrimary (dark on the light plate in both themes); ink is pale in dark and fails on the plate."
+        },
+        "word": {
+          "box": [
+            26,
+            142,
+            124,
+            32
+          ],
+          "glyph": true,
+          "pencil": false,
+          "role": "ink",
+          "align": "center",
+          "fontSize": 22,
+          "fontRange": [
+            16,
+            26
+          ],
+          "fontWeight": 700,
+          "note": "Live picture-word caption (optional). ink on panel.raised, gated at 7:1."
+        }
+      },
+      "states": [
+        "idle"
+      ],
+      "poses": [
+        "idle"
+      ]
+    },
+    "tokenInitial": {
+      "recipe": "cast.token.initial",
+      "file": "cast.token.initial.json",
+      "viewBox": [
+        0,
+        0,
+        84,
+        90
+      ],
+      "faceBox": [
+        14.0,
+        12.0,
+        56,
+        56
+      ],
+      "hitTarget": {
+        "min": [
+          48,
+          48
+        ],
+        "box": [
+          14.0,
+          12.0,
+          56,
+          56
+        ],
+        "note": "Real DOM button. Hit box = the face rect; scale the whole SVG so the face meets the minimum."
+      },
+      "display": {
+        "min": 48,
+        "recommended": 56,
+        "unit": "face height px"
+      },
+      "slots": {
+        "glyph": {
+          "box": [
+            18,
+            16,
+            48,
+            48
+          ],
+          "glyph": true,
+          "pencil": false,
+          "role": "ink",
+          "stateRoles": {
+            "idle": "ink",
+            "pressed": "ink",
+            "selected": "ink.onPrimary",
+            "hint": "ink"
+          },
+          "align": "center",
+          "fontSize": 30,
+          "fontRange": [
+            22,
+            36
+          ],
+          "fontWeight": 700,
+          "pressedOffset": [
+            0,
+            3
+          ],
+          "selectedOffset": [
+            0,
+            2
+          ],
+          "note": "Live 聲母 glyph (e.g. ㄅ). Real text, never drawn."
+        }
+      },
+      "states": [
+        "idle",
+        "pressed",
+        "hint",
+        "selected"
+      ],
+      "poses": [
+        "idle",
+        "pressed",
+        "hint",
+        "selected"
+      ]
+    },
+    "tokenFinal": {
+      "recipe": "cast.token.final",
+      "file": "cast.token.final.json",
+      "viewBox": [
+        0,
+        0,
+        108,
+        90
+      ],
+      "faceBox": [
+        14.0,
+        12.0,
+        80,
+        56
+      ],
+      "hitTarget": {
+        "min": [
+          48,
+          48
+        ],
+        "box": [
+          14.0,
+          12.0,
+          80,
+          56
+        ],
+        "note": "Real DOM button. Hit box = the face rect; scale the whole SVG so the face meets the minimum."
+      },
+      "display": {
+        "min": 48,
+        "recommended": 56,
+        "unit": "face height px"
+      },
+      "slots": {
+        "glyph": {
+          "box": [
+            20,
+            16,
+            68,
+            48
+          ],
+          "glyph": true,
+          "pencil": false,
+          "role": "ink",
+          "stateRoles": {
+            "idle": "ink",
+            "pressed": "ink",
+            "selected": "ink.onPrimary",
+            "hint": "ink"
+          },
+          "align": "center",
+          "fontSize": 30,
+          "fontRange": [
+            22,
+            36
+          ],
+          "fontWeight": 700,
+          "pressedOffset": [
+            0,
+            3
+          ],
+          "selectedOffset": [
+            0,
+            2
+          ],
+          "note": "Live 韻母 glyph (e.g. ㄚ). Real text, never drawn. A final can be one or two symbols: the slot is wide."
+        }
+      },
+      "states": [
+        "idle",
+        "pressed",
+        "hint",
+        "selected"
+      ],
+      "poses": [
+        "idle",
+        "pressed",
+        "hint",
+        "selected"
+      ]
+    },
+    "tokenTone": {
+      "recipe": "cast.token.tone",
+      "file": "cast.token.tone.json",
+      "viewBox": [
+        0,
+        0,
+        84,
+        90
+      ],
+      "faceBox": [
+        15.0,
+        13.0,
+        54,
+        54
+      ],
+      "hitTarget": {
+        "min": [
+          48,
+          48
+        ],
+        "box": [
+          15.0,
+          13.0,
+          54,
+          54
+        ],
+        "note": "Real DOM button. Hit box = the face rect; scale the whole SVG so the face meets the minimum."
+      },
+      "display": {
+        "min": 48,
+        "recommended": 56,
+        "unit": "face height px"
+      },
+      "slots": {
+        "glyph": {
+          "box": [
+            22,
+            20,
+            40,
+            40
+          ],
+          "glyph": true,
+          "pencil": false,
+          "role": "ink",
+          "stateRoles": {
+            "idle": "ink",
+            "pressed": "ink",
+            "selected": "ink.onPrimary",
+            "hint": "ink"
+          },
+          "align": "center",
+          "fontSize": 32,
+          "fontRange": [
+            26,
+            40
+          ],
+          "fontWeight": 700,
+          "pressedOffset": [
+            0,
+            3
+          ],
+          "selectedOffset": [
+            0,
+            2
+          ],
+          "note": "Live 聲調 mark (e.g. ˇ). Real text, never drawn. Tone marks are tiny: use the large font."
+        }
+      },
+      "states": [
+        "idle",
+        "pressed",
+        "hint",
+        "selected"
+      ],
+      "poses": [
+        "idle",
+        "pressed",
+        "hint",
+        "selected"
+      ]
+    },
+    "choice": {
+      "recipe": "cast.choice",
+      "file": "cast.choice.json",
+      "viewBox": [
+        0,
+        0,
+        132,
+        108
+      ],
+      "faceBox": [
+        18.0,
+        16.0,
+        96,
+        72
+      ],
+      "hitTarget": {
+        "min": [
+          64,
+          64
+        ],
+        "box": [
+          18.0,
+          16.0,
+          96,
+          72
+        ],
+        "note": "Real DOM button. Hit box = the face rect; scale the whole SVG so the face meets the minimum."
+      },
+      "display": {
+        "min": 64,
+        "recommended": 72,
+        "unit": "face height px"
+      },
+      "slots": {
+        "option": {
+          "box": [
+            26,
+            24,
+            80,
+            56
+          ],
+          "glyph": true,
+          "pencil": false,
+          "role": "ink",
+          "stateRoles": {
+            "idle": "ink",
+            "pressed": "ink",
+            "hint": "ink"
+          },
+          "align": "center",
+          "fontSize": 34,
+          "fontRange": [
+            24,
+            44
+          ],
+          "fontWeight": 700,
+          "pressedOffset": [
+            0,
+            3
+          ],
+          "selectedOffset": [
+            0,
+            2
+          ],
+          "note": "Live option text. Real text, never drawn. One recipe, used three times identically."
+        }
+      },
+      "states": [
+        "idle",
+        "pressed",
+        "hint"
+      ],
+      "poses": [
+        "idle",
+        "pressed",
+        "hint"
+      ]
+    },
+    "again": {
+      "recipe": "cast.again",
+      "file": "cast.again.json",
+      "viewBox": [
+        0,
+        0,
+        180,
+        104
+      ],
+      "faceBox": [
+        18.0,
+        16.0,
+        144,
+        68
+      ],
+      "hitTarget": {
+        "min": [
+          64,
+          64
+        ],
+        "box": [
+          18.0,
+          16.0,
+          144,
+          68
+        ],
+        "note": "Real DOM button. Hit box = the face rect; scale the whole SVG so the face meets the minimum."
+      },
+      "display": {
+        "min": 64,
+        "recommended": 68,
+        "unit": "face height px"
+      },
+      "slots": {
+        "label": {
+          "box": [
+            30,
+            26,
+            120,
+            48
+          ],
+          "glyph": true,
+          "pencil": false,
+          "role": "ink.onPrimary",
+          "stateRoles": {
+            "idle": "ink.onPrimary",
+            "pressed": "ink.onPrimary",
+            "hint": "ink.onPrimary"
+          },
+          "align": "center",
+          "fontSize": 24,
+          "fontRange": [
+            18,
+            30
+          ],
+          "fontWeight": 700,
+          "pressedOffset": [
+            0,
+            3
+          ],
+          "selectedOffset": [
+            0,
+            2
+          ],
+          "note": "Live label (the shipped 「再算一次」). Real text, never drawn; no new copy."
+        }
+      },
+      "states": [
+        "idle",
+        "pressed",
+        "hint"
+      ],
+      "poses": [
+        "idle",
+        "pressed",
+        "hint"
+      ]
+    },
+    "hint": {
+      "recipe": "cast.hint",
+      "file": "cast.hint.json",
+      "viewBox": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "faceBox": [
+        12,
+        8,
+        48,
+        52
+      ],
+      "hitTarget": {
+        "min": [
+          48,
+          48
+        ],
+        "box": [
+          12,
+          10,
+          48,
+          48
+        ],
+        "note": "Real DOM button. The drawn bulb is about 36 px tall; keep the DOM hit box at least 48 by 48 around it."
+      },
+      "display": null,
+      "slots": {},
+      "states": [
+        "off",
+        "available"
+      ],
+      "poses": [
+        "off",
+        "available"
+      ]
+    },
+    "fxRight": {
+      "recipe": "fx.right",
+      "file": "fx.right.json",
+      "viewBox": [
+        0,
+        0,
+        200,
+        200
+      ],
+      "faceBox": [
+        0,
+        0,
+        200,
+        200
+      ],
+      "hitTarget": null,
+      "display": {
+        "recommended": 160,
+        "unit": "css px (whole SVG)",
+        "note": "Centre the SVG on the card or the tapped token; it is purely visual and never takes pointer events."
+      },
+      "slots": {},
+      "states": [
+        "right"
+      ],
+      "poses": [
+        "gather",
+        "burst",
+        "spread",
+        "static"
+      ]
+    },
+    "fxWrong": {
+      "recipe": "fx.wrong",
+      "file": "fx.wrong.json",
+      "viewBox": [
+        0,
+        0,
+        200,
+        200
+      ],
+      "faceBox": [
+        0,
+        0,
+        200,
+        200
+      ],
+      "hitTarget": null,
+      "display": {
+        "recommended": 160,
+        "unit": "css px (whole SVG)",
+        "note": "Purely visual, no pointer events. Show it near the answer, never over the child's chosen token."
+      },
+      "slots": {},
+      "states": [
+        "wrong"
+      ],
+      "poses": [
+        "wobbleA",
+        "wobbleB",
+        "arrowIn",
+        "settle",
+        "static"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1012 @@
+{
+  "version": 1,
+  "item": "VS-A06",
+  "note": "New part ids only for the cast-panel parts. Primitive ops match VS-A02/A03/A05 (path, circle, ellipse, line, arc, roundRect). Roles are VS-A01 rev 2 names; `$fill`/`$stroke`/`$inner`/`$c`/`$w` are params. 'none' is a paint keyword. Gold keeps an ink.onPrimary outline. hero.accent is never used. No part draws text, digits, an X or a cross.",
+  "parts": {
+    "group": {
+      "id": "group",
+      "glyph": false,
+      "primitives": [],
+      "note": "Layout only; draws nothing."
+    },
+    "castSpark5": {
+      "id": "castSpark5",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 0 -6.8 L 1.7 -2.35 L 6.47 -2.1 L 2.76 0.9 L 4 5.5 L 0 2.9 L -4 5.5 L -2.76 0.9 L -6.47 -2.1 L -1.7 -2.35 Z",
+          "closed": true,
+          "fill": "button.primary.face",
+          "stroke": "ink.onPrimary",
+          "w": 1.1
+        }
+      ],
+      "note": "Five-point gold sparkle, tip up. Used by the hint-lit halo and the right FX. Not a four-point diagonal (cannot read as an X)."
+    },
+    "castSparkDot": {
+      "id": "castSparkDot",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 2.2,
+          "fill": "fx.glow",
+          "stroke": "none",
+          "w": 0
+        }
+      ],
+      "note": "Tiny glow dot, decorative."
+    },
+    "castSpeakerFace": {
+      "id": "castSpeakerFace",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 28,
+          "fill": "$fill",
+          "stroke": "$stroke",
+          "w": "$w"
+        }
+      ],
+      "note": "Round speaker button face (56 px). Params: fill, stroke, w."
+    },
+    "castSpeakerShadow": {
+      "id": "castSpeakerShadow",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 28,
+          "fill": "shadow",
+          "stroke": "none",
+          "w": 0
+        }
+      ],
+      "note": "Soft contact plate under the speaker face. Decorative."
+    },
+    "castSpeakerRing": {
+      "id": "castSpeakerRing",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 32.5,
+          "fill": "none",
+          "stroke": "fx.glow",
+          "w": 2.2
+        }
+      ],
+      "note": "Outer glow ring, shown only while sound is playing."
+    },
+    "castSpeakerGlyph": {
+      "id": "castSpeakerGlyph",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M -8 -6 L -2 -6 L 7 -13 L 7 13 L -2 6 L -8 6 Z",
+          "closed": true,
+          "fill": "$fill",
+          "stroke": "$fill",
+          "w": 2.2
+        }
+      ],
+      "note": "Drawn speaker (box + cone), rounded joins. Params: fill. Pencil-exempt drawn glyph; not text."
+    },
+    "castWave1": {
+      "id": "castWave1",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "arc",
+          "cx": 0,
+          "cy": 0,
+          "r": 9,
+          "a0": -0.85,
+          "a1": 0.85,
+          "fill": "none",
+          "stroke": "$stroke",
+          "w": 2.6
+        }
+      ],
+      "note": "Sound wave 1: one soft arc. Params: stroke."
+    },
+    "castWave2": {
+      "id": "castWave2",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "arc",
+          "cx": 0,
+          "cy": 0,
+          "r": 15,
+          "a0": -0.85,
+          "a1": 0.85,
+          "fill": "none",
+          "stroke": "$stroke",
+          "w": 2.6
+        }
+      ],
+      "note": "Sound wave 2: one soft arc. Params: stroke."
+    },
+    "castWave3": {
+      "id": "castWave3",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "arc",
+          "cx": 0,
+          "cy": 0,
+          "r": 21,
+          "a0": -0.85,
+          "a1": 0.85,
+          "fill": "none",
+          "stroke": "$stroke",
+          "w": 2.6
+        }
+      ],
+      "note": "Sound wave 3: one soft arc. Params: stroke."
+    },
+    "castSpeakerBars": {
+      "id": "castSpeakerBars",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": -8,
+          "x2": 11,
+          "y2": -8,
+          "stroke": "$stroke",
+          "w": 3,
+          "fill": "none"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 0,
+          "x2": 15,
+          "y2": 0,
+          "stroke": "$stroke",
+          "w": 3,
+          "fill": "none"
+        },
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": 8,
+          "x2": 9,
+          "y2": 8,
+          "stroke": "$stroke",
+          "w": 3,
+          "fill": "none"
+        }
+      ],
+      "note": "Three short rounded 'words' lines in place of waves: 'read it aloud' (speech unavailable). Not a slash, not a cross, not muted."
+    },
+    "castReadPlate": {
+      "id": "castReadPlate",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 90 12 L 210 12 Q 224 12 224 26 L 224 46 Q 224 60 210 60 L 90 60 Q 76 60 76 46 L 76 42 L 67 36 L 76 30 L 76 26 Q 76 12 90 12 Z",
+          "closed": true,
+          "fill": "panel.raised",
+          "stroke": "line.faint",
+          "w": 1.6
+        }
+      ],
+      "note": "Soft speech-bubble plate for the adult read-aloud line, tail pointing back at the speaker. Shown only when speech is unavailable."
+    },
+    "castFrameBody": {
+      "id": "castFrameBody",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": 8,
+          "y": 8,
+          "width": 160,
+          "height": 180,
+          "r": 18,
+          "fill": "card.paper",
+          "stroke": "line",
+          "w": 2.4
+        },
+        {
+          "op": "roundRect",
+          "x": 16,
+          "y": 16,
+          "width": 144,
+          "height": 164,
+          "r": 12,
+          "fill": "none",
+          "stroke": "line.faint",
+          "w": 1.1
+        }
+      ],
+      "note": "Picture frame body: card.paper with a line edge and a fine inner mat line."
+    },
+    "castFramePlate": {
+      "id": "castFramePlate",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": 22,
+          "y": 22,
+          "width": 132,
+          "height": 110,
+          "r": 10,
+          "fill": "emoji.plate",
+          "stroke": "emoji.plateEdge",
+          "w": 1.6
+        }
+      ],
+      "note": "Light picture plate. emoji.plate is light in BOTH themes so any picture stays readable on it in dark."
+    },
+    "castFrameCaption": {
+      "id": "castFrameCaption",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": 22,
+          "y": 140,
+          "width": 132,
+          "height": 36,
+          "r": 10,
+          "fill": "panel.raised",
+          "stroke": "line.faint",
+          "w": 1.2
+        }
+      ],
+      "note": "Caption strip for the picture-word."
+    },
+    "castFrameLeaf": {
+      "id": "castFrameLeaf",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 0 0 Q 7 -9 17 -7 Q 12 3 0 0 Z",
+          "closed": true,
+          "fill": "figure.leaf",
+          "stroke": "line.onFigure",
+          "w": 1.2
+        },
+        {
+          "op": "path",
+          "d": "M 1 -1 L 11 -5",
+          "closed": false,
+          "fill": "none",
+          "stroke": "line.onFigure",
+          "w": 0.8
+        }
+      ],
+      "note": "Little garden leaf on the top-left corner. Decorative."
+    },
+    "castFace.initial": {
+      "id": "castFace.initial",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": -28.0,
+          "y": -28.0,
+          "width": 56.0,
+          "height": 56.0,
+          "r": 14.0,
+          "fill": "$fill",
+          "stroke": "$stroke",
+          "w": "$w"
+        }
+      ],
+      "note": "initial face. Params: fill, stroke, w. No text: the glyph is a live slot."
+    },
+    "castShadow.initial": {
+      "id": "castShadow.initial",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": -28.0,
+          "y": -28.0,
+          "width": 56,
+          "height": 56,
+          "r": 14,
+          "fill": "shadow",
+          "stroke": "none",
+          "w": 0
+        }
+      ],
+      "note": "initial soft shadow plate. Decorative."
+    },
+    "castHalo.initial": {
+      "id": "castHalo.initial",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": -35.0,
+          "y": -35.0,
+          "width": 70,
+          "height": 70,
+          "r": 21,
+          "fill": "fx.glow",
+          "stroke": "none",
+          "w": 0,
+          "alpha": 0.16
+        },
+        {
+          "op": "roundRect",
+          "x": -35.0,
+          "y": -35.0,
+          "width": 70,
+          "height": 70,
+          "r": 21,
+          "fill": "none",
+          "stroke": "fx.glow",
+          "w": 2.4
+        }
+      ],
+      "note": "initial hint-lit halo: soft glow fill plus a ring, outside the face. It carries no answer."
+    },
+    "castInset.initial": {
+      "id": "castInset.initial",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": -23.0,
+          "y": -23.0,
+          "width": 46,
+          "height": 46,
+          "r": 9,
+          "fill": "none",
+          "stroke": "$stroke",
+          "w": 1.3
+        }
+      ],
+      "note": "initial inset outline: the pressed dent and the selected ring. Params: stroke."
+    },
+    "castFace.final": {
+      "id": "castFace.final",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": -40.0,
+          "y": -28.0,
+          "width": 80.0,
+          "height": 56.0,
+          "r": 28.0,
+          "fill": "$fill",
+          "stroke": "$stroke",
+          "w": "$w"
+        },
+        {
+          "op": "roundRect",
+          "x": -35.5,
+          "y": -23.5,
+          "width": 71.0,
+          "height": 47.0,
+          "r": 23.5,
+          "fill": "none",
+          "stroke": "$inner",
+          "w": 1.1
+        }
+      ],
+      "note": "final face. Params: fill, stroke, w, inner (second edge line). No text: the glyph is a live slot."
+    },
+    "castShadow.final": {
+      "id": "castShadow.final",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": -40.0,
+          "y": -28.0,
+          "width": 80,
+          "height": 56,
+          "r": 28,
+          "fill": "shadow",
+          "stroke": "none",
+          "w": 0
+        }
+      ],
+      "note": "final soft shadow plate. Decorative."
+    },
+    "castHalo.final": {
+      "id": "castHalo.final",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": -47.0,
+          "y": -35.0,
+          "width": 94,
+          "height": 70,
+          "r": 35,
+          "fill": "fx.glow",
+          "stroke": "none",
+          "w": 0,
+          "alpha": 0.16
+        },
+        {
+          "op": "roundRect",
+          "x": -47.0,
+          "y": -35.0,
+          "width": 94,
+          "height": 70,
+          "r": 35,
+          "fill": "none",
+          "stroke": "fx.glow",
+          "w": 2.4
+        }
+      ],
+      "note": "final hint-lit halo: soft glow fill plus a ring, outside the face. It carries no answer."
+    },
+    "castInset.final": {
+      "id": "castInset.final",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": -31.0,
+          "y": -19.0,
+          "width": 62,
+          "height": 38,
+          "r": 19,
+          "fill": "none",
+          "stroke": "$stroke",
+          "w": 1.3
+        }
+      ],
+      "note": "final inset outline: the pressed dent and the selected ring. Params: stroke."
+    },
+    "castFace.tone": {
+      "id": "castFace.tone",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M -4.95 -22.05 Q 0 -27 4.95 -22.05 L 22.05 -4.95 Q 27 0 22.05 4.95 L 4.95 22.05 Q 0 27 -4.95 22.05 L -22.05 4.95 Q -27 0 -22.05 -4.95 Z",
+          "closed": true,
+          "fill": "$fill",
+          "stroke": "$stroke",
+          "w": "$w"
+        }
+      ],
+      "note": "tone face. Params: fill, stroke, w. No text: the glyph is a live slot."
+    },
+    "castShadow.tone": {
+      "id": "castShadow.tone",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M -4.95 -22.05 Q 0 -27 4.95 -22.05 L 22.05 -4.95 Q 27 0 22.05 4.95 L 4.95 22.05 Q 0 27 -4.95 22.05 L -22.05 4.95 Q -27 0 -22.05 -4.95 Z",
+          "closed": true,
+          "fill": "shadow",
+          "stroke": "none",
+          "w": 0
+        }
+      ],
+      "note": "tone soft shadow plate. Decorative."
+    },
+    "castHalo.tone": {
+      "id": "castHalo.tone",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M -7.92 -29.02 Q 0 -36.94 7.92 -29.02 L 29.02 -7.92 Q 36.94 0 29.02 7.92 L 7.92 29.02 Q 0 36.94 -7.92 29.02 L -29.02 7.92 Q -36.94 0 -29.02 -7.92 Z",
+          "closed": true,
+          "fill": "fx.glow",
+          "stroke": "none",
+          "w": 0,
+          "alpha": 0.16
+        },
+        {
+          "op": "path",
+          "d": "M -7.92 -29.02 Q 0 -36.94 7.92 -29.02 L 29.02 -7.92 Q 36.94 0 29.02 7.92 L 7.92 29.02 Q 0 36.94 -7.92 29.02 L -29.02 7.92 Q -36.94 0 -29.02 -7.92 Z",
+          "closed": true,
+          "fill": "none",
+          "stroke": "fx.glow",
+          "w": 2.4
+        }
+      ],
+      "note": "tone hint-lit halo: soft glow fill plus a ring, outside the face. It carries no answer."
+    },
+    "castInset.tone": {
+      "id": "castInset.tone",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M -3.54 -16.36 Q 0 -19.9 3.54 -16.36 L 16.36 -3.54 Q 19.9 0 16.36 3.54 L 3.54 16.36 Q 0 19.9 -3.54 16.36 L -16.36 3.54 Q -19.9 0 -16.36 -3.54 Z",
+          "closed": true,
+          "fill": "none",
+          "stroke": "$stroke",
+          "w": 1.3
+        }
+      ],
+      "note": "tone inset outline: the pressed dent and the selected ring. Params: stroke."
+    },
+    "castFace.choice": {
+      "id": "castFace.choice",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": -48.0,
+          "y": -36.0,
+          "width": 96.0,
+          "height": 72.0,
+          "r": 20.0,
+          "fill": "$fill",
+          "stroke": "$stroke",
+          "w": "$w"
+        }
+      ],
+      "note": "choice face. Params: fill, stroke, w. No text: the glyph is a live slot."
+    },
+    "castShadow.choice": {
+      "id": "castShadow.choice",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": -48.0,
+          "y": -36.0,
+          "width": 96,
+          "height": 72,
+          "r": 20,
+          "fill": "shadow",
+          "stroke": "none",
+          "w": 0
+        }
+      ],
+      "note": "choice soft shadow plate. Decorative."
+    },
+    "castHalo.choice": {
+      "id": "castHalo.choice",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": -55.0,
+          "y": -43.0,
+          "width": 110,
+          "height": 86,
+          "r": 27,
+          "fill": "fx.glow",
+          "stroke": "none",
+          "w": 0,
+          "alpha": 0.16
+        },
+        {
+          "op": "roundRect",
+          "x": -55.0,
+          "y": -43.0,
+          "width": 110,
+          "height": 86,
+          "r": 27,
+          "fill": "none",
+          "stroke": "fx.glow",
+          "w": 2.4
+        }
+      ],
+      "note": "choice hint-lit halo: soft glow fill plus a ring, outside the face. It carries no answer."
+    },
+    "castInset.choice": {
+      "id": "castInset.choice",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": -42.0,
+          "y": -30.0,
+          "width": 84,
+          "height": 60,
+          "r": 14,
+          "fill": "none",
+          "stroke": "$stroke",
+          "w": 1.3
+        }
+      ],
+      "note": "choice inset outline: the pressed dent and the selected ring. Params: stroke."
+    },
+    "castFace.again": {
+      "id": "castFace.again",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": -72.0,
+          "y": -34.0,
+          "width": 144.0,
+          "height": 68.0,
+          "r": 34.0,
+          "fill": "$fill",
+          "stroke": "$stroke",
+          "w": "$w"
+        }
+      ],
+      "note": "again face. Params: fill, stroke, w. No text: the glyph is a live slot."
+    },
+    "castShadow.again": {
+      "id": "castShadow.again",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": -72.0,
+          "y": -34.0,
+          "width": 144,
+          "height": 68,
+          "r": 34,
+          "fill": "shadow",
+          "stroke": "none",
+          "w": 0
+        }
+      ],
+      "note": "again soft shadow plate. Decorative."
+    },
+    "castHalo.again": {
+      "id": "castHalo.again",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": -79.0,
+          "y": -41.0,
+          "width": 158,
+          "height": 82,
+          "r": 41,
+          "fill": "fx.glow",
+          "stroke": "none",
+          "w": 0,
+          "alpha": 0.16
+        },
+        {
+          "op": "roundRect",
+          "x": -79.0,
+          "y": -41.0,
+          "width": 158,
+          "height": 82,
+          "r": 41,
+          "fill": "none",
+          "stroke": "fx.glow",
+          "w": 2.4
+        }
+      ],
+      "note": "again hint-lit halo: soft glow fill plus a ring, outside the face. It carries no answer."
+    },
+    "castInset.again": {
+      "id": "castInset.again",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": -66.0,
+          "y": -28.0,
+          "width": 132,
+          "height": 56,
+          "r": 28,
+          "fill": "none",
+          "stroke": "$stroke",
+          "w": 1.3
+        }
+      ],
+      "note": "again inset outline: the pressed dent and the selected ring. Params: stroke."
+    },
+    "castBulb": {
+      "id": "castBulb",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M -7 11 C -7 6 -15 3 -15 -5 C -15 -14 -8 -20 0 -20 C 8 -20 15 -14 15 -5 C 15 3 7 6 7 11 Z",
+          "closed": true,
+          "fill": "$fill",
+          "stroke": "$stroke",
+          "w": "$w"
+        }
+      ],
+      "note": "Lightbulb glass. Params: fill, stroke, w. Drawn code, not an emoji glyph."
+    },
+    "castBulbBase": {
+      "id": "castBulbBase",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "roundRect",
+          "x": -7,
+          "y": 11,
+          "width": 14,
+          "height": 5,
+          "r": 2,
+          "fill": "$fill",
+          "stroke": "$stroke",
+          "w": 1.5
+        },
+        {
+          "op": "roundRect",
+          "x": -5.2,
+          "y": 16.4,
+          "width": 10.4,
+          "height": 4.4,
+          "r": 2.2,
+          "fill": "$fill",
+          "stroke": "$stroke",
+          "w": 1.5
+        }
+      ],
+      "note": "Screw base. Params: fill, stroke."
+    },
+    "castBulbShine": {
+      "id": "castBulbShine",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "arc",
+          "cx": 0,
+          "cy": -5,
+          "r": 9,
+          "a0": 3.55,
+          "a1": 4.45,
+          "fill": "none",
+          "stroke": "figure.eyeWhite",
+          "w": 2.2
+        }
+      ],
+      "note": "Small glass highlight, available state only. Decorative."
+    },
+    "castBulbGlow": {
+      "id": "castBulbGlow",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 25,
+          "fill": "fx.glow",
+          "stroke": "none",
+          "w": 0,
+          "alpha": 0.2
+        }
+      ],
+      "note": "Soft glow disc behind the bulb, available state only."
+    },
+    "castBulbRay": {
+      "id": "castBulbRay",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "line",
+          "x1": 0,
+          "y1": -23,
+          "x2": 0,
+          "y2": -29.5,
+          "stroke": "fx.glow",
+          "w": 2.6,
+          "fill": "none"
+        }
+      ],
+      "note": "One short ray (up, rotated by its node). Five rays fan above the bulb; they radiate from a point and never cross."
+    },
+    "castFxGlow": {
+      "id": "castFxGlow",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 34,
+          "fill": "fx.glow",
+          "stroke": "none",
+          "w": 0,
+          "alpha": 0.18
+        }
+      ],
+      "note": "Soft glow behind the burst."
+    },
+    "castFxRingRight": {
+      "id": "castFxRingRight",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 40,
+          "fill": "none",
+          "stroke": "feedback.right",
+          "w": 4
+        }
+      ],
+      "note": "Round ring that grows with the burst (feedback.right)."
+    },
+    "castFxStar": {
+      "id": "castFxStar",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 0 -15 L 3.76 -5.18 L 14.27 -4.64 L 6.09 1.98 L 8.82 12.14 L 0 6.4 L -8.82 12.14 L -6.09 1.98 L -14.27 -4.64 L -3.76 -5.18 Z",
+          "closed": true,
+          "fill": "button.primary.face",
+          "stroke": "ink.onPrimary",
+          "w": 1.5
+        }
+      ],
+      "note": "Large five-point gold sparkle, tip out."
+    },
+    "castFxStarSmall": {
+      "id": "castFxStarSmall",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 0 -10.5 L 2.7 -3.72 L 9.99 -3.24 L 4.37 1.42 L 6.17 8.49 L 0 4.6 L -6.17 8.49 L -4.37 1.42 L -9.99 -3.24 L -2.7 -3.72 Z",
+          "closed": true,
+          "fill": "button.primary.face",
+          "stroke": "ink.onPrimary",
+          "w": 1.3
+        }
+      ],
+      "note": "Small five-point gold sparkle."
+    },
+    "castFxDot": {
+      "id": "castFxDot",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 5.4,
+          "fill": "feedback.right",
+          "stroke": "none",
+          "w": 0
+        }
+      ],
+      "note": "Round green dot (feedback.right). Decorative; the stars and the ring carry the burst."
+    },
+    "castFxDotSmall": {
+      "id": "castFxDotSmall",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 3,
+          "fill": "button.primary.face",
+          "stroke": "ink.onPrimary",
+          "w": 1.1
+        }
+      ],
+      "note": "Tiny gold bead between the spokes (ink.onPrimary outline)."
+    },
+    "castFxWash": {
+      "id": "castFxWash",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "circle",
+          "cx": 0,
+          "cy": 0,
+          "r": 54,
+          "fill": "intent.block.fill",
+          "stroke": "none",
+          "w": 0
+        }
+      ],
+      "note": "Soft cool wash disc behind the ripples. Decorative."
+    },
+    "castFxRipple1": {
+      "id": "castFxRipple1",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "arc",
+          "cx": 0,
+          "cy": 0,
+          "r": 30,
+          "a0": -0.95,
+          "a1": 0.95,
+          "fill": "none",
+          "stroke": "$c",
+          "w": 3.8
+        },
+        {
+          "op": "arc",
+          "cx": 0,
+          "cy": 0,
+          "r": 30,
+          "a0": 2.19,
+          "a1": 4.09,
+          "fill": "none",
+          "stroke": "$c",
+          "w": 3.8
+        }
+      ],
+      "note": "Inner ripple: two soft open arcs on the left and right, like gentle shake marks (not a closed shape). Param: c."
+    },
+    "castFxRipple2": {
+      "id": "castFxRipple2",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "arc",
+          "cx": 0,
+          "cy": 0,
+          "r": 46,
+          "a0": -0.7,
+          "a1": 0.7,
+          "fill": "none",
+          "stroke": "$c",
+          "w": 2.6
+        },
+        {
+          "op": "arc",
+          "cx": 0,
+          "cy": 0,
+          "r": 46,
+          "a0": 2.44,
+          "a1": 3.84,
+          "fill": "none",
+          "stroke": "$c",
+          "w": 2.6
+        }
+      ],
+      "note": "Outer ripple: shorter, finer arcs. Param: c."
+    },
+    "castFxArrowTail": {
+      "id": "castFxArrowTail",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M -52 38 C -34 72 14 80 52 50",
+          "closed": false,
+          "fill": "none",
+          "stroke": "$c",
+          "w": 5
+        }
+      ],
+      "note": "Curved arrow tail: one smooth sweep. Param: c."
+    },
+    "castFxArrowHead": {
+      "id": "castFxArrowHead",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M -10 -8 L 11 0 L -10 8 Z",
+          "closed": true,
+          "fill": "$c",
+          "stroke": "$c",
+          "w": 3
+        }
+      ],
+      "note": "Soft rounded arrowhead (filled triangle, round joins) at the tail's end. Param: c. Never a chevron-cross."
+    }
+  }
+}

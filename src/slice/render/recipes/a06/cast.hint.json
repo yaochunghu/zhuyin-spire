@@ -1,0 +1,186 @@
+{
+  "id": "cast.hint",
+  "version": 1,
+  "item": "VS-A06",
+  "class": "castPart",
+  "part": "hint",
+  "title": "Cast panel · hint bulb",
+  "viewBox": [
+    0,
+    0,
+    72,
+    72
+  ],
+  "faceBox": [
+    12,
+    8,
+    48,
+    52
+  ],
+  "hitTarget": {
+    "min": [
+      48,
+      48
+    ],
+    "box": [
+      12,
+      10,
+      48,
+      48
+    ],
+    "note": "Real DOM button. The drawn bulb is about 36 px tall; keep the DOM hit box at least 48 by 48 around it."
+  },
+  "slots": {},
+  "poses": {
+    "off": {},
+    "available": {
+      "glow": {
+        "visible": true
+      },
+      "rays": {
+        "visible": true
+      },
+      "shine": {
+        "visible": true
+      },
+      "bulb": {
+        "params": {
+          "fill": "button.primary.face",
+          "stroke": "ink.onPrimary",
+          "w": 2.0
+        }
+      },
+      "base": {
+        "params": {
+          "fill": "figure.cloth",
+          "stroke": "ink.onPrimary"
+        }
+      }
+    }
+  },
+  "states": {
+    "off": {
+      "pose": "off",
+      "loop": false,
+      "note": "Outline-only bulb, no glow, no rays: 'no hint now'. Not crossed out.",
+      "reducedMotion": {
+        "type": "static",
+        "pose": "off"
+      }
+    },
+    "available": {
+      "pose": "available",
+      "loop": true,
+      "duration": 1800,
+      "easing": "ease-in-out",
+      "note": "Gold filled bulb, glow disc, five rays. Says 'a hint is here'. Draws no answer: Dev lights the right token or choice.",
+      "tracks": [
+        {
+          "node": "glow",
+          "prop": "scale",
+          "amp": 0.07,
+          "hz": 0.6
+        }
+      ],
+      "reducedMotion": {
+        "type": "static",
+        "pose": "available"
+      }
+    }
+  },
+  "notes": "Code-drawn bulb (not an emoji glyph). off = hollow outline; available = gold fill + glow + rays. The shine arc is the only extra mark and is not a letter, number or symbol.",
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "glow",
+        "part": "castBulbGlow",
+        "at": [
+          36,
+          32
+        ],
+        "visible": false,
+        "pencil": false
+      },
+      {
+        "id": "rays",
+        "part": "group",
+        "at": [
+          36,
+          32
+        ],
+        "visible": false,
+        "children": [
+          {
+            "id": "ray0",
+            "part": "castBulbRay",
+            "angle": -72,
+            "pencil": false
+          },
+          {
+            "id": "ray1",
+            "part": "castBulbRay",
+            "angle": -36,
+            "pencil": false
+          },
+          {
+            "id": "ray2",
+            "part": "castBulbRay",
+            "angle": 0,
+            "pencil": false
+          },
+          {
+            "id": "ray3",
+            "part": "castBulbRay",
+            "angle": 36,
+            "pencil": false
+          },
+          {
+            "id": "ray4",
+            "part": "castBulbRay",
+            "angle": 72,
+            "pencil": false
+          }
+        ]
+      },
+      {
+        "id": "base",
+        "part": "castBulbBase",
+        "at": [
+          36,
+          32
+        ],
+        "params": {
+          "fill": "none",
+          "stroke": "line.faint"
+        },
+        "pencil": false
+      },
+      {
+        "id": "bulb",
+        "part": "castBulb",
+        "at": [
+          36,
+          32
+        ],
+        "params": {
+          "fill": "none",
+          "stroke": "line.faint",
+          "w": 2.0
+        },
+        "pencil": false
+      },
+      {
+        "id": "shine",
+        "part": "castBulbShine",
+        "at": [
+          36,
+          32
+        ],
+        "visible": false,
+        "pencil": false
+      }
+    ]
+  }
+}

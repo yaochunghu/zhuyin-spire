@@ -17,6 +17,11 @@ import { roles } from './theme';
  * - the root is translated to `anchor.foot` (trees are foot-relative);
  * - `idle` sine loops are added on top of the posed value by tick().
  * `states`, `control`, `aliases` and `notes` are ignored.
+ *
+ * VS-A06 (cast panel) poses give only the params they change (the 聲調 token's
+ * `pressed` face sets fill and w, not stroke), and Art's VS-A06 preview.html
+ * applyPose merges them over the base. Those packs pass `params: 'merge'`;
+ * every other pack keeps the replace rule.
  */
 export interface ArtNode {
   id: string;
@@ -67,7 +72,9 @@ export function partTable(pack: unknown): PartTable {
 }
 
 /** Apply a named pose and the foot anchor to a copy of the tree. */
-export function posedTree(recipe: ArtRecipe, pose?: string): ArtNode {
+export type ParamRule = 'replace' | 'merge';
+
+export function posedTree(recipe: ArtRecipe, pose?: string, params: ParamRule = 'replace'): ArtNode {
   const tree = structuredClone(recipe.root);
   const patch = pose ? recipe.poses?.[pose] : undefined;
   if (pose && recipe.poses && !patch) throw new Error(`Unknown slice art pose: ${pose}`);
@@ -77,7 +84,9 @@ export function posedTree(recipe: ArtRecipe, pose?: string): ArtNode {
       if (over) {
         if (over.part !== undefined) node.part = over.part;
         if (over.visible !== undefined) node.visible = over.visible;
-        if (over.params !== undefined) node.params = structuredClone(over.params);
+        if (over.params !== undefined) {
+          node.params = params === 'merge' ? { ...node.params, ...structuredClone(over.params) } : structuredClone(over.params);
+        }
         if (over.angle !== undefined) node.angle = over.angle;
         if (over.scale !== undefined) node.scale = over.scale;
         if (over.scaleX !== undefined) node.scaleX = over.scaleX;
@@ -131,7 +140,7 @@ export interface ArtFigure {
 }
 
 /** Draw a recipe against its own part table, in Art's draw order. */
-export function renderArt(recipe: ArtRecipe, parts: PartTable, opts: { pose?: string } = {}): ArtFigure {
+export function renderArt(recipe: ArtRecipe, parts: PartTable, opts: { pose?: string; params?: ParamRule } = {}): ArtFigure {
   const svg = document.createElementNS(ns, 'svg') as SVGSVGElement;
   svg.setAttribute('viewBox', recipe.viewBox.join(' '));
   svg.setAttribute('xmlns', ns);
@@ -163,7 +172,7 @@ export function renderArt(recipe: ArtRecipe, parts: PartTable, opts: { pose?: st
     svg.replaceChildren();
     placed.clear();
     svg.dataset.pose = pose;
-    draw(posedTree(recipe, pose), svg);
+    draw(posedTree(recipe, pose, opts.params), svg);
   };
 
   const apply = (seconds: number | null): void => {

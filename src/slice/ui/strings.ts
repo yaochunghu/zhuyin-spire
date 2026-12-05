@@ -40,6 +40,45 @@ export const REUSED_TITLE_LABELS = {
   restart: '新遊戲',
 } as const;
 
+/* VS-06 sits above VS-05: the VS-05 test reads its cites from REUSED_VS05 to the end of the file. */
+/**
+ * VS-06 cast panel: the only NEW kid-facing strings (QA gates them before
+ * merge). None so far: every word on the panel is shipped text (REUSED_VS06,
+ * REUSED_VS05) or shipped data (the cue word, emoji and spelling).
+ */
+export const NEW_VS06_STRINGS = {} as const;
+
+/**
+ * VS-06 cast panel: reused, not new. Each is copied word for word from the
+ * shipped file and line noted beside it; a unit test checks they still match.
+ * The hint label is composed exactly as castView.ts:556 composes it:
+ * `${hintLabel}（${hintNote}${hintOnce}）`.
+ */
+export const REUSED_VS06 = {
+  // src/ui/castView.ts:54 (syncSpeechFallbackNote: adult read-aloud line, then 「word」)
+  readAloud: '請大人念：',
+  // src/ui/castView.ts:382 (🔊 replay button aria-label)
+  replay: '再聽一次',
+  // src/ui/castView.ts:326 (listen-mode kid line)
+  listen: '👂 拼注音',
+  // src/ui/castView.ts:494 (⌫ button aria-label)
+  back: '倒退',
+  // src/ui/castView.ts:556 (💡 button label)
+  hintLabel: '家長協助',
+  // src/ui/castView.ts:552 (💡 note for 注音)
+  hintNote: '顯示完整拼法',
+  // src/ui/castView.ts:553 (💡 once per fight)
+  hintOnce: '，本場一次',
+  // src/ui/castView.ts:555 (💡 after use)
+  hintUsed: '家長協助已用完',
+  // src/ui/castView.ts:401 (💡 reveal prefix)
+  hintAnswer: '答案：',
+  // src/ui/castView.ts:92 (spell reveal continue button)
+  continue: '繼續 ▶',
+  // src/game/coach.ts:121 (再算一次 title; VS-A06 cast.again label)
+  again: '再算一次',
+} as const;
+
 /**
  * VS-05 battle board: the only NEW kid-facing strings (QA gates them before merge).
  */
@@ -89,3 +128,4 @@ export const REUSED_VS05 = {
   // src/ui/castView.ts:91 (spell reveal, the right answer)
   answer: '💡 正確答案',
 } as const;
+

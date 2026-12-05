@@ -172,6 +172,8 @@ test.describe('touch', () => {
           await cast.locator(`.slice-cast-token[data-token="${token}"]:not(:disabled)`).first().tap();
         }
         await cast.locator('[data-battle="submit"]').tap();
+        // VS-06: the board updates after the right-answer sparkle.
+        await expect(cast).toHaveCount(0);
         continue;
       }
       const card = page.locator('.slice-card:not(:disabled)').first();
@@ -196,6 +198,7 @@ test.describe('touch', () => {
       await page.locator(`.slice-cast-token[data-token="${token}"]:not(:disabled)`).first().tap();
     }
     await page.locator('[data-battle="submit"]').tap();
+    await expect(page.locator('[data-battle="cast"]')).toHaveCount(0);
     const board = await readBoard(page);
     expect(board.enemies[0]!.hp).toBe(10);
     expect(board.enemies[1]!.hp).toBeLessThan(10);
@@ -262,6 +265,7 @@ test('fight 1 is playable by keyboard alone, with visible focus', async ({ page 
       }
       expect((await activeInfo(page)).battle).toBe('submit');
       await page.keyboard.press('Enter');
+      await expect(page.locator('[data-battle="cast"]')).toHaveCount(0);
       continue;
     }
     // After a cast or a new turn, focus is back on the hand (or 結束回合).
@@ -323,7 +327,7 @@ for (const viewport of VIEWPORTS) {
       expect(await layoutProblems(page, '.slice-battle'), 'board').toEqual([]);
       await page.locator('.slice-card:not(:disabled)').first().click();
       await expect(page.locator('[data-battle="cast"]')).toBeVisible();
-      expect(await layoutProblems(page, '[data-battle="cast"]'), 'cast stub').toEqual([]);
+      expect(await layoutProblems(page, '[data-battle="cast"]'), 'cast panel').toEqual([]);
       const tokens = await page.locator('.slice-cast-token').evaluateAll((all) => all.map((b) => {
         const r = b.getBoundingClientRect();
         return Math.min(r.width, r.height);
@@ -368,6 +372,7 @@ test('a mid-fight reload restarts the fight and says so', async ({ page }) => {
     await page.locator(`.slice-cast-token[data-token="${token}"]:not(:disabled)`).first().click();
   }
   await page.locator('[data-battle="submit"]').click();
+  await expect(page.locator('[data-battle="cast"]')).toHaveCount(0);
   expect((await readBoard(page)).enemies.some((e) => e.hp < 10)).toBe(true);
 
   await page.reload();
@@ -460,5 +465,5 @@ test('screenshots for review (only with SHOTS_DIR)', async ({ page }) => {
   await openFight(page);
   await page.locator('.slice-card:not(:disabled)').first().click();
   await expect(page.locator('[data-battle="cast"]')).toBeVisible();
-  await page.screenshot({ path: `${dir}/cast-stub-light.png` });
+  await page.screenshot({ path: `${dir}/cast-panel-light.png` });
 });

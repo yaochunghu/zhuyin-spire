@@ -1,0 +1,224 @@
+{
+  "id": "fx.wrong",
+  "version": 1,
+  "item": "VS-A06",
+  "class": "castFx",
+  "part": "fxWrong",
+  "title": "Wrong FX · not quite, here is the answer",
+  "viewBox": [
+    0,
+    0,
+    200,
+    200
+  ],
+  "faceBox": [
+    0,
+    0,
+    200,
+    200
+  ],
+  "anchor": {
+    "center": [
+      100,
+      96
+    ]
+  },
+  "arrow": {
+    "tipLocal": [
+      52,
+      50
+    ],
+    "tipAngleDeg": -38.29,
+    "note": "The arrowhead tip is at root+[52,50] and points up-right (about −38°). Rotate or mirror the whole FX group so the head points at the right answer; the ripples are rotation-safe."
+  },
+  "display": {
+    "recommended": 160,
+    "unit": "css px (whole SVG)",
+    "note": "Purely visual, no pointer events. Show it near the answer, never over the child's chosen token."
+  },
+  "slots": {},
+  "poses": {
+    "wobbleA": {
+      "ripple1": {
+        "angle": -9,
+        "x": -3
+      },
+      "ripple2": {
+        "angle": 11,
+        "x": 3
+      },
+      "arrow": {
+        "visible": false
+      }
+    },
+    "wobbleB": {
+      "ripple1": {
+        "angle": 9,
+        "x": 3
+      },
+      "ripple2": {
+        "angle": -11,
+        "x": -3
+      },
+      "arrow": {
+        "visible": false
+      }
+    },
+    "arrowIn": {
+      "ripple1": {
+        "angle": 0
+      },
+      "ripple2": {
+        "angle": 0
+      },
+      "arrow": {
+        "visible": true,
+        "scale": 0.7
+      }
+    },
+    "settle": {
+      "ripple1": {
+        "angle": 0
+      },
+      "ripple2": {
+        "angle": 0
+      },
+      "arrow": {
+        "visible": true,
+        "scale": 1.0
+      }
+    },
+    "static": {
+      "ripple1": {
+        "angle": 0
+      },
+      "ripple2": {
+        "angle": 0
+      },
+      "arrow": {
+        "visible": true,
+        "scale": 1.0
+      }
+    }
+  },
+  "states": {
+    "wrong": {
+      "pose": "settle",
+      "loop": false,
+      "duration": 700,
+      "easing": "ease-in-out",
+      "keyframes": [
+        {
+          "t": 0,
+          "pose": "wobbleA",
+          "easing": "ease-in-out",
+          "opacity": 0.0
+        },
+        {
+          "t": 90,
+          "pose": "wobbleA",
+          "opacity": 1.0
+        },
+        {
+          "t": 230,
+          "pose": "wobbleB",
+          "easing": "ease-in-out"
+        },
+        {
+          "t": 360,
+          "pose": "wobbleA",
+          "easing": "ease-in-out"
+        },
+        {
+          "t": 480,
+          "pose": "arrowIn",
+          "easing": "ease-out"
+        },
+        {
+          "t": 700,
+          "pose": "settle",
+          "opacity": 1.0
+        }
+      ],
+      "after": "The right answer is then shown and spoken (Dev). The arrow holds with the answer; fade out with it.",
+      "opacityNote": "keyframe `opacity` is an adapter-owned fade of the whole FX group (additive key).",
+      "reducedMotion": {
+        "type": "static",
+        "pose": "static",
+        "note": "One static frame: both ripples centred and the curved arrow fully drawn. No wobble."
+      }
+    }
+  },
+  "notes": "Shape language: round open ARC ripples and one smooth curved arrow, all stroked, no points and no stars. Cool calm blue (`card.block.accent`; param `c` on each node). No X, no cross, no red, no face, no text. Reads apart from the right FX in greyscale by being line-only and arc-shaped, where the right FX is filled stars on spokes.",
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "wash",
+        "part": "castFxWash",
+        "at": [
+          100,
+          96
+        ],
+        "pencil": false
+      },
+      {
+        "id": "ripple2",
+        "part": "castFxRipple2",
+        "at": [
+          100,
+          96
+        ],
+        "params": {
+          "c": "card.block.accent"
+        },
+        "pencil": false
+      },
+      {
+        "id": "ripple1",
+        "part": "castFxRipple1",
+        "at": [
+          100,
+          96
+        ],
+        "params": {
+          "c": "card.block.accent"
+        },
+        "pencil": false
+      },
+      {
+        "id": "arrow",
+        "part": "group",
+        "at": [
+          100,
+          96
+        ],
+        "visible": false,
+        "children": [
+          {
+            "id": "tail",
+            "part": "castFxArrowTail",
+            "params": {
+              "c": "card.block.accent"
+            },
+            "pencil": false
+          },
+          {
+            "id": "head",
+            "part": "castFxArrowHead",
+            "at": [
+              52,
+              50
+            ],
+            "angle": -38.29,
+            "params": {
+              "c": "card.block.accent"
+            },
+            "pencil": false
+          }
+        ]
+      }
+    ]
+  }
+}
