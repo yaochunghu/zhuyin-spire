@@ -1,15 +1,15 @@
 /**
  * VS-05 battle board. Renders entirely from the VS-03 SliceRun (run.combat,
- * run.prompt, run.hp) and changes it only through run.ts (playCard,
- * answerCast, endTurn), saving with saveSliceRun after every action. UI-only
- * state (picked target, tapped tokens, last cast feedback, whether the restart
- * notice was seen) lives in this closure; it is never saved and never decides
- * an outcome.
+ * run.prompt, run.hp) and changes it only through run.ts (playCard, endTurn;
+ * the VS-06 cast panel answers with answerCastOutcome / useHint), saving with
+ * saveSliceRun after every action. UI-only state (picked target, last cast
+ * feedback, whether the restart notice was seen, which prompt already had its
+ * voice) lives in this closure; it is never saved and never decides an outcome.
  */
 import { getCard } from '../../data/cards';
 import { CHARACTERS } from '../../data/characters';
 import { canPlay, cardTargetType, livingEnemies, type CombatState } from '../../game/combat';
-import { answerCast, endTurn, playCard, type SliceRun } from '../run/run';
+import { endTurn, playCard, type SliceRun } from '../run/run';
 import { sliceEncounter } from '../run/map';
 import { renderArt, type ArtFigure, type ArtRecipe } from '../render/artTree';
 import { createIntentChip } from '../render/chips';
@@ -18,11 +18,11 @@ import {
   cardFace, chipsForEnemy, enemyName, enemyPose, figureBox, FRAME_LAYOUT, FRAME_RECIPES, HERO_RECIPE,
   MONSTER_RECIPES, monsterRecipeId, PACKS, type CardFace,
 } from './battleModel';
+import { createCastPanel } from './castPanel';
 import { NEW_VS05_STRINGS, REUSED_VS05, STRINGS } from './strings';
 import './battle.css';
 
 const ns = 'http://www.w3.org/2000/svg';
-const TONES = new Set(['ˊ', 'ˇ', 'ˋ', '˙']);
 /** Hero box is narrower than its body is tall; monsters are squat or winged. */
 const HERO_BOX_W = 0.8;
 const MONSTER_BOX_W = 1.3;
@@ -119,13 +119,15 @@ function cardSvg(face: CardFace): SVGSVGElement {
 
 export function createBattleScreen(container: HTMLElement, host: BattleHost) {
   let targetId: string | null = null;
-  let tapped: { index: number; token: string }[] = [];
   let feedback: string | null = null;
   let acted = false;
   let figures: ArtFigure[] = [];
   let frame = 0;
   let sizer: ResizeObserver | null = null;
   let main: HTMLElement | null = null;
+  let cast: ReturnType<typeof createCastPanel> | null = null;
+  /** 老師 opens each prompt once, not again on a redraw. */
+  let voicedPrompt: string | null = null;
 
   function combat(): CombatState {
     return host.run().combat!;
@@ -227,19 +229,8 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
     playCard(s, uid, targets);
     acted = true;
     feedback = null;
-    tapped = [];
     host.persist();
     render('cast');
-  }
-
-  function onSubmit(): void {
-    const s = host.run();
-    const prompt = s.prompt;
-    if (!prompt || tapped.length !== prompt.answerTokens.length) return;
-    const correct = answerCast(s, tapped.map((t) => t.token));
-    feedback = correct ? REUSED_VS05.correct : `${REUSED_VS05.answer} ${prompt.correctSpell}`;
-    tapped = [];
-    after();
   }
 
   function onEndTurn(): void {
@@ -371,89 +362,14 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
     return row;
   }
 
-  // STUB (VS-06): the real cast panel (💡 hint, clips, 再算一次) replaces this.
-  // It shows the shipped prompt the way src/ui/castView.ts does for the adult:
-  // cue emoji + word, the token bank, the tapped tokens, clear and submit.
-  function castPanel(s: SliceRun): HTMLElement {
-    const prompt = s.prompt!;
-    const single = prompt.inputMode === 'singleChoice';
-    const needed = single ? 1 : prompt.answerTokens.length;
-    const backdrop = h('div', 'slice-cast-backdrop');
-    const panel = h('div', 'slice-cast');
-    panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-modal', 'true');
-    panel.setAttribute('aria-label', REUSED_VS05.spell);
-    panel.dataset.battle = 'cast';
-    const cue = h('div', 'slice-cast-cue');
-    const emoji = h('span', 'slice-cast-emoji', prompt.cue.emoji);
-    emoji.setAttribute('aria-hidden', 'true');
-    cue.append(emoji, h('span', 'slice-cast-word adult-read-aloud', prompt.cue.text), h('span', 'slice-cast-kid', `👉 ${REUSED_VS05.spell}`));
-    const slots = h('div', 'slice-cast-slots');
-    slots.setAttribute('aria-label', REUSED_VS05.spellArea);
-    slots.dataset.battle = 'slots';
-    for (let i = 0; i < needed; i++) {
-      const slot = h('span', 'slice-cast-slot', tapped[i]?.token ?? '·');
-      slot.dataset.glyph = '';
-      if (tapped[i]) slot.dataset.filled = 'true';
-      slots.append(slot);
-    }
-    const bank = h('div', 'slice-cast-bank');
-    const full = tapped.length >= needed;
-    prompt.choiceTokens.forEach((token, index) => {
-      const b = h('button', 'slice-cast-token', token);
-      b.type = 'button';
-      b.dataset.token = token;
-      b.setAttribute('aria-label', TONES.has(token) ? `${REUSED_VS05.tone} ${token}` : token);
-      const used = tapped.some((t) => t.index === index);
-      if (used || (full && !single)) {
-        b.disabled = true;
-        b.setAttribute('aria-disabled', 'true');
-      }
-      b.addEventListener('click', () => {
-        if (single) tapped = [{ index, token }];
-        else if (!used && tapped.length < needed) tapped.push({ index, token });
-        renderCast(tapped.length >= needed ? 'submit' : 'token');
-      });
-      bank.append(b);
-    });
-    const controls = h('div', 'slice-cast-controls');
-    const clear = h('button', 'slice-btn slice-cast-ctrl', '🗑️');
-    clear.type = 'button';
-    clear.dataset.battle = 'clear';
-    clear.setAttribute('aria-label', REUSED_VS05.clear);
-    clear.disabled = tapped.length === 0;
-    clear.addEventListener('click', () => {
-      tapped = [];
-      renderCast('token');
-    });
-    const submit = h('button', 'slice-btn slice-btn-primary slice-cast-ctrl', '✓');
-    submit.type = 'button';
-    submit.dataset.battle = 'submit';
-    submit.setAttribute('aria-label', REUSED_VS05.submit);
-    submit.disabled = tapped.length !== needed;
-    submit.addEventListener('click', onSubmit);
-    controls.append(clear, submit);
-    panel.append(cue, slots, bank, controls);
-    backdrop.append(panel);
-    return backdrop;
-  }
-
-  function renderCast(focus: 'token' | 'submit'): void {
-    const old = main?.querySelector('.slice-cast-backdrop');
-    if (!old || !host.run().prompt) return;
-    const next = castPanel(host.run());
-    old.replaceWith(next);
-    const first = next.querySelector<HTMLButtonElement>('.slice-cast-token:not(:disabled)');
-    const submit = next.querySelector<HTMLButtonElement>('[data-battle="submit"]')!;
-    (focus === 'submit' && !submit.disabled ? submit : first ?? submit).focus();
-  }
-
   function render(focus: Focus): void {
     const s = host.run();
     if (s.phase !== 'fight' || !s.combat) return;
     const c = s.combat;
     cancelAnimationFrame(frame);
     sizer?.disconnect();
+    cast?.destroy();
+    cast = null;
     figures = [];
     const active = document.activeElement as HTMLElement | null;
     const keep = focus === 'keep' && active && container.contains(active)
@@ -490,7 +406,18 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
     main.append(bar, board, bottom);
     if (s.prompt) {
       for (const part of [bar, board, bottom]) part.inert = true;
-      main.append(castPanel(s));
+      // VS-06: the board stays as it was until the panel's FX finish.
+      cast = createCastPanel({
+        run: host.run,
+        persist: host.persist,
+        reducedMotion: host.reducedMotion,
+        finished: (outcome, prompt) => {
+          feedback = outcome === 'success' ? REUSED_VS05.correct : `${REUSED_VS05.answer} ${prompt.correctSpell}`;
+          after();
+        },
+      }, { voice: voicedPrompt !== s.prompt.id });
+      voicedPrompt = s.prompt.id;
+      main.append(cast.el);
     }
     main.addEventListener('keydown', onKey);
     container.replaceChildren(main);
@@ -501,8 +428,8 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
     sizer.observe(board);
     animate();
 
-    if (s.prompt) {
-      main.querySelector<HTMLButtonElement>('.slice-cast-token:not(:disabled)')?.focus();
+    if (cast) {
+      cast.focus();
     } else if (focus === 'heading') {
       main.querySelector<HTMLElement>('[data-screen-heading]')?.focus();
     } else if (focus === 'hand') {
@@ -517,7 +444,8 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
     const el = event.target as HTMLElement;
     const group = el.closest('.slice-card') ? '.slice-card' : el.closest('.slice-enemy') ? '.slice-enemy'
-      : el.closest('.slice-cast-token') ? '.slice-cast-token' : null;
+      : el.closest('.slice-cast-token') ? '.slice-cast-token'
+        : el.closest('.slice-cast-choice') ? '.slice-cast-choice' : null;
     if (!group || !main) return;
     const items = [...main.querySelectorAll<HTMLButtonElement>(`${group}:not(:disabled)`)];
     const index = items.indexOf(el.closest(group) as HTMLButtonElement);
@@ -538,6 +466,8 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
     destroy(): void {
       cancelAnimationFrame(frame);
       sizer?.disconnect();
+      cast?.destroy();
+      cast = null;
       main = null;
     },
   };

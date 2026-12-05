@@ -1,0 +1,163 @@
+/* VS-06 cast panel. Colours come only from --r-* roles. Sizes in VS-A06 viewBox
+   units are scaled by --k (CSS px per unit), set per face from its hit box. */
+.slice-cast-backdrop {
+  --primary: 64px;   /* primary controls: submit, clear, hint, speaker, again */
+  --tok-face: 56px;  /* token face height (VS-A06 recommended; min 48) */
+  --fx-size: 160px;
+  --gap: .5rem;
+  --pad-out: .5rem;
+  --pad-in: .75rem;
+  --speaker-h: calc(var(--primary) * 72 / 56);
+  --pic-h: min(13.5rem, calc(100dvh - 2 * var(--pad-out) - 2 * var(--pad-in) - 4px - var(--speaker-h) - var(--primary) - 3 * var(--gap)));
+  --cjk: "Noto Sans TC", "Noto Sans CJK TC", "Source Han Sans TC", "PingFang TC", "Hiragino Sans TC", "Microsoft JhengHei", sans-serif;
+  position: fixed; inset: 0; z-index: 10; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--r-scrim); padding: var(--pad-out);
+}
+.slice-cast {
+  position: relative; box-sizing: border-box;
+  display: grid; gap: var(--gap) .75rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "speaker kid"
+    "picture slots"
+    "picture bank"
+    "hint controls";
+  align-items: center; justify-items: center;
+  /* Face SVGs reach past their buttons (shadow, halo): clip that, never scroll. */
+  width: min(100%, 54rem); max-height: 100%; overflow: hidden;
+  padding: var(--pad-in); border-radius: 1rem; background: var(--r-panel); border: 2px solid var(--r-line);
+}
+.slice-cast:focus { outline: none; }
+.slice-cast p { margin: 0; }
+
+/* Speaker: the whole VS-A06 viewBox; the button covers the round face only. */
+.slice-cast-speaker {
+  grid-area: speaker; justify-self: start;
+  --k: calc(var(--primary) / var(--hh));
+  position: relative; width: calc(var(--vw) * var(--k)); height: calc(var(--vh) * var(--k));
+}
+.slice-cast-speaker-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.slice-cast-speaker-btn {
+  position: absolute; left: calc(var(--hx) * var(--k)); top: calc(var(--hy) * var(--k));
+  width: calc(var(--hw) * var(--k)); height: calc(var(--hh) * var(--k));
+  padding: 0; margin: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer;
+}
+.slice-cast-read-aloud {
+  position: absolute; left: calc(var(--sx) * var(--k)); top: calc(var(--sy) * var(--k));
+  width: calc(var(--sw) * var(--k)); height: calc(var(--sh) * var(--k));
+  display: flex; align-items: center; box-sizing: border-box; padding-left: calc(4 * var(--k));
+  font-size: calc(var(--fs) * var(--k)); line-height: 1.2; overflow-wrap: anywhere;
+}
+.slice-cast-read-aloud[hidden] { display: none; }
+
+/* Picture frame (picture mode only): emoji and word are live text on its slots. */
+.slice-cast-picture {
+  grid-area: picture; position: relative; container-type: size;
+  height: var(--pic-h); aspect-ratio: calc(var(--vw) / var(--vh));
+}
+.slice-cast-picture-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.slice-cast-picture-slot {
+  position: absolute;
+  left: calc(var(--sx) / var(--vw) * 100%); top: calc(var(--sy) / var(--vh) * 100%);
+  width: calc(var(--sw) / var(--vw) * 100%); height: calc(var(--sh) / var(--vh) * 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: calc(var(--fs) / var(--vh) * 100cqh); line-height: 1; font-weight: 700; white-space: nowrap;
+}
+
+.slice-cast-kid { grid-area: kid; font-size: 1.125rem; font-weight: 700; }
+
+.slice-cast-slots { grid-area: slots; display: flex; gap: .375rem; justify-content: center; }
+.slice-cast-slot {
+  min-width: 3rem; height: 3rem; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+  font-size: 1.75rem; font-weight: 700; border: 2px dashed var(--r-prompt-edge); border-radius: .5rem;
+  background: var(--r-prompt-box);
+}
+.slice-cast-slot[data-filled="true"] { border-style: solid; }
+.slice-cast-slot[data-kind="tone"] { font-family: var(--cjk); }
+
+/* Token bank: faces behind real buttons. Tones sort last (castBank.ts). */
+.slice-cast-bank, .slice-cast-choices {
+  grid-area: bank; display: flex; flex-wrap: wrap; justify-content: center; align-content: center;
+  gap: .75rem .5rem; padding: .25rem;
+}
+.slice-cast-token, .slice-cast-choice, .slice-cast-again {
+  position: relative; flex: none; display: block; padding: 0; margin: 0; border: 0; border-radius: .75rem;
+  background: transparent; font: inherit; color: inherit; cursor: pointer;
+}
+/* The shipped global `button { min-height: var(--tap) }` must not grow the faces. */
+.slice-cast :is(.slice-cast-token, .slice-cast-choice, .slice-cast-again, .slice-cast-speaker-btn) { min-height: 0; min-width: 0; }
+.slice-cast-token .slice-cast-facebox { --k: calc(var(--tok-face) / var(--hh)); }
+.slice-cast-choice .slice-cast-facebox { --k: calc(72px / var(--hh)); }
+.slice-cast-again .slice-cast-facebox { --k: calc(var(--primary) / var(--hh)); }
+/* 💡: the bordered button is the 64px hit target; the bulb sits inside its border. */
+.slice-cast-hint .slice-cast-facebox { --k: calc((var(--primary) - 4px) / var(--hh)); }
+/* Selected faces stay full strength (shipped `button:disabled` would fade them); only unused, locked tokens dim. */
+.slice-cast .slice-cast-token:disabled { opacity: 1; }
+.slice-cast .slice-cast-token:disabled:not([aria-pressed="true"]) { opacity: .45; }
+.slice-cast-token:disabled { cursor: default; }
+.slice-cast-facebox { position: relative; display: block; flex: none; width: calc(var(--hw) * var(--k)); height: calc(var(--hh) * var(--k)); }
+.slice-cast-face {
+  position: absolute; left: calc(var(--hx) * var(--k) * -1); top: calc(var(--hy) * var(--k) * -1);
+  width: calc(var(--vw) * var(--k)); height: calc(var(--vh) * var(--k)); overflow: visible; pointer-events: none;
+}
+.slice-cast-slottext {
+  position: absolute; left: calc((var(--sx) - var(--hx)) * var(--k)); top: calc((var(--sy) - var(--hy)) * var(--k));
+  width: calc(var(--sw) * var(--k)); height: calc(var(--sh) * var(--k));
+  display: flex; align-items: center; justify-content: center;
+  font-size: calc(var(--fs) * var(--k)); line-height: 1; white-space: nowrap; pointer-events: none;
+  transform: translate(calc(var(--ox) * var(--k)), calc(var(--oy) * var(--k)));
+}
+/* 聲調: one fixed size ≤ 32 CSS px in every state (selection is the face, never
+   the glyph), in a CJK font so ˇ is the wide, shallow caron, not a V. */
+.slice-cast-slottext.slice-cast-tone-glyph { font-size: min(32px, calc(var(--fs) * var(--k))); font-family: var(--cjk); }
+
+.slice-cast-controls { grid-area: controls; display: flex; gap: .75rem; justify-content: center; }
+/* .slice-cast prefix: ui.css (.slice-btn, loaded later) must not shrink these. */
+.slice-cast .slice-cast-ctrl { min-width: var(--primary); min-height: var(--primary); font-size: 1.5rem; }
+.slice-cast .slice-cast-ctrl:disabled { opacity: .5; cursor: default; }
+.slice-cast .slice-cast-continue { padding: 0 1.5rem; font-size: 1.25rem; }
+
+/* 💡 家長協助: the bulb face, then the adult label; the spelling beside it once used. */
+.slice-cast-hint-row {
+  grid-area: hint; justify-self: start; display: flex; align-items: center; gap: .5rem;
+  max-width: calc(var(--primary) * 232 / 56);
+}
+.slice-cast-hint {
+  display: flex; align-items: center; gap: .125rem; flex: none; box-sizing: border-box;
+  min-height: var(--primary); padding: 0 .5rem 0 0; border: 2px solid var(--r-button-edge); border-radius: .75rem;
+  background: var(--r-button-face); color: var(--r-ink); font: inherit; text-align: start; cursor: pointer;
+}
+.slice-cast-hint:disabled { cursor: default; }
+/* The bulb's glow reaches 12 units past its hit box: keep the label clear of it. */
+.slice-cast-hint .slice-cast-facebox { margin: 0 1rem 0 .5rem; }
+/* Adult text: secondary to the icons (AGENTS.md preschool UX). */
+.slice-cast-adult { color: var(--r-ink-soft); }
+.slice-cast-hint-label { font-size: .8125rem; line-height: 1.2; max-width: 11em; }
+/* Used: the short 家長協助已用完 wraps narrow so the spelling fits beside it. */
+.slice-cast-hint[data-pose="off"] .slice-cast-hint-label { max-width: 4em; }
+.slice-cast-hint-answer { display: flex; flex-direction: column; font-size: .875rem; line-height: 1.2; }
+.slice-cast-hint-spell { font-size: 1.375rem; font-weight: 700; font-family: var(--cjk); }
+
+/* Right / wrong FX: purely visual, over the panel, never takes pointer events. */
+.slice-cast-fx { position: absolute; width: var(--fx-size); height: var(--fx-size); pointer-events: none; z-index: 1; }
+.slice-cast-fx-art { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* Short landscape phones: everything on one screen, no scrolling. */
+@media (max-height: 500px) {
+  .slice-cast-backdrop { --tok-face: 48px; --gap: .25rem; --pad-out: .25rem; --pad-in: .5rem; --fx-size: 120px; }
+  .slice-cast-kid { font-size: 1rem; }
+  .slice-cast-slot { height: 2.5rem; min-width: 2.5rem; font-size: 1.375rem; }
+  .slice-cast-bank, .slice-cast-choices { gap: .625rem .5rem; }
+}
+
+/* Narrow portrait: one column. */
+@media (orientation: portrait) and (max-width: 640px) {
+  .slice-cast-backdrop { --pic-h: min(12rem, 22dvh); }
+  .slice-cast {
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: none;
+    grid-template-areas: "speaker" "picture" "kid" "slots" "bank" "controls" "hint";
+  }
+  .slice-cast-speaker, .slice-cast-hint-row { justify-self: center; }
+}

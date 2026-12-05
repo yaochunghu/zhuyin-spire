@@ -20,6 +20,7 @@ import { createRunRng, runRandomFloat, type RunRngState } from '../../game/runRn
 import { defaultCastingPreferences, defaultLessonProgress } from '../../game/profiles';
 import { chooseZhuyinMode, zhuyinProvider } from '../../game/casting/zhuyinProvider';
 import type { CastingPreferences, CastingPrompt, LessonProgress } from '../../game/casting/types';
+import { buildConfusableBank } from './castBank';
 import { SLICE_CONFIG } from './config';
 import { applyEnemyHp } from './enemyHp';
 import { SLICE_MAP, sliceEncounter } from './map';
@@ -199,7 +200,16 @@ export function playCard(s: SliceRun, uid: string, targets: string[] = []): Cast
     speechAvailable: false,
   };
   const mode = chooseZhuyinMode(binding.lessonFamilyId, rng, learner);
-  s.prompt = zhuyinProvider.createPrompt({ binding, mode, fallbackCues: def.cues, rng, learner });
+  const prompt = zhuyinProvider.createPrompt({ binding, mode, fallbackCues: def.cues, rng, learner });
+  if (prompt.gateId === 'zhuyin') {
+    // G1: distractors from the confusable table (castBank.ts), drawn from the
+    // same cast stream after the shipped provider's draws, so replay holds.
+    // The shipped panel reads choiceTokens; symbolBank is its alias.
+    const bank = buildConfusableBank(prompt.answerTokens, s.preferences.distractorCount, rng);
+    prompt.choiceTokens = bank;
+    prompt.symbolBank = [...bank];
+  }
+  s.prompt = prompt;
   return s.prompt;
 }
 
@@ -220,14 +230,34 @@ function finishCombat(s: SliceRun): void {
 export function useHint(s: SliceRun): string | null {
   if (!s.prompt || !s.combat || s.combat.parentHintUsed) return null;
   s.combat.parentHintUsed = true;
-  s.prompt.hintRevealedAnswer = true;
+  // As shipped useParentHint (src/game/state.ts:1402-1407): a hint on the retry
+  // prompt does not mark it, since 再算一次 is already spent.
+  if (!s.prompt.retry) s.prompt.hintRevealedAnswer = true;
   return s.prompt.correctionText;
 }
 
-export function answerCast(s: SliceRun, attempt: string[]): boolean {
+export type CastOutcome = 'success' | 'fizzle' | 'retry';
+
+/**
+ * Answer the open cast. 'retry' is the math-only 再算一次, mirrored from shipped
+ * answerCast (src/game/state.ts:1318-1340): a wrong math answer, on a prompt
+ * that is not already the retry and had no 💡, while the fight's one retry is
+ * unused, keeps the same prompt with `retry: true` and spends nothing. The
+ * slice has no math preferences, so shipped scaffoldedRetry is its default (on).
+ * 注音 prompts never take it: a wrong 注音 answer always fizzles.
+ */
+export function answerCastOutcome(s: SliceRun, attempt: string[]): CastOutcome {
   if (!s.prompt || !s.combat?.pending) throw Error('No cast');
   const prompt = s.prompt;
   const correct = zhuyinProvider.validate(prompt, attempt);
+  if (
+    prompt.gateId === 'math' && !correct && !prompt.retry &&
+    !s.combat.mathRetryUsed && !prompt.hintRevealedAnswer
+  ) {
+    s.combat.mathRetryUsed = true;
+    s.prompt = { ...prompt, retry: true };
+    return 'retry';
+  }
   const def = getCard(s.combat.pending.defId);
   withRng(s, (c) => {
     if (correct) resolveCastSuccess(c, def);
@@ -243,7 +273,12 @@ export function answerCast(s: SliceRun, attempt: string[]): boolean {
   if (correct && !s.answeredSymbols.includes(prompt.focusGlyph)) s.answeredSymbols.push(prompt.focusGlyph);
   s.prompt = null;
   finishCombat(s);
-  return correct;
+  return correct ? 'success' : 'fizzle';
+}
+
+/** VS-03 boolean form: true when the cast succeeded. */
+export function answerCast(s: SliceRun, attempt: string[]): boolean {
+  return answerCastOutcome(s, attempt) === 'success';
 }
 
 export function endTurn(s: SliceRun): void {

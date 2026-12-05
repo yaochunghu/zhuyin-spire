@@ -1,0 +1,104 @@
+{
+  "id": "cast.pictureFrame",
+  "version": 1,
+  "item": "VS-A06",
+  "class": "castPart",
+  "part": "pictureFrame",
+  "title": "Cast panel · picture frame (picture mode only)",
+  "viewBox": [
+    0,
+    0,
+    176,
+    196
+  ],
+  "faceBox": [
+    8,
+    8,
+    160,
+    180
+  ],
+  "slots": {
+    "picture": {
+      "box": [
+        26,
+        26,
+        124,
+        102
+      ],
+      "glyph": true,
+      "pencil": false,
+      "role": "ink.onPrimary",
+      "align": "center",
+      "note": "Live picture (emoji or image) on the light plate. If this slot ever holds TEXT use ink.onPrimary (dark on the light plate in both themes); ink is pale in dark and fails on the plate."
+    },
+    "word": {
+      "box": [
+        26,
+        142,
+        124,
+        32
+      ],
+      "glyph": true,
+      "pencil": false,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 22,
+      "fontRange": [
+        16,
+        26
+      ],
+      "fontWeight": 700,
+      "note": "Live picture-word caption (optional). ink on panel.raised, gated at 7:1."
+    }
+  },
+  "poses": {
+    "idle": {}
+  },
+  "states": {
+    "idle": {
+      "pose": "idle",
+      "loop": false,
+      "reducedMotion": {
+        "type": "static",
+        "pose": "idle"
+      }
+    }
+  },
+  "notes": "Shown in picture mode only. The light plate sits behind the picture in both themes. Frame has no animation.",
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "body",
+        "part": "castFrameBody"
+      },
+      {
+        "id": "plate",
+        "part": "castFramePlate"
+      },
+      {
+        "id": "caption",
+        "part": "castFrameCaption"
+      },
+      {
+        "id": "leafA",
+        "part": "castFrameLeaf",
+        "at": [
+          12,
+          18
+        ],
+        "angle": -15
+      },
+      {
+        "id": "leafB",
+        "part": "castFrameLeaf",
+        "at": [
+          20,
+          13
+        ],
+        "angle": 35
+      }
+    ]
+  }
+}
