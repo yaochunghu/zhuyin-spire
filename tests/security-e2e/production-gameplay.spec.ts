@@ -42,8 +42,8 @@ async function defeatMonsterWithCast(page: Page) {
 }
 
 test('production tutorial requires full casts and reaches a saved reward', async ({ page }) => {
-  // Three timed casts plus browser startup/reload need a full-flow budget on busy CI.
-  test.setTimeout(60_000);
+  // Three timed casts plus a production reload can exceed 60s on a busy CI WebKit runner.
+  test.setTimeout(90_000);
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await enterTutorial(page);
@@ -56,7 +56,32 @@ test('production tutorial requires full casts and reaches a saved reward', async
   await page.getByRole('button', { name: '注音 ㄆ', exact: true }).click();
   await defeatMonsterWithCast(page);
   await expect(page.locator('.reward-screen')).toBeVisible({ timeout: 8_000 });
+
+  // saveRunCheckpoint is synchronous localStorage; poll anyway so a slow CI
+  // page is known to have the reward snapshot before we throw it away.
+  await expect
+    .poll(
+      () =>
+        page.evaluate(() =>
+          Object.keys(localStorage).some((key) => {
+            if (!key.startsWith('zhuyin-spire-run-v1')) return false;
+            const raw = localStorage.getItem(key);
+            if (!raw) return false;
+            try {
+              return (JSON.parse(raw) as { screen?: string }).screen === 'reward';
+            } catch {
+              return false;
+            }
+          }),
+        ),
+      { timeout: 5_000, message: 'reward checkpoint should be in localStorage before reload' },
+    )
+    .toBe(true);
+
   await page.reload();
+  // Production boot after VS-05 is a large JS parse. Wait for the title, not just load.
+  await expect(page.locator('.title-screen')).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('button', { name: /繼續爬塔/ })).toBeVisible({ timeout: 15_000 });
   await page.getByRole('button', { name: /繼續爬塔/ }).click();
   await expect(page.locator('.reward-screen')).toBeVisible();
   expect(errors).toEqual([]);
