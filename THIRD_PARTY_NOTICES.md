@@ -34,6 +34,15 @@ listed in each batch manifest; both batches passed the Spire QA-045 gate (r2).
 | `enemies/boss-1-scuffed.webp`, `boss-1-beaten`, `boss-2-*`, `boss-3-*` | batch-damage-01 (boss-2 r2) | GenerateImage edits from the repo's `enemies/boss-{1,2,3}.webp`, plus local tone/edge retouch |
 | `enemies/boss-tempoGolem-scuffed.webp`, `-beaten` | batch-damage-01 | GenerateImage edits from the Yao-approved TempoGolem pose-swap demo idle |
 
+### Ryuu card art (Spire Art batch-03)
+
+The 12 files `src/assets/art/cards/card-ab-m016.webp` through
+`src/assets/art/cards/card-ab-m027.webp` are original Spire Art work for
+zhuyin-spire and passed the Spire QA gate on 2026-12-05. No third-party
+artwork or outside image service was used.
+
+Original Grok Bot built-in image generation, no third-party license.
+
 ## Original audio
 
 The `sfx_batch1` clips in `src/assets/audio/sfx/` are self-synthesized for this project, with no third-party sources.
