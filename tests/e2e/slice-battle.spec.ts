@@ -19,7 +19,14 @@ const MODES = [
 const SEED = 7;
 const URL = `/?slice=1&seed=${SEED}`;
 const RUN_KEY = 'zhuyin-spire-slice-run-v1';
-const REWARD_STUB = '獎勵的畫面還沒做好';
+const REWARD_HEADING = '🎉 選一張';
+const REWARD_SKIP = '先不要';
+/** VS-09 reward screen: the heading, three offered cards and 先不要. */
+async function expectReward(page: Page) {
+  await expect(page.locator('h2')).toHaveText(REWARD_HEADING);
+  await expect(page.locator('.slice-reward-card[data-reward]')).toHaveCount(3);
+  await expect(page.locator('[data-reward="skip"]')).toHaveText(REWARD_SKIP);
+}
 const RESTART_NOTICE = '這一場重新開始了';
 const N_TIMES_M = /\d\s*[×xX*＊]\s*\d/;
 
@@ -180,8 +187,8 @@ test.describe('touch', () => {
       if (await card.count()) await card.tap();
       else await page.locator('[data-battle="end-turn"]').tap();
     }
-    await expect(page.locator('h2')).toHaveText(REWARD_STUB);
-    await page.locator('#slice-root').getByRole('button', { name: '回到地圖' }).tap();
+    await expectReward(page);
+    await page.locator('#slice-root').getByRole('button', { name: REWARD_SKIP }).tap();
     await expect(page.locator('[data-node="slimePair"]')).toHaveAttribute('data-state', 'done');
     await expect(page.locator('[data-node="slimePair"] .slice-node-state')).toHaveText('完成');
   });
@@ -274,8 +281,8 @@ test('fight 1 is playable by keyboard alone, with visible focus', async ({ page 
     await page.keyboard.press(i % 2 ? 'Enter' : 'Space');
   }
   expect(castChecked).toBe(true);
-  await expect(page.locator('h2')).toHaveText(REWARD_STUB);
-  await tabTo(page, '回到地圖');
+  await expectReward(page);
+  await tabTo(page, REWARD_SKIP);
   await expectFocusVisible(page);
   await page.keyboard.press('Enter');
   await expect(page.locator('[data-node="slimePair"]')).toHaveAttribute('data-state', 'done');

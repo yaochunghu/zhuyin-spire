@@ -214,9 +214,17 @@ export interface CardFace {
 }
 
 export function cardFace(card: CombatCard, combat: CombatState): CardFace {
-  const def: CardDef = getCard(card.defId);
-  const cost = effectiveCost(combat, card, def);
-  const frame = frameFor(card.defId);
+  return faceFor(card.defId, effectiveCost(combat, card, getCard(card.defId)));
+}
+
+/** VS-09 reward and keepsake: the same face out of a fight, at the card's printed cost. */
+export function defFace(defId: string): CardFace {
+  return faceFor(defId, getCard(defId).cost);
+}
+
+function faceFor(defId: string, cost: number): CardFace {
+  const def: CardDef = getCard(defId);
+  const frame = frameFor(defId);
   return {
     frame,
     cost: String(cost),

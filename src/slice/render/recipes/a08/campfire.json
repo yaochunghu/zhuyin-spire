@@ -1,0 +1,126 @@
+{
+  "id": "campfire",
+  "version": 1,
+  "item": "VS-A08",
+  "part": "campfire",
+  "title": "Campfire · rest",
+  "viewBox": [
+    0,
+    0,
+    320,
+    300
+  ],
+  "faceOrigin": [
+    0,
+    0
+  ],
+  "slots": {
+    "heal": {
+      "box": [
+        120,
+        32,
+        80,
+        32
+      ],
+      "glyph": true,
+      "role": "ink.onPrimary",
+      "align": "center",
+      "fontSize": 22,
+      "fontSizeMin": 18,
+      "fontSizeMax": 28,
+      "fontWeight": 700,
+      "note": "Live heal amount, filled by Dev (e.g. +16). Real text, never drawn, never pencilled. This recipe does not choose the number or the sign."
+    }
+  },
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "hill",
+        "part": "campHill",
+        "at": [
+          160,
+          230
+        ]
+      },
+      {
+        "id": "glow",
+        "part": "campGlow",
+        "at": [
+          160,
+          188
+        ]
+      },
+      {
+        "id": "stones",
+        "part": "campStones",
+        "at": [
+          160,
+          200
+        ]
+      },
+      {
+        "id": "logL",
+        "part": "campLogs",
+        "at": [
+          150,
+          202
+        ],
+        "angle": -22
+      },
+      {
+        "id": "logR",
+        "part": "campLogs",
+        "at": [
+          172,
+          204
+        ],
+        "angle": 24
+      },
+      {
+        "id": "flame",
+        "part": "campFlame",
+        "at": [
+          160,
+          188
+        ],
+        "pencil": false
+      },
+      {
+        "id": "badge",
+        "part": "campHealBadge",
+        "at": [
+          116,
+          28
+        ]
+      }
+    ]
+  },
+  "poses": {
+    "idle": {}
+  },
+  "idle": [
+    {
+      "node": "flame",
+      "prop": "scaleY",
+      "amp": 0.06,
+      "hz": 0.7,
+      "phase": 0
+    }
+  ],
+  "states": {
+    "idle": {
+      "pose": "idle",
+      "loop": true,
+      "duration": 1600,
+      "easing": "ease-in-out",
+      "reducedMotion": {
+        "type": "static",
+        "pose": "idle"
+      },
+      "note": "A gentle flame breathe. Prefers-reduced-motion holds the flame still."
+    }
+  },
+  "notes": "Rest-node screen campfire: rest here, you get better. Distinct from the VS-A05 rest-node lantern (a brimmed lamp on a rounded-square node) but of the same place (garden hill, warm gold, rounded stones). The heal number is live text. No words are drawn. hero.accent is not used. Flames are gold, never red."
+}

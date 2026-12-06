@@ -122,10 +122,8 @@ describe('VS-05 strings', () => {
     }
   });
 
-  it('removes the fight stub and keeps the rest and reward stubs (VS-09)', () => {
+  it('removes the fight stub', () => {
     expect('stubFight' in STRINGS).toBe(false);
-    expect(STRINGS.stubRest).toBe('休息的畫面還沒做好');
-    expect(STRINGS.stubReward).toBe('獎勵的畫面還沒做好');
     const screens = readFileSync('src/slice/ui/screens.ts', 'utf8');
     expect(screens).not.toContain('leave-fight');
     expect(screens).not.toContain('stubFight');

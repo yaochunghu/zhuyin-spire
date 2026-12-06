@@ -1,0 +1,55 @@
+{
+  "id": "sticker.layout",
+  "version": 1,
+  "viewBox": [
+    0,
+    0,
+    160,
+    204
+  ],
+  "faceOrigin": [
+    0,
+    0
+  ],
+  "display": {
+    "recommended": 160,
+    "half": 100,
+    "double": 280,
+    "unit": "css width px"
+  },
+  "slots": {
+    "glyph": {
+      "box": [
+        20,
+        28,
+        100,
+        100
+      ],
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 64,
+      "fontSizeMin": 48,
+      "fontSizeMax": 72,
+      "fontWeight": 700,
+      "note": "Live 注音 symbol the child met today (one character). Real text, never drawn as art, never pencilled. Uses ink (not ink.onPrimary: dark ink.onPrimary on sticker.fill is 1.79:1)."
+    },
+    "label": {
+      "box": [
+        12,
+        136,
+        116,
+        32
+      ],
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 15,
+      "fontSizeMin": 13,
+      "fontSizeMax": 18,
+      "fontWeight": 700,
+      "note": "Live label, filled by Dev with 今天的音. Real text, never drawn, never pencilled. Uses ink (dark ink.soft on sticker.fill is 6.90:1)."
+    }
+  },
+  "notes": "Sticker-frame layout. Slot boxes in viewBox space. Light and dark share this layout."
+}

@@ -70,7 +70,7 @@ order; others are `aria-disabled`. Arrow keys move between pickable nodes.
 the DOM from run state. UI-only state (picked target, tapped tokens, the last cast
 feedback line, whether the restart notice was seen) lives in the screen closure;
 it is never saved and never decides an outcome. When the phase becomes `reward` or
-`end`, the existing stubs below take over.
+`end`, the VS-09 screens below take over.
 
 Layout: header (encounter name, 生命, 回到標題), board (hero left, enemies right,
 feet on one ground line), and a bottom row with the hand and 能量 + 結束回合.
@@ -204,13 +204,63 @@ panel itself (three cast.choice options, math voice, 再數數看 line, question
 Strings: `NEW_VS06_STRINGS` is empty; reused ones are in `REUSED_VS06` with their
 shipped file:line (a unit test checks them).
 
-## Stubs until VS-09
+## Reward, rest, endings (VS-09)
 
-Reward and rest show a heading, one action and the read-only map:
+`screens.ts` shows the map for phase `map`, the board for `fight`, and
+`endings.ts` (`rewardView`, `restView`, `endView`, laid out by `endings.css`) for
+`reward`, `rest` and `end`. The views read the run only through `endModel.ts`
+(`rewardChoices`, `restHealText`, `endScreenModel`) and change nothing; the
+`screens.ts` click handler calls `pickReward` / `rest` / a fresh run, saves with
+`saveSliceRun` and shows the next screen. Each screen focuses its `h2`
+(`data-screen-heading`) on entry. No map is drawn on these screens.
 
-- reward: 回到地圖 calls `pickReward(run, 'skip')`.
-- rest: 休息 calls `rest(run)`.
-- end: win line or `FAINT_TEXT` (faint is the VS-09 ending), and 回到標題.
+- **Reward** (`data-screen="reward"`): h2 🎉 選一張, 生命 as on the map, the three
+  offered cards as `<button data-reward="<cardId>">` with the hand's VS-A02 face
+  (`cardArt.ts` `cardSvg`, shared with `battle.ts`; `defFace(defId)` in
+  `battleModel.ts` gives the printed cost) and the hand's gate-aware
+  `aria-label`, then 先不要 (`data-reward="skip"`) and 回到標題. Tab: cards, then
+  先不要; arrow keys move between cards. After the boss the same screen is the
+  keepsake pick (`isKeepsakePick`); picking or skipping ends the run with the win.
+- **Rest** (`data-screen="rest"`): h2 休息, 生命, the VS-A08 `campfire` recipe with
+  the heal string (`+16` at 40 生命) as live SVG `<text data-glyph data-slot="heal">`
+  in the recipe's heal slot, and 休息一下，把心補回來 (`data-action="rest"`). The flame
+  breathes per `recipe.idle`; under reduced motion it is `still()`; the loop stops
+  when the screen is left.
+- **End** (`data-screen="end"`, `data-ending="win|faint"`): the VS-A08 `end.screen`
+  recipe in pose `cheer` / `faint`, with the VS-A03 hero (`idle` / `faint`) as a
+  nested `<svg class="slice-end-hero">` at the hero slot `[70,40,260,200]` with the
+  hero's 260×210 viewBox (`xMidYMid meet`: uniform scale; renderArt already moved the
+  root to `anchor.foot`). The message (好棒！ / 休息一下) is the screen's one `h2`,
+  placed over the message slot like the title's start label (`cqw` font, 32 of 360).
+  Win with a keepsake shows its card face (`role="img"`, the card's label; no
+  caption). 今天的音: one VS-A08 `sticker.frame` per symbol in
+  `endScreenModel(run).stickers` (`role="list"` labelled 今天的音; each
+  `role="listitem"` labelled by its symbol only; glyph and label are live SVG text);
+  no row when the list is empty. `fitGifts` picks the card size and sticker grid
+  (side by side or stacked) so up to 8 stickers fit with no overflow. Buttons:
+  再玩一次 (`data-action="play-again"`: a new seed, as 新遊戲, straight to the map)
+  and 回到標題. Both states are static; no HP, scores or praise lines.
+
+Layout: one screen, no page scroll. Landscape puts the end art beside the gifts
+and buttons; portrait stacks them. At 640×360 the end art is ~280 px wide with
+8 stickers at ~60 px in a 3-column grid beside a small keepsake card. At 390×844
+the art is ~300 px wide above the card and a 4×2 sticker grid. Narrow portrait
+reward stacks the three cards.
+
+Tests: `tests/unit/slice-run/vs09.test.ts` (models, G5, both endings, string cites);
+`tests/e2e/slice-vs09.spec.ts`: the full loop to the win ending through the UI
+(fights, three rewards with pick/skip/keyboard pick, rest, boss with 99 生命 set in
+`fightStart` only, keepsake, end, 再玩一次), the faint ending, reload resume at reward
+and rest (AC4), AC6 text on every screen, layout and the 48×44 rule on reward, rest,
+end-win (8 stickers) and end-faint at five sizes in light and dark, the campfire
+idle and its reduced-motion hold, and `SHOTS_DIR` screenshots
+(`<state>-<w>x<h>-<theme>.png`, states reward, rest, end-win, end-faint, restart).
+
+Gaps: no praise line naming the symbols (「你認得了 …」) and no collapsed adult
+count line (spec §1.1): their wording is Lead's and not written yet. No cheer
+pose for the hero (Lead: idle for the slice). The end screen cannot be resumed
+after a reload (`canContinue` is false at `end`; the title shows 開始爬塔). At
+640×360 with 8 stickers the 今天的音 label is small (~6 px); the symbol stays ~24 px.
 
 ## Normal fights and fork (VS-07)
 
@@ -219,7 +269,7 @@ normal enemies use the VS-A04 bat, rock and slime recipes on the VS-05/06 board.
 After the fork, `branchTaken` marks the chosen node 完成 and the other 沒走.
 VS-07 unit tests cover both paths, seeded replay through save/load and intent
 resolution; browser tests cover play, targeting, map state and board sizes in both
-themes. Reward and later screens remain VS-09 stubs; boss behavior is VS-08.
+themes. Reward, rest and end are VS-09; boss behavior is VS-08.
 
 ## Boss (VS-08)
 
@@ -250,7 +300,7 @@ in `battleModel.ts` (`enemyHpSnapshot`, `hurtEnemyIds`, `defeatedBoss`,
   set, the board stays up: the boss sits in `defeated`, no chips, the hand is disabled,
   and 結束回合 is replaced by 繼續 ▶ (`REUSED_VS06.continue`,
   `data-battle="continue"`, focused). That button calls `host.leftFight()` and
-  shows the reward screen (the VS-09 stub for now). The hold exists only in the UI.
+  shows the reward screen (VS-09). The hold exists only in the UI.
   A reload in `reward` shows the reward screen as before. Normal fights still go
   straight to reward.
 - **Summon.** The slime joins the row after the guard + summon step (its chip shows
@@ -270,7 +320,7 @@ resolution, helpers, save/load). `tests/e2e/slice-vs08.spec.ts` reaches the boss
 through `run.ts`/`save.ts` (the hero gets 99 生命 in `fightStart`) and plays the
 whole fight in the UI. It checks the opening, chip vs resolution every turn, the
 bigHit pose exactly while heavy 10 shows, the shield, phase 2, the summon, hurt and
-back, the defeated board and 繼續 ▶ → reward stub. It also checks layout and the
+back, the defeated board and 繼續 ▶ → the reward screen. It also checks layout and the
 48×44 rule for phase1 / shield / bighit / summon / hurt / defeated at five sizes in
 light and dark. The hurt state is frozen with `page.clock` while it is measured. The
 screenshot test (`SHOTS_DIR`) writes `<state>-<w>x<h>-<theme>.png` at 640×360 and
@@ -279,5 +329,5 @@ screenshot test (`SHOTS_DIR`) writes `<state>-<w>x<h>-<theme>.png` at 640×360 a
 Gaps: `data-phase` turns 2 one turn after the guard 8 phase-enter chip shows, because
 the engine sets `unit.phase` when that step resolves. There is no 下回合 next-intent
 preview and no hero attack/hurt animation. A downed enemy (a disabled button) is
-still faded by the shipped `button:disabled` style, as in VS-05. Reward, rest and end screens are VS-09.
+still faded by the shipped `button:disabled` style, as in VS-05.
 

@@ -1,0 +1,328 @@
+{
+  "id": "end.screen",
+  "version": 1,
+  "item": "VS-A08",
+  "part": "end-screen",
+  "title": "End screen · cheer / faint",
+  "viewBox": [
+    0,
+    0,
+    360,
+    440
+  ],
+  "faceOrigin": [
+    0,
+    0
+  ],
+  "slots": {
+    "hero": {
+      "box": [
+        70,
+        40,
+        260,
+        200
+      ],
+      "glyph": false,
+      "note": "Hero window, same box in both states. Do not redraw the hero. Place hero.rurik (VS-A03) by translating the root to the foot anchor (anchor.foot [100, 176] in the 260×210 viewBox) and scaling that viewBox uniformly into this box. Faint uses the lying-down `faint` pose (sleepy, not hurt, swirly gold stars). Cheer has no dedicated pose in VS-A03; the preview composites the idle pose; see the open question in RECIPE_NOTES."
+    },
+    "message": {
+      "box": [
+        52,
+        322,
+        256,
+        52
+      ],
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 32,
+      "fontSizeMin": 24,
+      "fontSizeMax": 40,
+      "fontWeight": 700,
+      "note": "Live message. Faint is filled with 「休息一下」. Cheer wording is Lead/Dev copy (this recipe does not choose it). Real text, never drawn, never pencilled."
+    }
+  },
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "wash",
+        "part": "endWash",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "spark0",
+        "part": "endSpark",
+        "at": [
+          108,
+          72
+        ],
+        "scale": 1.05,
+        "visible": true,
+        "pencil": false
+      },
+      {
+        "id": "spark1",
+        "part": "endSpark",
+        "at": [
+          228,
+          58
+        ],
+        "scale": 0.95,
+        "visible": true,
+        "pencil": false
+      },
+      {
+        "id": "spark2",
+        "part": "endSpark",
+        "at": [
+          92,
+          148
+        ],
+        "scale": 0.8,
+        "visible": true,
+        "pencil": false
+      },
+      {
+        "id": "spark3",
+        "part": "endSpark",
+        "at": [
+          250,
+          150
+        ],
+        "scale": 0.9,
+        "visible": true,
+        "pencil": false
+      },
+      {
+        "id": "spark4",
+        "part": "endSpark",
+        "at": [
+          174,
+          48
+        ],
+        "scale": 0.75,
+        "visible": true,
+        "pencil": false
+      },
+      {
+        "id": "spark5",
+        "part": "endSpark",
+        "at": [
+          268,
+          100
+        ],
+        "scale": 0.7,
+        "visible": true,
+        "pencil": false
+      },
+      {
+        "id": "spark6",
+        "part": "endSpark",
+        "at": [
+          84,
+          100
+        ],
+        "scale": 0.65,
+        "visible": true,
+        "pencil": false
+      },
+      {
+        "id": "star0",
+        "part": "endSleepyStar",
+        "at": [
+          48,
+          64
+        ],
+        "scale": 1.05,
+        "visible": false,
+        "pencil": false
+      },
+      {
+        "id": "star1",
+        "part": "endSleepyStar",
+        "at": [
+          138,
+          44
+        ],
+        "scale": 0.85,
+        "visible": false,
+        "pencil": false
+      },
+      {
+        "id": "star2",
+        "part": "endSleepyStar",
+        "at": [
+          210,
+          40
+        ],
+        "scale": 0.7,
+        "visible": false,
+        "pencil": false
+      },
+      {
+        "id": "star3",
+        "part": "endSleepyStar",
+        "at": [
+          286,
+          66
+        ],
+        "scale": 1.0,
+        "visible": false,
+        "pencil": false
+      },
+      {
+        "id": "star4",
+        "part": "endSleepyStar",
+        "at": [
+          322,
+          124
+        ],
+        "scale": 0.75,
+        "visible": false,
+        "pencil": false
+      },
+      {
+        "id": "star5",
+        "part": "endSleepyStar",
+        "at": [
+          40,
+          150
+        ],
+        "scale": 0.7,
+        "visible": false,
+        "pencil": false
+      },
+      {
+        "id": "star6",
+        "part": "endSleepyStar",
+        "at": [
+          304,
+          196
+        ],
+        "scale": 0.8,
+        "visible": false,
+        "pencil": false
+      },
+      {
+        "id": "star7",
+        "part": "endSleepyStar",
+        "at": [
+          248,
+          100
+        ],
+        "scale": 0.85,
+        "visible": false,
+        "pencil": false
+      },
+      {
+        "id": "crescent",
+        "part": "endCrescent",
+        "at": [
+          78,
+          92
+        ],
+        "visible": false,
+        "pencil": false
+      },
+      {
+        "id": "blanket",
+        "part": "endBlanket",
+        "at": [
+          150,
+          222
+        ],
+        "visible": false
+      },
+      {
+        "id": "messagePlate",
+        "part": "endMessagePlate",
+        "at": [
+          40,
+          312
+        ]
+      }
+    ]
+  },
+  "poses": {
+    "cheer": {},
+    "faint": {
+      "blanket": {
+        "visible": true
+      },
+      "crescent": {
+        "visible": true
+      },
+      "spark0": {
+        "visible": false
+      },
+      "spark1": {
+        "visible": false
+      },
+      "spark2": {
+        "visible": false
+      },
+      "spark3": {
+        "visible": false
+      },
+      "spark4": {
+        "visible": false
+      },
+      "spark5": {
+        "visible": false
+      },
+      "spark6": {
+        "visible": false
+      },
+      "star0": {
+        "visible": true
+      },
+      "star1": {
+        "visible": true
+      },
+      "star2": {
+        "visible": true
+      },
+      "star3": {
+        "visible": true
+      },
+      "star4": {
+        "visible": true
+      },
+      "star5": {
+        "visible": true
+      },
+      "star6": {
+        "visible": true
+      },
+      "star7": {
+        "visible": true
+      }
+    }
+  },
+  "states": {
+    "cheer": {
+      "pose": "cheer",
+      "loop": false,
+      "reducedMotion": {
+        "type": "static",
+        "pose": "cheer"
+      },
+      "note": "Boss beaten: gold sparks around the shared hero window and message plate. No pulse required."
+    },
+    "faint": {
+      "pose": "faint",
+      "loop": false,
+      "reducedMotion": {
+        "type": "static",
+        "pose": "faint"
+      },
+      "note": "Sleepy night-sky: blanket, crescent, small stars. Soft, cosy, not a loss or a punishment. Reduced motion is this same static pose."
+    }
+  },
+  "notes": "Two states, one layout. Colour is never the only signal: cheer = diagonal 4-point sparkles and no blanket; faint = scalloped quilt + crescent + upright 5-point stars. Wash is end.wash in both (soft lilac / plum night, not grey). No broken things, no skulls, no red. hero.accent is not used. The hero is a slot only."
+}

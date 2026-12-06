@@ -1,0 +1,53 @@
+{
+  "id": "end.layout",
+  "version": 1,
+  "viewBox": [
+    0,
+    0,
+    360,
+    440
+  ],
+  "faceOrigin": [
+    0,
+    0
+  ],
+  "display": {
+    "recommended": 360,
+    "half": 240,
+    "double": 560,
+    "unit": "css width px"
+  },
+  "slots": {
+    "hero": {
+      "box": [
+        70,
+        40,
+        260,
+        200
+      ],
+      "glyph": false,
+      "note": "Hero window, same box in both states. Do not redraw the hero. Place hero.rurik (VS-A03) by translating the root to the foot anchor (anchor.foot [100, 176] in the 260×210 viewBox) and scaling that viewBox uniformly into this box. Faint uses the lying-down `faint` pose (sleepy, not hurt, swirly gold stars). Cheer has no dedicated pose in VS-A03; the preview composites the idle pose; see the open question in RECIPE_NOTES."
+    },
+    "message": {
+      "box": [
+        52,
+        322,
+        256,
+        52
+      ],
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 32,
+      "fontSizeMin": 24,
+      "fontSizeMax": 40,
+      "fontWeight": 700,
+      "note": "Live message. Faint is filled with 「休息一下」. Cheer wording is Lead/Dev copy (this recipe does not choose it). Real text, never drawn, never pencilled."
+    }
+  },
+  "states": [
+    "cheer",
+    "faint"
+  ],
+  "notes": "Shared end-screen layout. Same slot boxes in cheer and faint. Light and dark share this layout."
+}

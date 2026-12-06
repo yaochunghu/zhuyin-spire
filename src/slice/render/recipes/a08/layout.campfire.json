@@ -1,0 +1,39 @@
+{
+  "id": "campfire.layout",
+  "version": 1,
+  "viewBox": [
+    0,
+    0,
+    320,
+    300
+  ],
+  "faceOrigin": [
+    0,
+    0
+  ],
+  "display": {
+    "recommended": 320,
+    "half": 200,
+    "double": 480,
+    "unit": "css width px"
+  },
+  "slots": {
+    "heal": {
+      "box": [
+        120,
+        32,
+        80,
+        32
+      ],
+      "glyph": true,
+      "role": "ink.onPrimary",
+      "align": "center",
+      "fontSize": 22,
+      "fontSizeMin": 18,
+      "fontSizeMax": 28,
+      "fontWeight": 700,
+      "note": "Live heal amount, filled by Dev (e.g. +16). Real text, never drawn, never pencilled. This recipe does not choose the number or the sign."
+    }
+  },
+  "notes": "Campfire layout. Slot boxes are in viewBox space. Light and dark share this layout."
+}
