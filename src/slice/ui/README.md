@@ -208,3 +208,12 @@ Reward and rest show a heading, one action and the read-only map:
 - reward: 回到地圖 calls `pickReward(run, 'skip')`.
 - rest: 休息 calls `rest(run)`.
 - end: win line or `FAINT_TEXT` (faint is the VS-09 ending), and 回到標題.
+
+## Normal fights and fork (VS-07)
+
+The map routes the opening pair to 蝠與黏液 or 石怪小隊, then to 史萊姆小隊. The
+normal enemies use the VS-A04 bat, rock and slime recipes on the VS-05/06 board.
+After the fork, `branchTaken` marks the chosen node 完成 and the other 沒走.
+VS-07 unit tests cover both paths, seeded replay through save/load and intent
+resolution; browser tests cover play, targeting, map state and board sizes in both
+themes. Reward and later screens remain VS-09 stubs; boss behavior is VS-08.
