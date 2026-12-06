@@ -271,12 +271,21 @@ export function endView(run: SliceRun): ScreenView {
     for (const symbol of model.stickers) list.append(sticker(symbol));
     gifts.append(list);
   }
+  // Praise (live text, both endings): names the stickers that follow it, or
+  // invites the child back when there are none. Not the heading.
+  const praise = h('p', 'slice-end-praise', model.praise);
+  praise.dataset.end = 'praise';
   const actions = h('div', 'slice-v9-actions');
   actions.append(button(REUSED_VS09.playAgain, 'play-again', true), button(STRINGS.toTitle, 'title'));
+  // The only numbers on the screen, folded away for the grown-up (native details).
+  const adult = h('details', 'slice-end-adult');
+  adult.dataset.end = 'adult';
+  adult.append(h('summary', undefined, model.adult.label), h('p', undefined, model.adult.text));
   // Faint (or a win with nothing to show): no empty gift box, the buttons sit by the art.
+  side.append(praise);
   if (gifts.childElementCount) side.append(gifts);
   else main.dataset.gifts = 'none';
-  side.append(actions);
+  side.append(actions, adult);
   main.append(stage, side);
 
   const sizer = new ResizeObserver(() => fitGifts(gifts));

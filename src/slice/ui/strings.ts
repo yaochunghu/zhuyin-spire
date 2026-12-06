@@ -37,7 +37,14 @@ export const REUSED_TITLE_LABELS = {
 } as const;
 
 /** VS-09 sticker frame label, specified by the slice and VS-A08 recipe. */
-export const NEW_VS09_STRINGS = { stickerLabel: '今天的音' } as const;
+// Lead, 2026-12-06 (PR #136 rulings), verbatim
+export const NEW_VS09_STRINGS = {
+  stickerLabel: '今天的音',
+  praisePrefix: '你認得了',
+  praiseNone: '下次再一起認注音',
+  adultLabel: '給大人看',
+  adultLine: (r: number, w: number, n: number) => `答對 ${r} 題，答錯 ${w} 題，認得 ${n} 個音`,
+} as const;
 
 /** VS-09 copy reused from the shipped screens. */
 export const REUSED_VS09 = {

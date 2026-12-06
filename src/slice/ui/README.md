@@ -222,8 +222,9 @@ shipped file:line (a unit test checks them).
   先不要; arrow keys move between cards. After the boss the same screen is the
   keepsake pick (`isKeepsakePick`); picking or skipping ends the run with the win.
 - **Rest** (`data-screen="rest"`): h2 休息, 生命, the VS-A08 `campfire` recipe with
-  the heal string (`+16` at 40 生命) as live SVG `<text data-glyph data-slot="heal">`
-  in the recipe's heal slot, and 休息一下，把心補回來 (`data-action="rest"`). The flame
+  the heal string as live SVG `<text data-glyph data-slot="heal">` in the recipe's
+  heal slot. `restHealText` shows what rest really restores: 40% of max 生命 capped
+  at the missing 生命 (of 40: `+16` at 10, `+5` at 35, `+0` at full), and 休息一下，把心補回來 (`data-action="rest"`). The flame
   breathes per `recipe.idle`; under reduced motion it is `still()`; the loop stops
   when the screen is left.
 - **End** (`data-screen="end"`, `data-ending="win|faint"`): the VS-A08 `end.screen`
@@ -233,34 +234,53 @@ shipped file:line (a unit test checks them).
   root to `anchor.foot`). The message (好棒！ / 休息一下) is the screen's one `h2`,
   placed over the message slot like the title's start label (`cqw` font, 32 of 360).
   Win with a keepsake shows its card face (`role="img"`, the card's label; no
-  caption). 今天的音: one VS-A08 `sticker.frame` per symbol in
-  `endScreenModel(run).stickers` (`role="list"` labelled 今天的音; each
-  `role="listitem"` labelled by its symbol only; glyph and label are live SVG text);
-  no row when the list is empty. `fitGifts` picks the card size and sticker grid
-  (side by side or stacked) so up to 8 stickers fit with no overflow. Buttons:
+  caption). Praise (`<p data-end="praise">`, both endings, same rule): live ink
+  text, not the heading, ≥ 16 px (20 px, 18 px on short landscape), directly
+  before the gifts box: 你認得了 followed by the sticker symbols, or 下次再一起認注音
+  when there are none (the line still shows). 今天的音: one VS-A08 `sticker.frame`
+  per symbol in `endScreenModel(run).stickers`, deduplicated and sorted in 注音
+  order (ㄅ ㄆ ㄇ … ㄏ), the same order as the praise (`role="list"` labelled
+  今天的音; each `role="listitem"` labelled by its symbol only; glyph and label are
+  live SVG text); no row when the list is empty. `fitGifts` picks the card size
+  and sticker grid (side by side or stacked) so up to 8 stickers fit with no
+  overflow; a ResizeObserver refits it when the adult line opens. Buttons:
   再玩一次 (`data-action="play-again"`: a new seed, as 新遊戲, straight to the map)
-  and 回到標題. Both states are static; no HP, scores or praise lines.
+  and 回到標題. Under them, the adult line: a native `<details data-end="adult">`,
+  closed by default, `<summary>` 給大人看 (the ≥ 48×44 hit target, keyboard
+  native), opening to one `--r-ink-soft` line 答對 r 題，答錯 w 題，認得 n 個音
+  (`endScreenModel(run).adult`: r and w summed from `run.history`, n = sticker
+  count). Those are the only numbers on the child's view besides the keepsake
+  card's printed cost. Both states are static; no HP.
 
-Layout: one screen, no page scroll. Landscape puts the end art beside the gifts
-and buttons; portrait stacks them. At 640×360 the end art is ~280 px wide with
-8 stickers at ~60 px in a 3-column grid beside a small keepsake card. At 390×844
-the art is ~300 px wide above the card and a 4×2 sticker grid. Narrow portrait
-reward stacks the three cards.
+Layout: one screen, no page scroll, also with the adult line open. Landscape
+puts the end art beside the praise, gifts, buttons and adult line; portrait
+stacks them. At 640×360 the end art is ~280 px wide; with 8 stickers the gifts
+box (~210 px tall, ~187 px with the adult line open) holds a ~104 px keepsake
+card beside a 4×2 grid of ~52 px stickers (width-bound, so the same open or
+closed). At 390×844 the art is ~300 px wide
+above the praise, the card and a 3-column sticker grid. Narrow portrait reward
+stacks the three cards.
 
 Tests: `tests/unit/slice-run/vs09.test.ts` (models, G5, both endings, string cites);
 `tests/e2e/slice-vs09.spec.ts`: the full loop to the win ending through the UI
 (fights, three rewards with pick/skip/keyboard pick, rest, boss with 99 生命 set in
-`fightStart` only, keepsake, end, 再玩一次), the faint ending, reload resume at reward
-and rest (AC4), AC6 text on every screen, layout and the 48×44 rule on reward, rest,
-end-win (8 stickers) and end-faint at five sizes in light and dark, the campfire
-idle and its reduced-motion hold, and `SHOTS_DIR` screenshots
-(`<state>-<w>x<h>-<theme>.png`, states reward, rest, end-win, end-faint, restart).
+`fightStart` only, keepsake, end with praise, 注音-ordered stickers and the adult
+counts from the saved run, 再玩一次), the faint ending after fight 1 was won in the
+UI (stickers, praise, counts) and with zero correct (下次再一起認注音, no row,
+0 counts), no digits outside 給大人看, the capped rest heal at full / 35 / 10 生命
+(and rest heals by exactly it), reload resume at reward and rest (AC4), AC6 text on
+every screen, layout (incl. praise ≥ 16 px on one line) and the 48×44 rule
+(buttons and the summary) on reward, rest (35 生命), end-win (8 stickers),
+end-faint (stickers) and end-zero, each end state closed and open, at five sizes
+in light and dark, the campfire idle and its reduced-motion hold, and `SHOTS_DIR`
+screenshots (`<state>-<w>x<h>-<theme>.png`, states reward, rest (35 生命, `+5`),
+end-win, end-win-adult (opened), end-faint, end-zero (opened), restart).
 
-Gaps: no praise line naming the symbols (「你認得了 …」) and no collapsed adult
-count line (spec §1.1): their wording is Lead's and not written yet. No cheer
+Gaps: no cheer
 pose for the hero (Lead: idle for the slice). The end screen cannot be resumed
 after a reload (`canContinue` is false at `end`; the title shows 開始爬塔). At
-640×360 with 8 stickers the 今天的音 label is small (~6 px); the symbol stays ~24 px.
+640×360 with 8 stickers the 今天的音 label is small (~5 px; ~6 px before the praise
+and adult lines took their ~80 px); the symbol stays ~21 px.
 
 ## Normal fights and fork (VS-07)
 

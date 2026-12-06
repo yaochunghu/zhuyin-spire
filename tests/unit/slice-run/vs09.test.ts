@@ -85,19 +85,32 @@ describe('AC2 run completes, both endings', () => {
 });
 
 describe('VS-09 end models', () => {
-  it('matches nominal rest healing and the actual clamp', () => {
+  it('shows the actual capped rest healing at full, near max, and low HP', () => {
     expect(restHealAmount(40)).toBe(16); expect(restHealAmount(1)).toBe(1);
-    for (const [hp, after] of [[30, 40], [10, 26]]) {
-      const s = run.createSliceRun(1); run.startRun(s); s.step = 3; run.chooseNode(s, 'rest'); s.hp = hp!;
-      expect(restHealText(s)).toBe('+16'); run.rest(s); expect(s.hp).toBe(after);
+    for (const [hp, shown] of [[40, 0], [35, 5], [10, 16]]) {
+      const s = run.createSliceRun(1); run.startRun(s); s.step = 3; run.chooseNode(s, 'rest'); s.maxHp = 40; s.hp = hp!;
+      expect(restHealText(s)).toBe(`+${shown}`); run.rest(s); expect(s.hp - hp!).toBe(shown);
     }
   });
-  it('maps endings, filters and deduplicates stickers, and hides faint keepsakes', () => {
+  it('sorts stickers and uses the same order in praise for both endings', () => {
     const s = run.createSliceRun(1); expect(() => endScreenModel(s)).toThrow();
-    s.phase = 'end'; s.ending = 'win'; s.keepsake = 'bo'; s.answeredSymbols = [glyph('mo'), '❓', glyph('bo'), glyph('mo')];
-    expect(endScreenModel(s)).toEqual({ ending: 'win', artPose: 'cheer', heroPose: 'idle', message: copy.REUSED_CHEER, stickers: [glyph('mo'), glyph('bo')], keepsake: 'bo' });
-    s.keepsake = null; expect(endScreenModel(s).keepsake).toBeNull();
-    s.keepsake = 'bo'; s.ending = 'faint'; expect(endScreenModel(s)).toMatchObject({ ending: 'faint', artPose: 'faint', heroPose: 'faint', message: run.FAINT_TEXT, keepsake: null });
+    s.phase = 'end'; s.ending = 'win'; s.keepsake = 'bo'; s.answeredSymbols = ['ㄏ', 'ㄅ', 'ㄌ', 'ㄆ', 'ㄅ', '❓'];
+    expect(endScreenModel(s)).toMatchObject({ ending: 'win', artPose: 'cheer', heroPose: 'idle', message: copy.REUSED_CHEER, stickers: ['ㄅ', 'ㄆ', 'ㄌ', 'ㄏ'], praise: '你認得了 ㄅ ㄆ ㄌ ㄏ', keepsake: 'bo' });
+    s.answeredSymbols = ['ㄏ', 'ㄎ', 'ㄍ', 'ㄌ', 'ㄊ', 'ㄇ', 'ㄆ', 'ㄅ'];
+    expect(endScreenModel(s).stickers).toEqual(['ㄅ', 'ㄆ', 'ㄇ', 'ㄊ', 'ㄌ', 'ㄍ', 'ㄎ', 'ㄏ']);
+    s.ending = 'faint'; expect(endScreenModel(s)).toMatchObject({ artPose: 'faint', heroPose: 'faint', message: run.FAINT_TEXT, praise: '你認得了 ㄅ ㄆ ㄇ ㄊ ㄌ ㄍ ㄎ ㄏ', keepsake: null });
+    s.answeredSymbols = []; expect(endScreenModel(s).praise).toBe('下次再一起認注音');
+    s.ending = 'win'; expect(endScreenModel(s).praise).toBe('下次再一起認注音');
+  });
+  it('counts real correct and wrong casts for the adult line', () => {
+    const s = run.createSliceRun(1); run.startRun(s); run.chooseNode(s, run.availableChoices(s)[0]!);
+    let card = s.combat!.hand.find(x => canPlay(s.combat!, x.uid))!;
+    let prompt = run.playCard(s, card.uid); expect(run.answerCast(s, prompt.answerTokens)).toBe(true);
+    card = s.combat!.hand.find(x => canPlay(s.combat!, x.uid))!;
+    prompt = run.playCard(s, card.uid); expect(run.answerCast(s, ['❓'])).toBe(false);
+    s.phase = 'end'; s.ending = 'faint';
+    const model = endScreenModel(s);
+    expect(model.adult).toEqual({ label: '給大人看', text: `答對 1 題，答錯 1 題，認得 ${model.stickers.length} 個音`, right: 1, wrong: 1, known: model.stickers.length });
   });
   it('returns ordered reward copies and recognizes only the boss reward', () => {
     const s = run.createSliceRun(1); expect(() => rewardChoices(s)).toThrow(); expect(isKeepsakePick(s)).toBe(false);
@@ -121,16 +134,18 @@ describe('AC6 child copy', () => {
   it('keeps slice strings and shipped slice content gentle and Traditional', () => {
     const encounters = SLICE_MAP.flat().filter(n => n.kind !== 'rest').map(n => sliceEncounter(n.id)!);
     const content = [
-      ...Object.values(copy.STRINGS), ...Object.values(copy.NEW_VS05_STRINGS), ...Object.values(copy.NEW_VS06_STRINGS), ...Object.values(copy.NEW_VS09_STRINGS),
+      ...Object.values(copy.STRINGS), ...Object.values(copy.NEW_VS05_STRINGS), ...Object.values(copy.NEW_VS06_STRINGS), ...Object.values(copy.NEW_VS09_STRINGS).filter((value): value is string => typeof value === 'string'),
       ...Object.values(copy.REUSED_TITLE_LABELS), ...Object.values(copy.REUSED_VS05), ...Object.values(copy.REUSED_VS06), ...Object.values(copy.REUSED_VS09), copy.REUSED_CHEER, run.FAINT_TEXT,
       restHealText(run.createSliceRun(1)), ...SLICE_CARD_POOL.flatMap(id => [getCard(id).name, getCard(id).description]),
       ...encounters.flatMap(e => [e.name, ...e.enemyIds.map(id => ENEMIES[id]!.name)]),
     ];
     const s = run.createSliceRun(1); s.phase = 'end';
-    for (const ending of ['win', 'faint'] as const) { s.ending = ending; content.push(endScreenModel(s).message); }
+    for (const ending of ['win', 'faint'] as const) { s.ending = ending; const model = endScreenModel(s); content.push(model.message, model.praise, model.adult.label, model.adult.text); }
+    s.answeredSymbols = ['ㄏ', 'ㄅ']; content.push(endScreenModel(s).praise, copy.NEW_VS09_STRINGS.adultLine(2, 1, 2));
     const forbidden = /[%％]|run over|死|失敗|等第|分數|成績|名次|第一名|你好棒|[A-Za-z\u00c0-\u024f]|[们这个来时说么对开关东车学战斗处声体点胜败场级选择张让还没画]/i;
     for (const value of content) expect(value, value).not.toMatch(forbidden);
-    expect(copy.NEW_VS09_STRINGS).toEqual({ stickerLabel: '今天的音' });
+    expect(copy.NEW_VS09_STRINGS).toMatchObject({ stickerLabel: '今天的音', praisePrefix: '你認得了', praiseNone: '下次再一起認注音', adultLabel: '給大人看' });
+    expect(copy.NEW_VS09_STRINGS.adultLine(2, 1, 2)).toBe('答對 2 題，答錯 1 題，認得 2 個音');
   });
 });
 

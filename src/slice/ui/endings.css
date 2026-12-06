@@ -56,6 +56,21 @@
 
 .slice-v9-end[data-gifts="none"] .slice-end-side { justify-content: center; }
 
+/* Praise: one line of ink just above the stickers; never smaller than 16 px. */
+.slice-end-praise {
+  flex: none; margin: 0; text-align: center; color: var(--r-ink);
+  font-size: 1.25rem; font-weight: 700; line-height: 1.3;
+}
+/* Adult line: quiet, under the buttons; the summary is the 48×44 hit target. */
+.slice-end-adult { flex: none; align-self: center; text-align: center; color: var(--r-ink-soft); font-size: 1rem; }
+.slice-end-adult summary {
+  display: list-item; list-style-position: inside; min-width: 3rem; min-height: 2.75rem; line-height: 2.75rem;
+  width: fit-content; margin: 0 auto; padding: 0 .75rem; box-sizing: border-box; white-space: nowrap;
+  border: 1px dashed var(--r-line-faint); border-radius: .75rem; cursor: pointer;
+}
+.slice-end-adult summary:focus-visible { outline: 3px solid var(--r-focus-ring); outline-offset: 3px; box-shadow: 0 0 0 3px var(--r-focus-inner); }
+.slice-end-adult p { margin: .25rem 0 0; }
+
 /* Portrait: art on top, then gifts and the buttons. */
 @media (orientation: portrait) {
   .slice-shell.slice-v9-end { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); padding: .75rem; }
@@ -71,6 +86,9 @@
   .slice-v9 .slice-hp { font-size: 1rem; }
   .slice-v9-reward { --card-h: clamp(120px, min(100dvh - 8.5rem, (100vw - 4rem) / 3 / 177 * 238), 260px); }
   .slice-shell.slice-v9-end { padding: .5rem .75rem; gap: .5rem 1rem; }
+  .slice-end-side { gap: .375rem; }
+  .slice-end-praise { font-size: 1.125rem; line-height: 1.2; }
+  .slice-end-adult p { margin-top: .125rem; }
 }
 
 /* Narrow portrait: the three offered cards stack, each still a full face. */
