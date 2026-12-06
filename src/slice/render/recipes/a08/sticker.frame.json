@@ -1,0 +1,83 @@
+{
+  "id": "sticker.frame",
+  "version": 1,
+  "item": "VS-A08",
+  "part": "sticker-frame",
+  "title": "Sticker frame · 今天的音",
+  "viewBox": [
+    0,
+    0,
+    160,
+    204
+  ],
+  "faceOrigin": [
+    0,
+    0
+  ],
+  "slots": {
+    "glyph": {
+      "box": [
+        20,
+        28,
+        100,
+        100
+      ],
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 64,
+      "fontSizeMin": 48,
+      "fontSizeMax": 72,
+      "fontWeight": 700,
+      "note": "Live 注音 symbol the child met today (one character). Real text, never drawn as art, never pencilled. Uses ink (not ink.onPrimary: dark ink.onPrimary on sticker.fill is 1.79:1)."
+    },
+    "label": {
+      "box": [
+        12,
+        136,
+        116,
+        32
+      ],
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 15,
+      "fontSizeMin": 13,
+      "fontSizeMax": 18,
+      "fontWeight": 700,
+      "note": "Live label, filled by Dev with 今天的音. Real text, never drawn, never pencilled. Uses ink (dark ink.soft on sticker.fill is 6.90:1)."
+    }
+  },
+  "root": {
+    "id": "root",
+    "part": "group",
+    "children": [
+      {
+        "id": "plate",
+        "part": "stickerPlate",
+        "at": [
+          10,
+          12
+        ]
+      },
+      {
+        "id": "tape",
+        "part": "stickerTape",
+        "at": [
+          80,
+          12
+        ]
+      },
+      {
+        "id": "spark",
+        "part": "stickerSpark",
+        "at": [
+          132,
+          28
+        ],
+        "pencil": false
+      }
+    ]
+  },
+  "notes": "One 今天的音 sticker. It says look what you learned today. The symbol and the caption are live text in slots. No 注音 is drawn as art. Tape + brass edge + sparkle make it read as a sticker even in greyscale."
+}

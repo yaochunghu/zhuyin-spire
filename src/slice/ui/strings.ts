@@ -17,10 +17,6 @@ export const STRINGS = {
   hp: '生命',
   pickPrompt: '選一個地方出發',
   stateSkipped: '沒走',
-  // STUB (VS-05/VS-09), removed when the real screen lands
-  stubRest: '休息的畫面還沒做好',
-  // STUB (VS-05/VS-09), removed when the real screen lands
-  stubReward: '獎勵的畫面還沒做好',
 } as const;
 
 /**
@@ -38,6 +34,28 @@ export const REUSED_TITLE_LABELS = {
   start: '開始爬塔',
   continue: '繼續爬塔',
   restart: '新遊戲',
+} as const;
+
+/** VS-09 sticker frame label, specified by the slice and VS-A08 recipe. */
+// Lead, 2026-12-06 (PR #136 rulings), verbatim
+export const NEW_VS09_STRINGS = {
+  stickerLabel: '今天的音',
+  praisePrefix: '你認得了',
+  praiseNone: '下次再一起認注音',
+  adultLabel: '給大人看',
+  adultLine: (r: number, w: number, n: number) => `答對 ${r} 題，答錯 ${w} 題，認得 ${n} 個音`,
+} as const;
+
+/** VS-09 copy reused from the shipped screens. */
+export const REUSED_VS09 = {
+  // src/ui/screens.ts:669 (reward title)
+  pick: '🎉 選一張',
+  // src/ui/screens.ts:776 (reward skip button)
+  skip: '先不要',
+  // src/ui/screens.ts:321 (rest heal button)
+  restHeal: '休息一下，把心補回來',
+  // src/ui/screens.ts:840 (end screen button aria-label)
+  playAgain: '再玩一次',
 } as const;
 
 /* VS-06 sits above VS-05: the VS-05 test reads its cites from REUSED_VS05 to the end of the file. */

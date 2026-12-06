@@ -1,9 +1,10 @@
-import { FAINT_TEXT, availableChoices, chooseNode, createSliceRun, pickReward, rest, startRun, type SliceRun } from '../run/run';
+import { availableChoices, chooseNode, createSliceRun, pickReward, rest, startRun, type SliceRun } from '../run/run';
 import { loadSliceRun, saveSliceRun } from '../run/save';
 import { canContinue, deriveMapNodes, KIND_WORD, nodeLabel, STATE_WORD, type MapNodeView } from './nodeState';
 import { createBattleScreen } from './battle';
+import { button, endView, fitEnd, restView, rewardView, type ScreenView } from './endings';
 import { renderNodeIcon, titleStartBox } from './slots';
-import { REUSED_CHEER, REUSED_TITLE_LABELS, STRINGS } from './strings';
+import { REUSED_TITLE_LABELS, STRINGS } from './strings';
 import './ui.css';
 
 const ns = 'http://www.w3.org/2000/svg';
@@ -20,17 +21,8 @@ const SETTINGS_HTML = `<div class="slice-settings">
     </fieldset>
   </div>`;
 
-function button(label: string, action: string, primary = false): HTMLButtonElement {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = primary ? 'slice-btn slice-btn-primary' : 'slice-btn';
-  b.dataset.action = action;
-  b.textContent = label;
-  return b;
-}
-
 /**
- * Title and map screens for the slice. The run is the VS-03 SliceRun and is the
+ * Title, map and the VS-09 reward / rest / end screens for the slice. The run is the VS-03 SliceRun and is the
  * only thing the map reads; every persisted change goes through saveSliceRun.
  */
 export function createSliceScreens(app: HTMLElement, opts: {
@@ -45,6 +37,7 @@ export function createSliceScreens(app: HTMLElement, opts: {
   let screen: 'title' | 'run' = 'title';
   let links: ResizeObserver | null = null;
   let battle: ReturnType<typeof createBattleScreen> | null = null;
+  let view: ScreenView | null = null;
 
   function show(next: 'title' | 'run', focus = true): void {
     screen = next;
@@ -52,9 +45,12 @@ export function createSliceScreens(app: HTMLElement, opts: {
     links = null;
     battle?.destroy();
     battle = null;
+    view?.destroy();
+    view = null;
     if (screen === 'title') renderTitle();
     else if (run?.phase === 'fight') renderBattle();
-    else renderRun();
+    else if (run?.phase === 'map') renderRun();
+    else renderEnding(run!);
     if (focus) app.querySelector<HTMLElement>('[data-screen-heading]')?.focus();
   }
 
@@ -105,6 +101,14 @@ export function createSliceScreens(app: HTMLElement, opts: {
     opts.syncSettings();
   }
 
+  /** VS-09: reward, rest and end (endings.ts); the buttons are handled below. */
+  function renderEnding(s: SliceRun): void {
+    const reducedMotion = () => opts.reducedMotion?.() ?? false;
+    view = s.phase === 'reward' ? rewardView(s) : s.phase === 'rest' ? restView(s, reducedMotion) : endView(s);
+    app.replaceChildren(view.el);
+    fitEnd(view.el);
+  }
+
   function renderRun(): void {
     const s = run!;
     const main = document.createElement('main');
@@ -125,24 +129,7 @@ export function createSliceScreens(app: HTMLElement, opts: {
     hp.append(hpWord, ' ', hpValue);
     const actions = document.createElement('div');
     actions.className = 'slice-bar-actions';
-
-    // Fights are the VS-05 board (renderBattle). Rewards and rest are VS-09; until
-    // they land, each shows a stub heading and one action above a read-only map.
-    switch (s.phase) {
-      case 'map':
-        heading.textContent = STRINGS.pickPrompt;
-        break;
-      case 'reward':
-        heading.textContent = STRINGS.stubReward;
-        actions.append(button(STRINGS.toMap, 'skip-reward', true));
-        break;
-      case 'rest':
-        heading.textContent = STRINGS.stubRest;
-        actions.append(button(STRINGS.kindRest, 'rest', true));
-        break;
-      default:
-        heading.textContent = s.ending === 'win' ? REUSED_CHEER : FAINT_TEXT;
-    }
+    heading.textContent = STRINGS.pickPrompt;
     actions.append(button(STRINGS.toTitle, 'title'));
     bar.append(heading, hp, actions);
 
@@ -221,6 +208,14 @@ export function createSliceScreens(app: HTMLElement, opts: {
   app.addEventListener('click', (event) => {
     const target = (event.target as Element).closest<HTMLButtonElement>('button');
     if (!target || !app.contains(target)) return;
+    const reward = target.dataset.reward;
+    if (reward) {
+      if (!run || !availableChoices(run).includes(reward)) return;
+      pickReward(run, reward);
+      persist();
+      show('run');
+      return;
+    }
     const node = target.dataset.node;
     if (node) {
       if (!run || target.getAttribute('aria-disabled') === 'true' || !availableChoices(run).includes(node)) return;
@@ -240,21 +235,16 @@ export function createSliceScreens(app: HTMLElement, opts: {
       case 'title':
         show('title');
         break;
-      case 'skip-reward':
-        // STUB (VS-05): the real reward screen offers run.rewards; skipping is a VS-03 move.
-        if (run?.phase === 'reward') {
-          pickReward(run, 'skip');
-          persist();
-        }
-        show('run');
-        break;
       case 'rest':
-        // STUB (VS-09): the real rest screen will call the same VS-03 rest().
         if (run?.phase === 'rest') {
           rest(run);
           persist();
         }
         show('run');
+        break;
+      case 'play-again':
+        // As the title's 新遊戲: a fresh run with a new seed, straight to the map.
+        begin(true);
         break;
     }
   });
@@ -275,8 +265,8 @@ export function createSliceScreens(app: HTMLElement, opts: {
   return {
     showTitle: (focus = false) => show('title', focus),
     get run() { return run; },
-    /** Reduced motion changed: freeze or restart the battle idle loops. */
-    refreshMotion: () => battle?.refreshMotion(),
+    /** Reduced motion changed: freeze or restart the battle and campfire idle loops. */
+    refreshMotion: () => { battle?.refreshMotion(); view?.refreshMotion(); },
   };
 }
 

@@ -284,7 +284,8 @@ async function bossFight(page: Page, at: At) {
   await visit('defeated');
   await expect(cont).toBeFocused();
   await cont.click();
-  await expect(page.locator('h2')).toHaveText('獎勵的畫面還沒做好');
+  await expect(page.locator('h2')).toHaveText('🎉 選一張');
+  await expect(page.locator('.slice-reward-card[data-reward]')).toHaveCount(3); await expect(page.locator('[data-reward="skip"]')).toHaveText('先不要');
 
   expect(facts).toMatchObject({ shield: true, crossed: true, enter: true, phase2: true, heavy: true, summoned: true, hurtFromBigHit: true });
   expect(facts.hurt).toBeGreaterThan(3);
@@ -314,7 +315,7 @@ for (const theme of ['light', 'dark'] as const) {
   });
 }
 
-test('a reload in reward phase shows the reward stub (the defeated hold is UI only)', async ({ page }) => {
+test('a reload in reward phase shows the reward screen (the defeated hold is UI only)', async ({ page }) => {
   await openBoss(page, 'light');
   await page.evaluate(async () => {
     const r = await import(/* @vite-ignore */ '/src/slice/run/run.ts'); const save = await import(/* @vite-ignore */ '/src/slice/run/save.ts');
@@ -327,7 +328,8 @@ test('a reload in reward phase shows the reward stub (the defeated hold is UI on
   });
   await page.reload();
   await page.locator('#slice-root').getByRole('button', { name: '繼續爬塔' }).click();
-  await expect(page.locator('h2')).toHaveText('獎勵的畫面還沒做好');
+  await expect(page.locator('h2')).toHaveText('🎉 選一張');
+  await expect(page.locator('.slice-reward-card[data-reward]')).toHaveCount(3); await expect(page.locator('[data-reward="skip"]')).toHaveText('先不要');
   await expect(page.locator('[data-battle="continue"]')).toHaveCount(0);
 });
 

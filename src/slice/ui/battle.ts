@@ -15,17 +15,16 @@ import { endTurn, playCard, type SliceRun } from '../run/run';
 import { sliceEncounter } from '../run/map';
 import { renderArt, type ArtFigure, type ArtRecipe } from '../render/artTree';
 import { createIntentChip } from '../render/chips';
-import { col } from '../render/theme';
 import {
-  bossPhase, cardFace, chipsForEnemy, defeatedBoss, enemyHpSnapshot, enemyName, enemyPose, figureBox, FRAME_LAYOUT,
-  FRAME_RECIPES, HERO_RECIPE, hurtEnemyIds, MONSTER_RECIPES, monsterRecipeId, PACKS, type CardFace,
+  bossPhase, cardFace, chipsForEnemy, defeatedBoss, enemyHpSnapshot, enemyName, enemyPose, figureBox,
+  HERO_RECIPE, hurtEnemyIds, MONSTER_RECIPES, monsterRecipeId, PACKS,
 } from './battleModel';
+import { cardSvg } from './cardArt';
 import { fxFrame, lerpXf, poseTransforms, xfString, type FxKeyframe, type NodeXf } from './castModel';
 import { createCastPanel } from './castPanel';
 import { NEW_VS05_STRINGS, REUSED_VS05, REUSED_VS06, STRINGS } from './strings';
 import './battle.css';
 
-const ns = 'http://www.w3.org/2000/svg';
 /** Hero box is narrower than its body is tall; monsters are squat or winged. */
 const HERO_BOX_W = 0.8;
 const MONSTER_BOX_W = 1.3;
@@ -78,63 +77,6 @@ function figureEl(recipe: ArtRecipe, figure: ArtFigure, boxW: number): HTMLEleme
   figure.svg.classList.add('slice-fig-art');
   wrap.append(figure.svg);
   return wrap;
-}
-
-/** VS-A02 frame with live text in its slots (face space + faceOrigin). */
-function cardSvg(face: CardFace): SVGSVGElement {
-  const art = renderArt(FRAME_RECIPES[face.frame], PACKS.frames);
-  const svg = art.svg;
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('focusable', 'false');
-  svg.classList.add('slice-card-art');
-  const [ox, oy] = FRAME_LAYOUT.faceOrigin;
-  const text = (slot: keyof typeof FRAME_LAYOUT.slots, lines: string[], fontSize?: number, dx = 0): void => {
-    const s = FRAME_LAYOUT.slots[slot];
-    const [x, y, w, hgt] = s.box;
-    const size = fontSize ?? s.fontSize ?? 12;
-    const t = document.createElementNS(ns, 'text');
-    t.setAttribute('x', String(ox + x + dx + (w - dx) / 2));
-    t.setAttribute('text-anchor', 'middle');
-    t.setAttribute('dominant-baseline', 'central');
-    t.setAttribute('font-size', String(size));
-    t.setAttribute('font-weight', String(s.fontWeight ?? 700));
-    t.setAttribute('fill', col(s.role ?? 'ink'));
-    t.setAttribute('data-glyph', '');
-    t.dataset.slot = slot;
-    const top = oy + y + hgt / 2 - ((lines.length - 1) * size * 1.15) / 2;
-    lines.forEach((line, i) => {
-      const span = document.createElementNS(ns, 'tspan');
-      span.setAttribute('x', String(ox + x + dx + (w - dx) / 2));
-      span.setAttribute('y', String(top + i * size * 1.15));
-      span.textContent = line;
-      t.append(span);
-    });
-    svg.append(t);
-  };
-  text('cost', [face.cost]);
-  text('typeLabel', [face.typeLabel]);
-  // 輕聲 first (Taiwan textbook order): the dot sits in the reserved dotPad.
-  const glyph = FRAME_LAYOUT.slots.glyph;
-  if (face.glyph.startsWith('˙')) {
-    text('glyph', [face.glyph.slice(1)], undefined, glyph.dotPad ?? 16);
-    const dot = document.createElementNS(ns, 'text');
-    dot.setAttribute('x', String(ox + glyph.box[0] + (glyph.dotPad ?? 16) / 2));
-    dot.setAttribute('y', String(oy + glyph.box[1] + glyph.box[3] / 2));
-    dot.setAttribute('text-anchor', 'middle');
-    dot.setAttribute('dominant-baseline', 'central');
-    dot.setAttribute('font-size', String(glyph.fontSize ?? 42));
-    dot.setAttribute('fill', col('ink'));
-    dot.setAttribute('data-glyph', '');
-    dot.textContent = '˙';
-    svg.append(dot);
-  } else {
-    text('glyph', [face.glyph]);
-  }
-  const effect = FRAME_LAYOUT.slots.effect;
-  const longest = Math.max(...face.effect.map((l) => l.length), 1);
-  const size = Math.min(effect.fontSize ?? 12, Math.floor((effect.box[2] / longest) * 10) / 10);
-  text('effect', face.effect, size);
-  return svg;
 }
 
 export function createBattleScreen(container: HTMLElement, host: BattleHost) {

@@ -75,7 +75,8 @@ async function play(page: Page) {
       if (await attack.count()) await attack.click(); else await page.locator('[data-battle="end-turn"]').click();
     }
   }
-  await expect(page.locator('h2')).toHaveText('獎勵的畫面還沒做好');
+  await expect(page.locator('h2')).toHaveText('🎉 選一張');
+  await expect(page.locator('.slice-reward-card[data-reward]')).toHaveCount(3); await expect(page.locator('[data-reward="skip"]')).toHaveText('先不要');
 }
 for (const pack of Object.keys(packs) as (keyof typeof packs)[]) {
   test(`${pack} plays from map to reward, targets and fork state`, async ({page}) => {
@@ -95,7 +96,7 @@ for (const pack of Object.keys(packs) as (keyof typeof packs)[]) {
     for (const token of tokens) await page.locator(`.slice-cast-token[data-token="${token}"]:not(:disabled)`).first().click();
     await page.locator('[data-battle="submit"]').click(); await expect(page.locator('[data-battle="cast"]')).toHaveCount(0);
     await expect(enemies.last().locator('[data-enemy-hp]')).not.toHaveText(hp!);
-    await play(page); await page.getByRole('button',{name:'回到地圖'}).click();
+    await play(page); await page.getByRole('button',{name:'先不要'}).click();
     if (pack !== 'slimeTriple') {
       await expect(page.locator(`[data-node="${pack}"] .slice-node-state`)).toHaveText('完成');
       await expect(page.locator(`[data-node="${pack === 'tankFodder' ? 'swarmFodder' : 'tankFodder'}"] .slice-node-state`)).toHaveText('沒走');

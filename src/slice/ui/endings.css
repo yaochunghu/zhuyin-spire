@@ -1,0 +1,98 @@
+/* VS-09 reward, rest and end. Colours come only from --r-* roles. One screen, no
+   page scroll: each layout fits 640x360 up to 1280x720 and 390x844. */
+.slice-shell.slice-v9 {
+  max-width: 72rem; height: 100dvh; padding: .75rem 1rem;
+  display: flex; flex-direction: column; gap: .75rem; overflow: hidden;
+}
+.slice-shell.slice-v9 p { margin: 0; }
+.slice-v9 svg text { font-family: inherit; }
+.slice-v9-actions { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+.slice-v9-actions .slice-btn { min-width: 3rem; min-height: 3rem; }
+
+/* Reward: three cards in a row (a column on narrow portrait), skip below. */
+.slice-v9-reward {
+  --card-h: clamp(120px, min(100dvh - 10.5rem, (100vw - 4rem) / 3 / 177 * 238), 260px);
+}
+.slice-reward-cards {
+  flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 1rem;
+}
+.slice-reward-card {
+  flex: none; height: var(--card-h); width: calc(var(--card-h) * 177 / 238);
+  padding: 0; margin: 0; border: 0; border-radius: .75rem; background: transparent; cursor: pointer;
+}
+.slice-reward-card .slice-card-art, .slice-keepsake .slice-card-art { display: block; width: 100%; height: 100%; }
+
+/* Rest: the campfire fills the free space (its viewBox scales to fit). */
+.slice-v9-stage { flex: 1 1 0; min-height: 0; display: flex; justify-content: center; }
+.slice-campfire { display: block; width: 100%; max-width: 480px; height: 100%; }
+
+/* End: art (with the live message over its plate) beside or above the gifts. */
+.slice-shell.slice-v9-end {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-items: stretch; justify-content: center;
+  gap: .75rem 1.5rem; padding: .5rem 1rem;
+}
+.slice-end-art {
+  position: relative; container-type: inline-size; align-self: center;
+  aspect-ratio: 360 / 440; height: min(100dvh - 1rem, 48vw * 440 / 360, 600px);
+}
+.slice-end-screen { display: block; width: 100%; height: 100%; }
+.slice-end-message {
+  position: absolute; margin: 0; display: flex; align-items: center; justify-content: center;
+  font-size: var(--slice-end-font); font-weight: 700; line-height: 1; white-space: nowrap; color: var(--r-ink);
+}
+.slice-end-side { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: .75rem; }
+.slice-end-gifts {
+  flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.slice-end-gifts[data-dir="column"] { flex-direction: column; }
+.slice-keepsake { flex: none; height: var(--keep-h, 160px); width: calc(var(--keep-h, 160px) * 177 / 238); }
+.slice-stickers {
+  list-style: none; margin: 0; padding: 0; flex: none;
+  display: grid; grid-template-columns: repeat(var(--sticker-cols, 4), var(--sticker-w, 80px)); gap: 8px;
+  justify-content: center;
+}
+.slice-sticker { width: var(--sticker-w, 80px); aspect-ratio: 160 / 204; }
+.slice-sticker-art { display: block; width: 100%; height: 100%; }
+
+.slice-v9-end[data-gifts="none"] .slice-end-side { justify-content: center; }
+
+/* Praise: one line of ink just above the stickers; never smaller than 16 px. */
+.slice-end-praise {
+  flex: none; margin: 0; text-align: center; color: var(--r-ink);
+  font-size: 1.25rem; font-weight: 700; line-height: 1.3;
+}
+/* Adult line: quiet, under the buttons; the summary is the 48×44 hit target. */
+.slice-end-adult { flex: none; align-self: center; text-align: center; color: var(--r-ink-soft); font-size: 1rem; }
+.slice-end-adult summary {
+  display: list-item; list-style-position: inside; min-width: 3rem; min-height: 2.75rem; line-height: 2.75rem;
+  width: fit-content; margin: 0 auto; padding: 0 .75rem; box-sizing: border-box; white-space: nowrap;
+  border: 1px dashed var(--r-line-faint); border-radius: .75rem; cursor: pointer;
+}
+.slice-end-adult summary:focus-visible { outline: 3px solid var(--r-focus-ring); outline-offset: 3px; box-shadow: 0 0 0 3px var(--r-focus-inner); }
+.slice-end-adult p { margin: .25rem 0 0; }
+
+/* Portrait: art on top, then gifts and the buttons. */
+@media (orientation: portrait) {
+  .slice-shell.slice-v9-end { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); padding: .75rem; }
+  .slice-end-art { justify-self: center; height: min(44dvh, (100vw - 1.5rem) * 440 / 360, 560px); }
+  .slice-shell.slice-v9-end[data-gifts="none"] { grid-template-rows: auto auto; align-content: center; }
+  .slice-v9-end[data-gifts="none"] .slice-end-art { height: min(100dvh - 7rem, (100vw - 1.5rem) * 440 / 360, 560px); }
+}
+
+/* Short landscape phones. */
+@media (max-height: 500px) {
+  .slice-shell.slice-v9 { padding: .5rem .75rem; gap: .5rem; }
+  .slice-v9 .slice-bar h2 { font-size: 1.0625rem; }
+  .slice-v9 .slice-hp { font-size: 1rem; }
+  .slice-v9-reward { --card-h: clamp(120px, min(100dvh - 8.5rem, (100vw - 4rem) / 3 / 177 * 238), 260px); }
+  .slice-shell.slice-v9-end { padding: .5rem .75rem; gap: .5rem 1rem; }
+  .slice-end-side { gap: .375rem; }
+  .slice-end-praise { font-size: 1.125rem; line-height: 1.2; }
+  .slice-end-adult p { margin-top: .125rem; }
+}
+
+/* Narrow portrait: the three offered cards stack, each still a full face. */
+@media (orientation: portrait) and (max-width: 640px) {
+  .slice-v9-reward { --card-h: clamp(120px, (100dvh - 12rem) / 3, 240px); }
+  .slice-reward-cards { flex-direction: column; gap: .5rem; }
+}

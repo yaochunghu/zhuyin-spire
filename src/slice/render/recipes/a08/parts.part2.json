@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "item": "VS-A08",
+  "part": "part-2",
+  "note": "Campfire, end-screen and sticker-frame parts. Separate from the signed-off title-mark parts.json. Colours are VS-A01 role names. No 注音 or words are drawn.",
+  "parts": {
+    "group": {
+      "id": "group",
+      "glyph": false,
+      "primitives": [],
+      "note": "Layout only; draws nothing."
+    },
+    "campHill": {
+      "id": "campHill",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "ellipse",
+          "cx": 0,
+          "cy": 10,
+          "rx": 110,
+          "ry": 22,
+          "fill": "act.garden"
+        }
+      ],
+      "note": "Garden hill under the fire. Same Act I ground as the rest-node and the title crest. No stroke (dark line on act.garden is 1.64:1)."
+    },
+    "campStones": {
+      "id": "campStones",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "ellipse",
+          "cx": -28,
+          "cy": 10,
+          "rx": 16,
+          "ry": 10,
+          "fill": "panel.raised",
+          "stroke": "line",
+          "w": 1.5
+        },
+        {
+          "op": "ellipse",
+          "cx": -8,
+          "cy": 16,
+          "rx": 14,
+          "ry": 9,
+          "fill": "panel.raised",
+          "stroke": "line",
+          "w": 1.5
+        },
+        {
+          "op": "ellipse",
+          "cx": 14,
+          "cy": 15,
+          "rx": 15,
+          "ry": 10,
+          "fill": "panel.raised",
+          "stroke": "line",
+          "w": 1.5
+        },
+        {
+          "op": "ellipse",
+          "cx": 32,
+          "cy": 8,
+          "rx": 13,
+          "ry": 9,
+          "fill": "panel.raised",
+          "stroke": "line",
+          "w": 1.5
+        },
+        {
+          "op": "ellipse",
+          "cx": -34,
+          "cy": -2,
+          "rx": 11,
+          "ry": 8,
+          "fill": "panel.raised",
+          "stroke": "line",
+          "w": 1.5
+        },
+        {
+          "op": "ellipse",
+          "cx": 36,
+          "cy": -4,
+          "rx": 12,
+          "ry": 8,
+          "fill": "panel.raised",
+          "stroke": "line",
+          "w": 1.5
+        },
+        {
+          "op": "ellipse",
+          "cx": 0,
+          "cy": 18,
+          "rx": 13,
+          "ry": 8,
+          "fill": "panel.raised",
+          "stroke": "line",
+          "w": 1.5
+        }
+      ],
+      "note": "Rounded river-stone ring. Cream stone, line outline. Not burnt or jagged."
+    },
+    "campLogs": {
+      "id": "campLogs",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M -15 -7 H 15 A 7 7 0 0 1 22 0 V 0 A 7 7 0 0 1 15 7 H -15 A 7 7 0 0 1 -22 0 V 0 A 7 7 0 0 1 -15 -7 Z",
+          "fill": "sticker.fill",
+          "stroke": "line",
+          "w": 1.6
+        }
+      ],
+      "note": "One rounded log. Recipe nodes rotate a pair into a shallow V. Warm wood-tint, not charcoal."
+    },
+    "campFlame": {
+      "id": "campFlame",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M -9 -44 C 0 -20.6 0 2 -9 4 C -18 2 -18 -20.6 -9 -44 Z",
+          "fill": "button.primary.face",
+          "stroke": "ink.onPrimary",
+          "w": 1.4
+        },
+        {
+          "op": "path",
+          "d": "M 9 -40 C 17 -18.6 17 2 9 4 C 1 2 1 -18.6 9 -40 Z",
+          "fill": "button.primary.face",
+          "stroke": "ink.onPrimary",
+          "w": 1.4
+        },
+        {
+          "op": "path",
+          "d": "M 0 -54 C 11 -24.6 11 4 0 6 C -11 4 -11 -24.6 0 -54 Z",
+          "fill": "button.primary.face",
+          "stroke": "ink.onPrimary",
+          "w": 1.5
+        }
+      ],
+      "note": "Three soft gold flame tongues with ink.onPrimary outlines. Warm, not scary, never red."
+    },
+    "campGlow": {
+      "id": "campGlow",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "ellipse",
+          "cx": 0,
+          "cy": -14,
+          "rx": 40,
+          "ry": 34,
+          "fill": "fx.glow",
+          "alpha": 0.28
+        }
+      ],
+      "note": "Soft fire glow, tucked behind the flames. Decorative. fx.glow on ground/panel clears 3:1 at full opacity."
+    },
+    "campHealBadge": {
+      "id": "campHealBadge",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 20 0 H 68 A 20 20 0 0 1 88 20 V 20 A 20 20 0 0 1 68 40 H 20 A 20 20 0 0 1 0 20 V 20 A 20 20 0 0 1 20 0 Z",
+          "fill": "button.primary.face",
+          "stroke": "ink.onPrimary",
+          "w": 2.0
+        }
+      ],
+      "note": "Gold heal badge. The heal amount is live text in the heal slot, never drawn. Gold keeps an ink.onPrimary outline."
+    },
+    "endWash": {
+      "id": "endWash",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 24 0 H 336 A 24 24 0 0 1 360 24 V 416 A 24 24 0 0 1 336 440 H 24 A 24 24 0 0 1 0 416 V 24 A 24 24 0 0 1 24 0 Z",
+          "fill": "end.wash"
+        }
+      ],
+      "note": "Soft end-screen wash. Lilac in light, plum night in dark. Not grey, not gloomy, no red."
+    },
+    "endMessagePlate": {
+      "id": "endMessagePlate",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 18 0 H 262 A 18 18 0 0 1 280 18 V 54 A 18 18 0 0 1 262 72 H 18 A 18 18 0 0 1 0 54 V 18 A 18 18 0 0 1 18 0 Z",
+          "fill": "panel",
+          "stroke": "line",
+          "w": 2.0
+        }
+      ],
+      "note": "Message plate. Cheer and faint share this box; Dev fills the live wording (faint: 休息一下)."
+    },
+    "endBlanket": {
+      "id": "endBlanket",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M -108 -16 Q -60 -30 -8 -20 Q 40 -10 88 -22 L 108 -6 L 92 10 Q 70 30 18 24 Q -24 16 -70 28 Q -100 32 -116 8 Q -118 -6 -108 -16 Z",
+          "fill": "panel",
+          "stroke": "line",
+          "w": 1.7
+        },
+        {
+          "op": "path",
+          "d": "M 88 -22 L 108 -6 L 92 10 Q 84 -6 88 -22 Z",
+          "fill": "panel",
+          "stroke": "line",
+          "w": 1.5
+        },
+        {
+          "op": "path",
+          "d": "M -78 -4 Q -10 8 64 -6",
+          "stroke": "line.faint",
+          "w": 1.4
+        },
+        {
+          "op": "path",
+          "d": "M -66 8 Q 6 16 52 6",
+          "stroke": "line.faint",
+          "w": 1.3
+        }
+      ],
+      "note": "A scalloped quilt with a turned-down corner, under the lying hero. Cosy and intact, not a bandage, a stretcher, or a second message plate."
+    },
+    "endSpark": {
+      "id": "endSpark",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 7.778 -7.778 L 4 0 L 7.778 7.778 L 0 4 L -7.778 7.778 L -4 0 L -7.778 -7.778 L 0 -4 Z",
+          "fill": "button.primary.face",
+          "stroke": "ink.onPrimary",
+          "w": 1.2
+        }
+      ],
+      "note": "Cheer spark: a diagonal 4-point gold sparkle with an outline. Not a 琉 counting star, not a plus."
+    },
+    "endSleepyStar": {
+      "id": "endSleepyStar",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 0 -8 L 1.881 -2.589 L 7.608 -2.472 L 3.043 0.989 L 4.702 6.472 L 0 3.2 L -4.702 6.472 L -3.043 0.989 L -7.608 -2.472 L -1.881 -2.589 Z",
+          "fill": "button.primary.face",
+          "stroke": "ink.onPrimary",
+          "w": 1.1
+        }
+      ],
+      "note": "Upright 5-point night star for the faint sky. Gold with an outline. Distinct from the cheer sparkle; not a skull."
+    },
+    "stickerPlate": {
+      "id": "stickerPlate",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 22 0 H 118 A 22 22 0 0 1 140 22 V 158 A 22 22 0 0 1 118 180 H 22 A 22 22 0 0 1 0 158 V 22 A 22 22 0 0 1 22 0 Z",
+          "fill": "sticker.fill",
+          "stroke": "sticker.edge",
+          "w": 2.4
+        }
+      ],
+      "note": "今天的音 sticker body. The 注音 symbol and the 今天的音 label are live text in slots, never drawn. Gold-brass edge is the official sticker.edge role (3.17:1 on the fill in light)."
+    },
+    "stickerTape": {
+      "id": "stickerTape",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M -13 -8 H 13 A 3 3 0 0 1 16 -5 V 5 A 3 3 0 0 1 13 8 H -13 A 3 3 0 0 1 -16 5 V -5 A 3 3 0 0 1 -13 -8 Z",
+          "fill": "panel",
+          "stroke": "line",
+          "w": 1.2
+        }
+      ],
+      "note": "A little tape tab at the top, so it reads as a sticker even in greyscale."
+    },
+    "stickerSpark": {
+      "id": "stickerSpark",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 5.303 -5.303 L 2.8 0 L 5.303 5.303 L 0 2.8 L -5.303 5.303 L -2.8 0 L -5.303 -5.303 L 0 -2.8 Z",
+          "fill": "button.primary.face",
+          "stroke": "ink.onPrimary",
+          "w": 1.0
+        }
+      ],
+      "note": "A small gold sparkle on the frame. Not a 注音, not a 琉 star."
+    },
+    "endCrescent": {
+      "id": "endCrescent",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 5 -17 A 20 20 0 1 0 5 17 A 15 15 0 1 1 5 -17 Z",
+          "fill": "button.primary.face",
+          "stroke": "ink.onPrimary",
+          "w": 1.4
+        }
+      ],
+      "note": "A gold crescent for the faint night sky. Soft, not a spooky moon, not a figure-eight. Gold keeps an outline."
+    }
+  }
+}
