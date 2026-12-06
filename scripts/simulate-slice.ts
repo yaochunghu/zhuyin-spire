@@ -13,7 +13,7 @@ import {
   printedCardScore,
   type ChildPersonaId,
 } from '../src/debug/childModel';
-import { canPlay, intentForUnit, livingEnemies } from '../src/game/combat';
+import { canPlay, intentForUnit, intentStepForUnit, livingEnemies } from '../src/game/combat';
 import { SLICE_CONFIG } from '../src/slice/run/config';
 import { SLICE_BOSS_ENEMY, sliceEncounter } from '../src/slice/run/map';
 import {
@@ -53,6 +53,8 @@ function simulate(seed: number, personaId: ChildPersonaId, roundtrip: boolean, e
   let resumed = false;
   let checkpointReached = false;
   let branch: string | null = null;
+  let bossFights = 0, bossPhase2 = 0, summons = 0;
+  let bossIndex = 0, bossStage: 'base' | 'enter' | 'phase' = 'base';
   while (s.phase !== 'end' && steps < 2000) {
     steps++;
     const checkpoint = ['map', 'reward', 'rest'].includes(s.phase);
@@ -93,6 +95,7 @@ function simulate(seed: number, personaId: ChildPersonaId, roundtrip: boolean, e
         assert(JSON.stringify(s.combat!.enemies.map((e) => e.defId)) === JSON.stringify(sliceEncounter(id)!.enemyIds), `wrong pack: ${id}`);
       }
       if (id !== SLICE_CONFIG.lineup.rest) fights++;
+      if (id === SLICE_CONFIG.lineup.boss) bossFights++;
       log.push(`node:${id}`);
       played = 0;
       lastTurn = 0;
@@ -131,7 +134,27 @@ function simulate(seed: number, personaId: ChildPersonaId, roundtrip: boolean, e
       const action = chooseCombatAction(persona, views, incoming, c.block, played, random);
       if (action.kind === 'end') {
         log.push(`end:${c.turn}`);
-        endTurn(s);
+        if (s.encounter === SLICE_CONFIG.lineup.boss) {
+          const boss = c.enemies.find((e) => e.defId === 'boss1' && e.alive);
+          if (boss) {
+            const def = ENEMIES.boss1!;
+            const phase = def.phases![0]!;
+            const expected = bossStage === 'enter' ? phase.enter :
+              (bossStage === 'phase' ? phase.pattern : def.pattern)[bossIndex % (bossStage === 'phase' ? phase.pattern.length : def.pattern.length)]!;
+            const actual = intentStepForUnit(boss, 0).step;
+            assert(JSON.stringify(actual) === JSON.stringify(expected), `boss sequence mismatch ${personaId} ${seed} turn ${c.turn}`);
+            const hp = boss.hp, count = c.enemies.length, fxStart = c.pendingFx.length;
+            const expectedDamage = intentTotalDamage(intentForUnit(boss, c), boss.weakTurns > 0);
+            const survives = c.heroHp + c.block > expectedDamage;
+            endTurn(s);
+            const fx = c.pendingFx.slice(fxStart).find((f) => (f.type === 'enemyBlock' || f.type === 'enemyStrike') && f.enemyId === boss.id);
+            assert(fx && (expected.kind === 'block' ? fx.type === 'enemyBlock' && fx.amount === expected.value : fx.type === 'enemyStrike' && fx.hits === (expected.hits ?? 1) && (survives ? fx.damage + fx.blocked === expectedDamage : fx.damage + fx.blocked <= expectedDamage)), `boss resolution mismatch ${personaId} ${seed}`);
+            summons += c.enemies.length - count;
+            if (bossStage === 'enter') { bossStage = 'phase'; bossIndex = 0; bossPhase2++; }
+            else if (bossStage === 'base' && hp <= phase.belowHp) bossStage = 'enter';
+            else bossIndex++;
+          } else endTurn(s);
+        } else endTurn(s);
       } else {
         const prompt = playCard(s, action.uid);
         const decision = decideCast(persona, castAskFromPrompt(prompt, !c.parentHintUsed), random);
@@ -154,7 +177,7 @@ function simulate(seed: number, personaId: ChildPersonaId, roundtrip: boolean, e
     assert(fights === 4 && rests === 1 && rewards === 4, 'invalid winning shape');
   }
   log.push(JSON.stringify(s));
-  return { log: JSON.stringify(log), ending: s.ending, steps, casts, ms, maxStreak, checkpointReached, branch };
+  return { log: JSON.stringify(log), ending: s.ending, steps, casts, ms, maxStreak, checkpointReached, branch, bossFights, bossPhase2, summons };
 }
 
 export function nextWrongStreak(streak: number, correct: boolean): number {
@@ -193,6 +216,7 @@ export function main(): string {
       return a;
     });
     lines.push(`fork ${label}: ${SLICE_CONFIG.lineup.fork.map((branch) => `${branch}=${runs.filter((r) => r.branch === branch).length}`).join(' ')} (runs reaching fork)`);
+    lines.push(`boss ${label}: fights=${runs.reduce((n, r) => n + r.bossFights, 0)} phase2=${runs.reduce((n, r) => n + r.bossPhase2, 0)} summons=${runs.reduce((n, r) => n + r.summons, 0)}`);
     const wins = runs.filter((r) => r.ending === 'win').length;
     lines.push(
       `${label}\t${n}\t${(100 * wins / n).toFixed(1)}\t${(100 * (n - wins) / n).toFixed(1)}` +

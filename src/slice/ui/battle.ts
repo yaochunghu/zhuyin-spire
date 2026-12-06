@@ -4,10 +4,12 @@
  * the VS-06 cast panel answers with answerCastOutcome / useHint), saving with
  * saveSliceRun after every action. UI-only state (picked target, last cast
  * feedback, whether the restart notice was seen, which prompt already had its
- * voice) lives in this closure; it is never saved and never decides an outcome.
+ * voice, enemy HP before an action for the VS-08 hurt and defeated states)
+ * lives in this closure; it is never saved and never decides an outcome.
  */
 import { getCard } from '../../data/cards';
 import { CHARACTERS } from '../../data/characters';
+import { ENEMIES } from '../../data/enemies';
 import { canPlay, cardTargetType, livingEnemies, type CombatState } from '../../game/combat';
 import { endTurn, playCard, type SliceRun } from '../run/run';
 import { sliceEncounter } from '../run/map';
@@ -15,11 +17,12 @@ import { renderArt, type ArtFigure, type ArtRecipe } from '../render/artTree';
 import { createIntentChip } from '../render/chips';
 import { col } from '../render/theme';
 import {
-  cardFace, chipsForEnemy, enemyName, enemyPose, figureBox, FRAME_LAYOUT, FRAME_RECIPES, HERO_RECIPE,
-  MONSTER_RECIPES, monsterRecipeId, PACKS, type CardFace,
+  bossPhase, cardFace, chipsForEnemy, defeatedBoss, enemyHpSnapshot, enemyName, enemyPose, figureBox, FRAME_LAYOUT,
+  FRAME_RECIPES, HERO_RECIPE, hurtEnemyIds, MONSTER_RECIPES, monsterRecipeId, PACKS, type CardFace,
 } from './battleModel';
+import { fxFrame, lerpXf, poseTransforms, xfString, type FxKeyframe, type NodeXf } from './castModel';
 import { createCastPanel } from './castPanel';
-import { NEW_VS05_STRINGS, REUSED_VS05, STRINGS } from './strings';
+import { NEW_VS05_STRINGS, REUSED_VS05, REUSED_VS06, STRINGS } from './strings';
 import './battle.css';
 
 const ns = 'http://www.w3.org/2000/svg';
@@ -37,7 +40,24 @@ export interface BattleHost {
   reducedMotion(): boolean;
 }
 
-type Focus = 'heading' | 'hand' | 'cast' | 'keep' | null;
+type Focus = 'heading' | 'hand' | 'cast' | 'keep' | 'continue' | null;
+
+/** A VS-A04 `states` entry (hurt, defeated); artTree ignores states, the board plays them. */
+interface RecipeState { duration: number; keyframes: FxKeyframe[]; reducedMotion?: { pose?: string } }
+
+function recipeState(recipe: ArtRecipe, name: string): RecipeState | null {
+  return (recipe as ArtRecipe & { states?: Record<string, RecipeState> }).states?.[name] ?? null;
+}
+
+const poseCache = new Map<string, Map<string, NodeXf>>();
+function poseXfs(recipe: ArtRecipe, pose: string): Map<string, NodeXf> {
+  const key = `${recipe.id}:${pose}`;
+  if (!poseCache.has(key)) poseCache.set(key, poseTransforms(recipe, pose));
+  return poseCache.get(key)!;
+}
+
+interface EnemyFig { fig: ArtFigure; recipe: ArtRecipe; col: HTMLElement; hold: string }
+interface Play { fig: ArtFigure; recipe: ArtRecipe; keyframes: FxKeyframe[]; start: number; end(): void }
 
 function h<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -128,6 +148,12 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
   let cast: ReturnType<typeof createCastPanel> | null = null;
   /** 老師 opens each prompt once, not again on a redraw. */
   let voicedPrompt: string | null = null;
+  /** Enemy HP when the open cast began or before end turn: who to play hurt / defeated on. */
+  let hpBefore: Record<string, number> | null = null;
+  let enemyFigs = new Map<string, EnemyFig>();
+  /** Recipe states being tweened; the idle loop leaves their figures alone. */
+  let plays: Play[] = [];
+  let timers: number[] = [];
 
   function combat(): CombatState {
     return host.run().combat!;
@@ -141,15 +167,76 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
   function animate(): void {
     cancelAnimationFrame(frame);
     if (host.reducedMotion()) {
+      for (const p of [...plays]) p.end();
       for (const f of figures) f.still();
       return;
     }
     const step = (time: number) => {
       if (!main?.isConnected) return;
-      for (const f of figures) f.tick(time / 1000);
+      for (const p of [...plays]) stepPlay(p, time);
+      for (const f of figures) if (!plays.some((p) => p.fig === f)) f.tick(time / 1000);
       frame = requestAnimationFrame(step);
     };
     frame = requestAnimationFrame(step);
+  }
+
+  function stepPlay(p: Play, time: number): void {
+    if (p.start < 0) p.start = time;
+    const f = fxFrame(p.keyframes, time - p.start);
+    if (p.fig.pose !== f.to) p.fig.setPose(f.to);
+    const a = poseXfs(p.recipe, f.from);
+    const b = poseXfs(p.recipe, f.to);
+    for (const g of p.fig.svg.querySelectorAll<SVGGElement>('g[data-node]')) {
+      const to = b.get(g.dataset.node!);
+      if (to) g.setAttribute('transform', xfString(lerpXf(a.get(g.dataset.node!), to, f.u)));
+    }
+    if (f.done) p.end();
+  }
+
+  /**
+   * VS-08: play a recipe state on an enemy (hurt: then back to its held pose;
+   * defeated: stays down). The svg is absolutely placed and never takes
+   * pointer events, so a pose never moves the layout or a hit box. Reduced
+   * motion shows the state's static pose for the same beat.
+   */
+  function playState(id: string, name: 'hurt' | 'defeated'): void {
+    const entry = enemyFigs.get(id);
+    const state = entry && recipeState(entry.recipe, name);
+    if (!entry || !state?.keyframes.length) return;
+    const { fig, recipe, col, hold } = entry;
+    const last = state.keyframes.at(-1)!.pose;
+    const rest = name === 'hurt' ? hold : last;
+    if (name === 'hurt') col.dataset.hurt = 'true';
+    let ended = false;
+    const end = (): void => {
+      if (ended) return;
+      ended = true;
+      plays = plays.filter((p) => p.fig !== fig);
+      fig.setPose(rest);
+      delete col.dataset.hurt;
+    };
+    if (host.reducedMotion()) {
+      fig.setPose(state.reducedMotion?.pose ?? last);
+      if (name === 'hurt') timers.push(window.setTimeout(end, state.duration));
+      return;
+    }
+    // The flinch starts from the pose on screen (the boss may be holding bigHit).
+    const keyframes = state.keyframes.map((k, i) => (i === 0 && name === 'hurt' ? { ...k, pose: hold } : k));
+    plays = plays.filter((p) => p.fig !== fig);
+    const play: Play = { fig, recipe, keyframes, start: -1, end };
+    plays.push(play);
+    // First frame now (same clock as requestAnimationFrame), so the held pose never flashes.
+    stepPlay(play, performance.now());
+  }
+
+  /** Hurt on every living enemy that lost HP since `before`, defeated on each one it downed. */
+  function playHits(before: Record<string, number> | null): void {
+    if (!before) return;
+    const c = combat();
+    for (const id of hurtEnemyIds(before, c)) playState(id, 'hurt');
+    for (const unit of c.enemies) {
+      if ((before[unit.id] ?? 0) > 0 && (!unit.alive || unit.hp <= 0)) playState(unit.id, 'defeated');
+    }
   }
 
   /**
@@ -236,8 +323,17 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
 
   function after(): void {
     host.persist();
-    if (host.run().phase !== 'fight') host.leftFight();
-    else render('hand');
+    const before = hpBefore;
+    hpBefore = null;
+    const s = host.run();
+    // VS-08: a won boss fight holds its defeated board until 繼續 ▶ (UI only;
+    // the run is already in reward, so a reload shows the reward screen).
+    if (s.phase !== 'fight' && !defeatedBoss(s)) {
+      host.leftFight();
+      return;
+    }
+    render(s.phase === 'fight' ? 'hand' : 'continue');
+    playHits(before);
   }
 
   function onPlay(uid: string): void {
@@ -259,6 +355,7 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
   function onEndTurn(): void {
     const s = host.run();
     if (s.prompt || s.phase !== 'fight') return;
+    hpBefore = enemyHpSnapshot(combat());
     endTurn(s);
     acted = true;
     feedback = null;
@@ -315,6 +412,13 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
       b.disabled = true;
       b.setAttribute('aria-disabled', 'true');
     }
+    const pose = enemyPose(unit, c);
+    // VS-08: the boss column says it is the boss, its phase and the pose it holds.
+    if (ENEMIES[unit.defId]?.isBoss) {
+      b.dataset.boss = 'true';
+      b.dataset.phase = String(bossPhase(unit));
+    }
+    b.dataset.pose = pose;
     const pressed = !dead && unit.id === picked;
     b.setAttribute('aria-pressed', String(pressed));
     const chips = chipsForEnemy(unit, c);
@@ -339,8 +443,9 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
       rig.svg.style.setProperty('--chip-ar', String(+(vb[2]! / vb[3]!).toFixed(4)));
       chipRow.append(rig.svg);
     }
-    const fig = renderArt(recipe, PACKS.monsters, { pose: enemyPose(unit, c) });
+    const fig = renderArt(recipe, PACKS.monsters, { pose });
     if (!dead) figures.push(fig);
+    enemyFigs.set(unit.id, { fig, recipe, col: b, hold: pose });
     const stats = h('span', 'slice-stats');
     const hp = h('span', undefined, `${STRINGS.hp} `);
     const hpValue = h('span', undefined, `${unit.hp} / ${unit.maxHp}`);
@@ -363,7 +468,7 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
     return b;
   }
 
-  function hand(c: CombatState): HTMLElement {
+  function hand(c: CombatState, won: boolean): HTMLElement {
     const row = h('div', 'slice-hand');
     row.dataset.battle = 'hand';
     for (const card of c.hand) {
@@ -373,7 +478,7 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
       b.dataset.uid = card.uid;
       b.dataset.frame = face.frame;
       b.setAttribute('aria-label', face.label);
-      const playable = canPlay(c, card.uid);
+      const playable = !won && canPlay(c, card.uid);
       if (!playable) {
         b.disabled = true;
         b.setAttribute('aria-disabled', 'true');
@@ -387,13 +492,20 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
 
   function render(focus: Focus): void {
     const s = host.run();
-    if (s.phase !== 'fight' || !s.combat) return;
+    // VS-08: after the boss falls the run is in reward; the board stays until 繼續 ▶.
+    const won = !!defeatedBoss(s);
+    if ((s.phase !== 'fight' && !won) || !s.combat) return;
     const c = s.combat;
     cancelAnimationFrame(frame);
     sizer?.disconnect();
     cast?.destroy();
     cast = null;
     figures = [];
+    enemyFigs = new Map();
+    plays = [];
+    for (const t of timers) window.clearTimeout(t);
+    timers = [];
+    if (s.prompt && !hpBefore) hpBefore = enemyHpSnapshot(c);
     const active = document.activeElement as HTMLElement | null;
     const keep = focus === 'keep' && active && container.contains(active)
       ? (active.dataset.uid ? `[data-uid="${active.dataset.uid}"]` : active.dataset.enemy ? `[data-enemy="${active.dataset.enemy}"]` : null)
@@ -401,6 +513,7 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
 
     main = h('main', 'slice-shell slice-battle');
     main.dataset.screen = 'fight';
+    if (won) main.dataset.defeated = 'true';
     const notice = s.restartedFight && !acted ? NEW_VS05_STRINGS.restartNotice : feedback;
     const bar = header(s, notice);
 
@@ -418,13 +531,19 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
     const energyValue = h('span', undefined, `${c.energy} / ${c.maxEnergy}`);
     energyValue.dataset.energy = '';
     energy.append(`${REUSED_VS05.energy} `, energyValue);
-    const end = h('button', 'slice-btn slice-btn-primary slice-end-turn', REUSED_VS05.endTurn);
+    const end = h('button', 'slice-btn slice-btn-primary slice-end-turn', won ? REUSED_VS06.continue : REUSED_VS05.endTurn);
     end.type = 'button';
-    end.dataset.battle = 'end-turn';
-    end.disabled = !!s.prompt;
-    end.addEventListener('click', onEndTurn);
+    if (won) {
+      // The one way on from the defeated board: the screens module shows the reward.
+      end.dataset.battle = 'continue';
+      end.addEventListener('click', () => host.leftFight());
+    } else {
+      end.dataset.battle = 'end-turn';
+      end.disabled = !!s.prompt;
+      end.addEventListener('click', onEndTurn);
+    }
     side.append(energy, end);
-    bottom.append(hand(c), side);
+    bottom.append(hand(c, won), side);
 
     main.append(bar, board, bottom);
     if (s.prompt) {
@@ -453,6 +572,8 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
 
     if (cast) {
       cast.focus();
+    } else if (won) {
+      main.querySelector<HTMLElement>('[data-battle="continue"]')?.focus();
     } else if (focus === 'heading') {
       main.querySelector<HTMLElement>('[data-screen-heading]')?.focus();
     } else if (focus === 'hand') {
@@ -488,6 +609,9 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
     },
     destroy(): void {
       cancelAnimationFrame(frame);
+      for (const t of timers) window.clearTimeout(t);
+      timers = [];
+      plays = [];
       sizer?.disconnect();
       cast?.destroy();
       cast = null;

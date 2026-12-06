@@ -105,8 +105,8 @@ at 1280×720 and 1024×768, and at least 9 px on the phone sizes.
 **Bindings.** `slimeWeak` → `monster.slime`, `bat` → `monster.bat`, `rock` →
 `monster.rock`, `boss1` and the `boss` node → `monster.guardian`; unknown ids fall
 back to the slime. Poses: idle; `defeated` for a downed enemy (it stays on the
-board); the boss holds `bigHit` while its current chip is heavy. Hurt and the hero's
-attack/hurt are not played yet. Idle loops run on requestAnimationFrame and freeze
+board); the boss holds `bigHit` while its current chip is heavy. Enemy hurt and
+defeated states are played (VS-08, below); the hero's attack/hurt are not played yet. Idle loops run on requestAnimationFrame and freeze
 under reduced motion (the setting's `reduced-motion` mode or the device query).
 
 **Intents.** One chip per action from `intentForUnit`: attack/heavy/multi show
@@ -220,3 +220,64 @@ After the fork, `branchTaken` marks the chosen node 完成 and the other 沒走.
 VS-07 unit tests cover both paths, seeded replay through save/load and intent
 resolution; browser tests cover play, targeting, map state and board sizes in both
 themes. Reward and later screens remain VS-09 stubs; boss behavior is VS-08.
+
+## Boss (VS-08)
+
+Step 5 is 塔守護獸 (`boss1`, 42 生命) on the same board, drawn with the VS-A04
+`monster.guardian` recipe. The pattern is the shipped one, unchanged: 6, guard 8,
+multi 3×2 (shown as the total 6); at 21 or below the next chip is the phase-enter
+guard 8, then heavy 10, guard 6 + summon 軟軟史萊姆, multi 2×3, 7. Pure helpers are
+in `battleModel.ts` (`enemyHpSnapshot`, `hurtEnemyIds`, `defeatedBoss`,
+`bossPhase`, `enemyPose`); `battle.ts` wires them.
+
+- **Tell.** The tell is the current intent chip (VS-A05; heavy 10) together with the
+  held `bigHit` pose. Both show for the whole player turn before the heavy hit lands.
+  No tell icon is drawn on the monster.
+- **Hurt.** When the cast panel opens (or before 結束回合), `battle.ts` keeps each
+  enemy's 生命. After the action resolves, every living enemy that lost 生命 plays the
+  recipe's `hurt` state (520 ms: held pose → hurt by 120 ms, ease-out, held until
+  520), then goes back to its held pose (idle or bigHit). The recipe's first keyframe
+  is `idle`. The board starts the flinch from the pose on screen instead, so a boss
+  holding `bigHit` does not jump. An enemy downed by the action plays `defeated`
+  (800 ms: hurt → defeated) instead. Tweening reuses the cast panel's `fxFrame`,
+  `poseTransforms` and `lerpXf` (`castModel.ts`; `ease-in` was added for the
+  defeated state). Under reduced motion the static pose shows for the same 520 ms.
+  The svg is absolutely placed and takes no pointer events, so a pose never moves
+  the layout or a hit box. It never decides an outcome. All four monster recipes have
+  both states.
+- **Defeated board.** When the boss fight is won, `run.ts` moves to `reward` at
+  once (the combat stays on the run until `pickReward`). If `defeatedBoss(run)` is
+  set, the board stays up: the boss sits in `defeated`, no chips, the hand is disabled,
+  and 結束回合 is replaced by 繼續 ▶ (`REUSED_VS06.continue`,
+  `data-battle="continue"`, focused). That button calls `host.leftFight()` and
+  shows the reward screen (the VS-09 stub for now). The hold exists only in the UI.
+  A reload in `reward` shows the reward screen as before. Normal fights still go
+  straight to reward.
+- **Summon.** The slime joins the row after the guard + summon step (its chip shows
+  the turn before). The shared `--board-scale` fits boss (160) + slime (96). Measured
+  scales: 640×360 0.41 for the boss alone and for boss + slime; 390×844 0.93 for the
+  boss alone and 0.95 for boss + slime; 1280×720 1.5 (the cap). No CSS change was
+  needed.
+
+Data attributes: the boss's `.slice-enemy` has `data-boss="true"` and `data-phase`
+(`bossPhase`: 1, or 2 once the phase-enter step has resolved). Every enemy column has
+`data-pose` (the held pose) and `data-hurt="true"` while the hurt state plays. The svg's
+own `data-pose` is the pose drawn right now. The defeated board's `<main>` has
+`data-defeated="true"`.
+
+Tests: `tests/unit/slice-run/vs08.test.ts` (pattern vs the engine, tells vs
+resolution, helpers, save/load). `tests/e2e/slice-vs08.spec.ts` reaches the boss
+through `run.ts`/`save.ts` (the hero gets 99 生命 in `fightStart`) and plays the
+whole fight in the UI. It checks the opening, chip vs resolution every turn, the
+bigHit pose exactly while heavy 10 shows, the shield, phase 2, the summon, hurt and
+back, the defeated board and 繼續 ▶ → reward stub. It also checks layout and the
+48×44 rule for phase1 / shield / bighit / summon / hurt / defeated at five sizes in
+light and dark. The hurt state is frozen with `page.clock` while it is measured. The
+screenshot test (`SHOTS_DIR`) writes `<state>-<w>x<h>-<theme>.png` at 640×360 and
+390×844.
+
+Gaps: `data-phase` turns 2 one turn after the guard 8 phase-enter chip shows, because
+the engine sets `unit.phase` when that step resolves. There is no 下回合 next-intent
+preview and no hero attack/hurt animation. A downed enemy (a disabled button) is
+still faded by the shipped `button:disabled` style, as in VS-05. Reward, rest and end screens are VS-09.
+
