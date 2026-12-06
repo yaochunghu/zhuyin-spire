@@ -100,10 +100,15 @@
 }
 
 /* Narrow portrait: one row of cards that scrolls sideways (a part of the next
-   card shows); end turn spans the width. 200px tall cards → 10.1px effect text. */
+   card shows); end turn spans the width. 200px tall cards → 10.1px effect text.
+   The board stacks: hero on its own row, enemies on a full-width row below
+   (--board-stack tells fitBoard), so three monsters get the whole width. */
 @media (orientation: portrait) and (max-width: 640px) {
   .slice-shell.slice-battle { --chip-h: 44px; --card-h: 200px; padding: .5rem .75rem; }
-  .slice-board, .slice-enemies { gap: .75rem; }
+  .slice-board { --board-stack: 1; gap: .75rem; }
+  .slice-enemies { flex: 1 0 100%; justify-content: space-around; gap: .5rem; }
+  .slice-stats { font-size: .875rem; }
+  .slice-hero, .slice-enemy { padding: .25rem .125rem; }
   .slice-bottom { grid-template-columns: minmax(0, 1fr); }
   .slice-side { flex-direction: row; align-items: center; justify-content: space-between; }
   .slice-end-turn { flex: 1 1 auto; }

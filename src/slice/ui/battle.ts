@@ -169,37 +169,60 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
     board.style.setProperty('--fig-drop', String(Math.ceil(Math.max(0, drop)) + 2));
   }
 
-  /** One shared board scale so everything fits; boss stays ~1.67× fodder. */
+  /**
+   * One shared board scale so everything fits; boss stays ~1.67× fodder.
+   * With --board-stack (narrow portrait) the hero and the enemies sit on two
+   * rows, each with the full width, sharing the height.
+   */
   function fitBoard(board: HTMLElement): void {
     const rect = board.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const drop = Number(board.style.getPropertyValue('--fig-drop')) || 0;
     const cols = [...board.querySelectorAll<HTMLElement>('.slice-board-col')];
     const enemies = board.querySelector<HTMLElement>('.slice-enemies');
-    const gaps = parseFloat(getComputedStyle(board).columnGap) * (board.children.length - 1)
-      + (enemies ? parseFloat(getComputedStyle(enemies).columnGap) * (enemies.children.length - 1) : 0) + 16;
-    let scaleV = MAX_BOARD_SCALE;
-    let sumW = 0;
-    let fixedW = 0;
-    for (const colEl of cols) {
-      const fig = colEl.querySelector<HTMLElement>('.slice-fig')!;
-      const body = Number(fig.style.getPropertyValue('--body-h'));
-      const figV = fig.offsetHeight + parseFloat(getComputedStyle(fig).marginBottom);
-      // Chips, stats, padding: everything in the column that does not scale.
-      scaleV = Math.min(scaleV, (rect.height - (colEl.offsetHeight - figV) - 8) / (body + drop));
-      fixedW += colEl.offsetWidth - fig.offsetWidth;
-      sumW += Number(fig.style.getPropertyValue('--box-w'));
+    const boardStyle = getComputedStyle(board);
+    const enemyGaps = enemies ? parseFloat(getComputedStyle(enemies).columnGap) * (enemies.children.length - 1) : 0;
+    const stacked = boardStyle.getPropertyValue('--board-stack').trim() === '1';
+    const rows = stacked
+      ? [{ cols: cols.filter((el) => !enemies?.contains(el)), gaps: 16 }, { cols: cols.filter((el) => enemies?.contains(el)), gaps: enemyGaps + 16 }]
+      : [{ cols, gaps: parseFloat(boardStyle.columnGap) * (board.children.length - 1) + enemyGaps + 16 }];
+    let scaleW = MAX_BOARD_SCALE;
+    // Column height at scale s is fixed + grows * s; a row is its tallest column.
+    const heights = rows.map((row) => {
+      let sumW = 0;
+      let fixedW = 0;
+      const parts = row.cols.map((colEl) => {
+        const fig = colEl.querySelector<HTMLElement>('.slice-fig')!;
+        const body = Number(fig.style.getPropertyValue('--body-h'));
+        const figV = fig.offsetHeight + parseFloat(getComputedStyle(fig).marginBottom);
+        fixedW += colEl.offsetWidth - fig.offsetWidth;
+        sumW += Number(fig.style.getPropertyValue('--box-w'));
+        // Chips, stats, padding: everything in the column that does not scale.
+        return { fixed: colEl.offsetHeight - figV, grows: body + drop };
+      });
+      if (sumW) scaleW = Math.min(scaleW, (rect.width - row.gaps - fixedW) / sumW);
+      return parts;
+    });
+    const freeH = rect.height - parseFloat(boardStyle.rowGap) * (rows.length - 1) - 8;
+    const boardH = (s: number) => heights.reduce((sum, parts) => sum + Math.max(0, ...parts.map((p) => p.fixed + p.grows * s)), 0);
+    // Rows stack, so solve boardH(s) = freeH (it only grows with s).
+    let scaleV = 0;
+    let hi = MAX_BOARD_SCALE;
+    for (let i = 0; i < 24; i++) {
+      const mid = (scaleV + hi) / 2;
+      if (boardH(mid) <= freeH) scaleV = mid; else hi = mid;
     }
-    let scale = Math.max(0.3, Math.min(MAX_BOARD_SCALE, scaleV, (rect.width - gaps - fixedW) / sumW));
+    let scale = Math.max(0.3, Math.min(MAX_BOARD_SCALE, scaleV, scaleW));
     // The estimate assumes each figure sets its column's size; where chips or
-    // stats do instead, step down until every column sits inside the board.
+    // stats do instead, step down until every column sits inside the board
+    // with the feet of each row on one line.
     for (let pass = 0; pass < 8; pass++) {
       board.style.setProperty('--board-scale', String(+scale.toFixed(4)));
-      const fits = cols.every((colEl) => {
+      const fits = rows.every((row) => row.cols.every((colEl) => {
         const r = colEl.getBoundingClientRect();
         return r.top >= rect.top - 0.5 && r.bottom <= rect.bottom + 0.5 && r.left >= rect.left - 0.5 && r.right <= rect.right + 0.5
-          && Math.abs(r.bottom - cols[0]!.getBoundingClientRect().bottom) < 1;
-      });
+          && Math.abs(r.bottom - row.cols[0]!.getBoundingClientRect().bottom) < 1;
+      }));
       if (fits || scale <= 0.3) break;
       scale = Math.max(0.3, scale * 0.92);
     }
