@@ -64,7 +64,7 @@
       },
       {
         "id": "icon",
-        "part": "nodeIcon.rest",
+        "part": "nodeIcon.restLantern",
         "at": [
           34,
           42
@@ -179,5 +179,5 @@
       }
     }
   },
-  "notes": "Rounded-square body + lantern (not a campfire). Same four state marks as fight."
+  "notes": "Rounded-square body + hanging 點燈人 lantern (wide brim, hook, teardrop flame; not a bin or a campfire). Same four state marks as fight."
 }

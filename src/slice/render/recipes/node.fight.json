@@ -65,7 +65,7 @@
       },
       {
         "id": "icon",
-        "part": "nodeIcon.fight",
+        "part": "nodeIcon.fightBurst",
         "at": [
           34,
           42
@@ -183,5 +183,5 @@
       }
     }
   },
-  "notes": "Round body + four-ray burst. States: check / ring+pin / open stroke-only icon / dashed+lock+hatch."
+  "notes": "Round body + five-lobe rounded burst (tip up, open centre; not an X). States: check / ring+pin / open stroke-only icon / dashed+lock+hatch."
 }

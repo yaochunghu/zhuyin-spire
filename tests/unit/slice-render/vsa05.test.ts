@@ -3,6 +3,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { applyPose, createRig, loadRecipe } from '../../../src/slice/render';
 import { createIntentChip, CHIP_KINDS } from '../../../src/slice/render/chips';
+import { PARTS } from '../../../src/slice/render/parts';
+import { ASSET_PARTS } from '../../../src/slice/render/titleParts';
 import { renderNodeIcon } from '../../../src/slice/ui/slots';
 import fight from '../../../src/slice/render/recipes/node.fight.json';
 import rest from '../../../src/slice/render/recipes/node.rest.json';
@@ -50,16 +52,16 @@ const STATE_MARK: Record<NodeState, string> = {
 };
 
 const ASSET_HASHES: Record<string, string> = {
-  'layout.chip.json': '5bdadf4a5ebd8d74f7aeca61e6b29c6a93cb14337b2895b806bebf5128326fcc',
+  'layout.chip.json': 'e92ecadb52674ddfa5a1a61e05f5a31a191ff22fa81e23054e8a1c3d9e58b2de',
   'layout.node.json': '01647a41df88f13c4a2f6b788d4f1b2e4838c047e9c7d6d6e76d091cfd399234',
-  'parts.json': '43f65c0b64ee4d14b56adc150ba75d0295765878118235ecfefa03373155db8d',
+  'parts.json': '3743274446e662f3d49a4d59858bd088a6017ff7480f61628b3f8d26f159638a',
   'chip.attack.json': 'bada3cb482dce0fbbf443251da5346ecd755406bde25358514a15a5407b0a8cd',
   'chip.block.json': '99743dd8fbeff191b44ded882511c6a3a24c9a383b564ed50726d2881b1ef813',
   'chip.heavy.json': 'f59f454782c08ccafc6fb1df75e6afe118477aeb02d7567b6ca432f6d4b04815',
-  'chip.multiHit.json': 'cb5a1d5cbdfbdfc48dfb21b5d1a530e8721b2e23c130c2bc84d2caea52588d35',
+  'chip.multiHit.json': 'cfd704e4c070b070cde344358dcf5af8b18dc46f917070da0df32c35ecfdfaef',
   'chip.summon.json': 'e08d44ba4ffde62bc37129843ff737d44113487093e2d2cfb3c25fe615c6f5a7',
-  'node.fight.json': '8ea4d737fca3e60ba86f3541374fcc45dbf64ea9ee2059bccc710ac59417315f',
-  'node.rest.json': '137c20e89f18a6c5d45fa55a6bc99685824fad507d04a80d8832592807c92d33',
+  'node.fight.json': 'e3a7903561d114fb3f8ad79619ba6367cac1e14588fdd61e9c708a7eb3dd9467',
+  'node.rest.json': '84244c1b91885ca2ccc232d50fcc1ce34d29a99aa3edcc3716e3d30ef7ddeedf',
   'node.boss.json': 'e4e071a35925e094c9ca48206e8388949b3c8991e237ccfa9a2b10d5d9e18a85',
 };
 
@@ -85,6 +87,21 @@ describe('VS-A05 assets', () => {
 });
 
 describe('VS-A05 node matrix', () => {
+  it('registers and renders the revised fight and rest icon parts', () => {
+    for (const [kind, recipe, part] of [
+      ['fight', fight, 'nodeIcon.fightBurst'],
+      ['rest', rest, 'nodeIcon.restLantern'],
+    ] as const) {
+      const parts = (node: { part: string; children?: any[] }): string[] =>
+        [node.part, ...(node.children ?? []).flatMap(parts)];
+      expect(parts(recipe.root)).toContain(part);
+      expect(ASSET_PARTS[part]).toBeDefined();
+      expect(PARTS[part]).toBe(ASSET_PARTS[part]);
+      const svg = renderNodeIcon(kind, 'next') as unknown as ElementMock;
+      expect(svg.children.length).toBeGreaterThan(0);
+    }
+  });
+
   it('renders every kind × state, including 沒走, with colour-free marks', () => {
     for (const kind of KINDS) {
       for (const state of STATES) {
