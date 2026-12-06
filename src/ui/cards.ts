@@ -66,11 +66,11 @@ export function formatCardDescription(def: CardDef): string {
 
 /** Screen-reader name. Math cards announce the card name. 注音 cards keep the syllable. */
 export function cardAriaLabel(def: CardDef): string {
-  if (def.cast?.gateId === 'math') return def.name;
+  if (def.cast?.gateId === 'math') return def.id === 'ab_m025' ? `${def.name} ${cardOperatorGlyph(def)}` : def.name;
   return `注音 ${def.zhuyin}`;
 }
 
-function cardArtBadge(def: CardDef): string {
+function cardOperatorGlyph(def: CardDef): string {
   if (def.id !== 'ab_m025') return def.zhuyin;
   const family = getCardCastBinding(def, 'math', getMathCastingPreferences()).adaptiveFamily;
   if (family === 'add100') return '＋';
@@ -96,18 +96,18 @@ export function cardFaceHtml(
   const artSlot = art
     ? `<div class="card-art has-art">
       <div class="card-art-spacer" aria-hidden="true">
-        <div class="zhuyin">${def.zhuyin}</div>
+        <div class="zhuyin">${cardOperatorGlyph(def)}</div>
         <div class="card-emoji">${emoji}</div>
       </div>
       <div class="card-art-window">
         <div class="card-art-frame">
           ${art}
-          <div class="card-art-badge">${cardArtBadge(def)}</div>
+          <div class="card-art-badge">${cardOperatorGlyph(def)}</div>
         </div>
       </div>
     </div>`
     : `<div class="card-art">
-      <div class="zhuyin">${def.zhuyin}</div>
+      <div class="zhuyin">${cardOperatorGlyph(def)}</div>
       <div class="card-emoji" aria-hidden="true">${emoji}</div>
     </div>`;
   return `

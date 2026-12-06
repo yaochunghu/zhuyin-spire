@@ -75,7 +75,8 @@
   background: var(--r-prompt-box);
 }
 .slice-cast-slot[data-filled="true"] { border-style: solid; }
-.slice-cast-slot[data-kind="tone"] { font-family: var(--cjk); }
+/* Tone: 600 like the token glyph; the same high-mark nudge (5/32 em) via padding, box size unchanged. */
+.slice-cast-slot[data-kind="tone"] { font-family: var(--cjk); font-weight: 600; padding-top: calc(2 * 5em / 32); }
 
 /* Token bank: faces behind real buttons. Tones sort last (castBank.ts). */
 .slice-cast-bank, .slice-cast-choices {
@@ -110,8 +111,11 @@
   transform: translate(calc(var(--ox) * var(--k)), calc(var(--oy) * var(--k)));
 }
 /* 聲調: one fixed size ≤ 32 CSS px in every state (selection is the face, never
-   the glyph), in a CJK font so ˇ is the wide, shallow caron, not a V. */
+   the glyph), in a CJK font so ˇ is the wide, shallow caron, not a V. Weight 600
+   (inline, castPanel.ts) so ˇ is not heavy; the marks sit high in the em box, so
+   the ink drops --tone-nudge (5) units on top of the selected 2-unit drop. */
 .slice-cast-slottext.slice-cast-tone-glyph { font-size: min(32px, calc(var(--fs) * var(--k))); font-family: var(--cjk); }
+.slice-cast-slottext.slice-cast-tone-glyph { transform: translate(calc(var(--ox) * var(--k)), calc((var(--oy) + var(--tone-nudge, 0)) * var(--k))); }
 
 .slice-cast-controls { grid-area: controls; display: flex; gap: .75rem; justify-content: center; }
 /* .slice-cast prefix: ui.css (.slice-btn, loaded later) must not shrink these. */

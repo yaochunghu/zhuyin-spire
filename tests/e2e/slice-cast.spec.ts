@@ -335,11 +335,11 @@ test('the picture shows only in picture mode (recognize), never in listen modes'
   expect([...modes].sort()).toEqual(['listen', 'picture']);
 });
 
-test('tone glyph ˇ: real U+02C7, fixed ≤ 32px, same size idle and selected (only a 2-unit drop)', async ({ page }) => {
-  let found = false;
+/** Plays cards across seeds until the open panel's bank offers ˇ. */
+async function openToneBank(page: Page): Promise<boolean> {
   for (const seed of [7, 1, 2, 3, 4, 5, 6, 8, 9, 10]) {
     await openFight(page, seed);
-    for (let i = 0; i < 12 && !found; i++) {
+    for (let i = 0; i < 12; i++) {
       if ((await saved(page)).phase !== 'fight') break;
       const card = page.locator('.slice-card:not(:disabled)').first();
       if (!(await card.count())) {
@@ -347,12 +347,15 @@ test('tone glyph ˇ: real U+02C7, fixed ≤ 32px, same size idle and selected (o
         continue;
       }
       await card.click();
-      if ((await prompt(page)).choiceTokens.includes('ˇ')) found = true;
-      else await answerRight(page);
+      if ((await prompt(page)).choiceTokens.includes('ˇ')) return true;
+      await answerRight(page);
     }
-    if (found) break;
   }
-  expect(found, 'a bank with ˇ').toBe(true);
+  return false;
+}
+
+test('tone glyph ˇ: real U+02C7, fixed ≤ 32px, weight 600, nudged 5 units down, same size idle and selected (only a 2-unit drop)', async ({ page }) => {
+  expect(await openToneBank(page), 'a bank with ˇ').toBe(true);
   const measure = () => page.evaluate(() => {
     const b = document.querySelector<HTMLButtonElement>('[data-battle="cast"] .slice-cast-token[data-token="ˇ"]')!;
     const glyph = b.querySelector<HTMLElement>('.slice-cast-slottext')!;
@@ -362,9 +365,19 @@ test('tone glyph ˇ: real U+02C7, fixed ≤ 32px, same size idle and selected (o
     const s = getComputedStyle(glyph);
     return {
       text: glyph.textContent, state: b.dataset.state, kind: b.dataset.kind, fontSize: parseFloat(s.fontSize),
-      family: s.fontFamily, transform: s.transform, role: glyph.style.color,
+      family: s.fontFamily, transform: s.transform, role: glyph.style.color, weight: s.fontWeight,
       x: r.left, y: r.top, w: r.width, h: r.height, face: b.getBoundingClientRect().height,
     };
+  });
+  /** Ink top with the tone nudge removed (the pre-polish position). */
+  const unnudgedY = () => page.evaluate(() => {
+    const glyph = document.querySelector<HTMLElement>('[data-battle="cast"] .slice-cast-token[data-token="ˇ"] .slice-cast-slottext')!;
+    glyph.style.setProperty('--tone-nudge', '0');
+    const range = document.createRange();
+    range.selectNodeContents(glyph);
+    const y = range.getBoundingClientRect().top;
+    glyph.style.setProperty('--tone-nudge', '5');
+    return y;
   });
   const idle = await measure();
   expect(idle.text).toBe('ˇ');
@@ -373,16 +386,25 @@ test('tone glyph ˇ: real U+02C7, fixed ≤ 32px, same size idle and selected (o
   expect(idle.state).toBe('idle');
   expect(idle.fontSize).toBeLessThanOrEqual(32);
   expect(idle.family).toContain('Noto Sans CJK TC');
+  expect(idle.weight).toBe('600');
+  // TONE_GLYPH_NUDGE: the ink sits 5 token units (k = face px / 54) lower than without it.
+  const k = idle.face / 54;
+  expect(Math.abs(idle.y - (await unnudgedY()) - 5 * k)).toBeLessThanOrEqual(0.5);
   await page.locator(`${PANEL} .slice-cast-token[data-token="ˇ"]`).click();
   const selected = await measure();
   expect(selected.state).toBe('selected');
+  expect(selected.weight).toBe('600');
   expect(selected.fontSize).toBe(idle.fontSize);
   expect(Math.abs(selected.w - idle.w)).toBeLessThanOrEqual(0.5);
   expect(Math.abs(selected.h - idle.h)).toBeLessThanOrEqual(0.5);
   expect(Math.abs(selected.x - idle.x)).toBeLessThanOrEqual(0.5);
-  // selectedOffset [0, 2] in the token's units (k = face px / 54).
-  const k = idle.face / 54;
+  // selectedOffset [0, 2] in the token's units, on top of the nudge.
   expect(Math.abs(selected.y - idle.y - 2 * k)).toBeLessThanOrEqual(0.5);
+  // Tapping fills the next answer slot; a filled tone slot is 600 too, initials and finals stay 700.
+  const slotWeights = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('[data-battle="cast"] .slice-cast-slot[data-filled="true"]')]
+    .map((el) => ({ text: el.textContent, kind: el.dataset.kind ?? '', weight: getComputedStyle(el).fontWeight })));
+  expect(slotWeights).toContainEqual({ text: 'ˇ', kind: 'tone', weight: '600' });
+  for (const w of slotWeights.filter((x) => x.kind !== 'tone')) expect(w.weight).toBe('700');
   // Role ink.onPrimary on the gold selected face, ink otherwise (VS-A06 stateRoles).
   expect(idle.role).toBe('var(--r-ink)');
   expect(selected.role).toBe('var(--r-ink-onPrimary)');
@@ -546,4 +568,18 @@ test('screenshot: read-aloud fallback (only with SHOTS_DIR)', async ({ page }) =
   await playFirstCard(page);
   await expect(page.locator(`${PANEL} [data-cast="read-aloud"]`)).toBeVisible();
   await page.screenshot({ path: `${dir}/cast-fallback.png` });
+});
+
+test('screenshot: selected ˇ at 640x360 and 390x844 (only with SHOTS_DIR)', async ({ page }) => {
+  const dir = process.env.SHOTS_DIR;
+  test.skip(!dir, 'set SHOTS_DIR to save screenshots');
+  await useSettings(page, 'light');
+  for (const [w, h] of [[640, 360], [390, 844]] as const) {
+    await page.setViewportSize({ width: w, height: h });
+    expect(await openToneBank(page), 'a bank with ˇ').toBe(true);
+    await page.locator(`${PANEL} .slice-cast-token[data-token="ˇ"]`).click();
+    await expect(page.locator(`${PANEL} .slice-cast-token[data-token="ˇ"]`)).toHaveAttribute('data-state', 'selected');
+    await expect(page.locator(`${PANEL} .slice-cast-slot[data-kind="tone"]`)).toHaveText('ˇ');
+    await page.screenshot({ path: `${dir}/cast-tone-selected-${w}x${h}.png` });
+  }
 });

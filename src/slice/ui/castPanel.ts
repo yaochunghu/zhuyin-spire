@@ -63,17 +63,24 @@ function faceBox(key: RecipeKey, pose: string): { box: HTMLElement; fig: ArtFigu
   return { box, fig, recipe };
 }
 
+/** 聲調 marks sit high in the em box: drop the ink this many token units (on top of selectedOffset). */
+const TONE_GLYPH_NUDGE = 5;
+/** Art: ˇ reads heavy at the recipe's 700. */
+const TONE_GLYPH_WEIGHT = 600;
+
 /** Live text on a slot box, positioned in the face box's own units (moves with the face). */
 function slotText(recipe: CastRecipe, slotName: string, text: string, state: string, cls = ''): HTMLElement {
   const slot = recipe.slots[slotName]!;
   const [ox, oy] = slotOffset(slot, state);
+  const tone = cls.includes('slice-cast-tone-glyph');
   const span = h('span', `slice-cast-slottext ${cls}`.trim(), text);
   vars(span, {
     '--sx': slot.box[0], '--sy': slot.box[1], '--sw': slot.box[2], '--sh': slot.box[3],
     '--fs': slot.fontSize ?? 24, '--ox': ox, '--oy': oy,
+    ...(tone ? { '--tone-nudge': TONE_GLYPH_NUDGE } : {}),
   });
   span.style.color = col(slotRole(slot, state));
-  span.style.fontWeight = String(slot.fontWeight ?? 700);
+  span.style.fontWeight = String(tone ? TONE_GLYPH_WEIGHT : slot.fontWeight ?? 700);
   span.dataset.glyph = '';
   span.dataset.slot = slotName;
   span.dataset.state = state;

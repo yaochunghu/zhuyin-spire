@@ -59,7 +59,7 @@ describe('VS-06 G1 bank (castBank.ts)', () => {
     let seed = 1;
     const rng = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
     for (let i = 0; i < 300; i++) {
-      const correct = [['ㄅ', 'ㄛ', 'ˊ'], ['ㄏ', 'ㄜ', 'ˊ'], ['ㄍ', 'ㄜ', 'ˋ'], ['ㄌ', 'ㄜ', '˙'], ['ㄊ', 'ㄜ', 'ˋ'], ['ㄇ', 'ㄚ']][i % 6]!;
+      const correct = [['ㄅ', 'ㄛ', 'ˊ'], ['ㄏ', 'ㄜ', 'ˊ'], ['ㄍ', 'ㄜ', 'ˋ'], ['˙', 'ㄌ', 'ㄜ'], ['ㄊ', 'ㄜ', 'ˋ'], ['ㄇ', 'ㄚ']][i % 6]!;
       for (const count of [2, 3, 4]) {
         const bank = buildConfusableBank(correct, count, rng);
         const d = distractorsOf(bank, correct);

@@ -10,6 +10,7 @@ import {
   cardArtKeyFor,
 } from '../../src/ui/assets';
 import {
+  cardAriaLabel,
   cardFaceHtml,
   formatCardDescription,
   jobLabel,
@@ -119,8 +120,17 @@ describe('card art', () => {
       for (const [gradeTwo, badge] of [[false, '＋'], [true, '×']] as const) {
         saveMathCastingPreferences({ ...original, gradeTwo });
         for (const level of [0, 1] as const) {
-          expect(cardFaceHtml(resolveCard('ab_m025', level)))
-            .toContain(`<div class="card-art-badge">${badge}</div>`);
+          const def = resolveCard('ab_m025', level);
+          const html = cardFaceHtml(def);
+          expect(html).toContain(`<div class="card-art-badge">${badge}</div>`);
+          expect(html).toContain(`<div class="zhuyin">${badge}</div>`);
+          expect(cardAriaLabel(def)).toBe(`${def.name} ${badge}`);
+          const zhuyin = resolveCard('bo', level);
+          const math = resolveCard('ab_m001', level);
+          expect(cardAriaLabel(zhuyin)).toBe(`注音 ${zhuyin.zhuyin}`);
+          expect(cardFaceHtml(zhuyin)).toContain(`<div class="zhuyin">${zhuyin.zhuyin}</div>`);
+          expect(cardAriaLabel(math)).toBe(math.name);
+          expect(cardFaceHtml(math)).toContain(`<div class="zhuyin">${math.zhuyin}</div>`);
         }
       }
     } finally {
