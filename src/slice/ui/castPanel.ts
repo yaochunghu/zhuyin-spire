@@ -238,7 +238,11 @@ export function createCastPanel(host: CastPanelHost, opts: { voice: boolean }) {
         slot.setAttribute('role', 'img');
         slot.setAttribute('aria-label', REUSED_VS06.emptySlot);
       }
-      if (shown[i] && tokenKind(shown[i]!) === 'tone') slot.dataset.kind = 'tone';
+      if (shown[i] && tokenKind(shown[i]!) === 'tone') {
+        slot.dataset.kind = 'tone';
+        // ˙ (U+02D9) already sits at the optical center; the high-mark nudge would drop it to a period.
+        vars(slot, { '--tone-nudge': shown[i] === '˙' ? 0 : TONE_GLYPH_NUDGE });
+      }
       row.append(slot);
     }
     return row;

@@ -75,8 +75,9 @@
 }
 /* Empty: dashed outline only, no glyph and no fill. Filled: solid edge on the prompt-box fill. */
 .slice-cast-slot[data-filled="true"] { border-style: solid; background: var(--r-prompt-box); }
-/* Tone: 600 like the token glyph; the same high-mark nudge (5/32 em) via padding, box size unchanged. */
-.slice-cast-slot[data-kind="tone"] { font-family: var(--cjk); font-weight: 600; padding-top: calc(2 * 5em / 32); }
+/* Tone: 600 like the token glyph; the same high-mark nudge (--tone-nudge/32 em) via padding, box size unchanged.
+   castPanel.ts sets --tone-nudge 5 for ˊˇˋ and 0 for ˙, which already sits at the optical center. */
+.slice-cast-slot[data-kind="tone"] { font-family: var(--cjk); font-weight: 600; padding-top: calc(2 * var(--tone-nudge, 5) * 1em / 32); }
 
 /* Token bank: faces behind real buttons. Tones sort last (castBank.ts). */
 .slice-cast-bank, .slice-cast-choices {

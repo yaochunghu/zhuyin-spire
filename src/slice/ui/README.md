@@ -158,7 +158,8 @@ correct token after 💡). Tone glyphs use one size, `min(32px, 32 units)`, in e
 state, in a CJK font stack (Noto Sans CJK TC first), so ˇ is U+02C7, never V;
 weight 600 (tokens and filled answer slots; initials/finals stay 700), and in
 tokens the ink drops `TONE_GLYPH_NUDGE` (+5 units) because tone marks sit high in
-the em box.
+the em box. Filled answer slots use the same +5 as padding, except ˙, which has no
+padding nudge so it sits at the optical center.
 
 Flow:
 

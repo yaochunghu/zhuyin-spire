@@ -335,8 +335,8 @@ test('the picture shows only in picture mode (recognize), never in listen modes'
   expect([...modes].sort()).toEqual(['listen', 'picture']);
 });
 
-/** Plays cards across seeds until the open panel's bank offers ˇ. */
-async function openToneBank(page: Page): Promise<boolean> {
+/** Plays cards across seeds until the open panel's bank offers the tone mark (ˇ by default). */
+async function openToneBank(page: Page, mark = 'ˇ'): Promise<boolean> {
   for (const seed of [7, 1, 2, 3, 4, 5, 6, 8, 9, 10]) {
     await openFight(page, seed);
     for (let i = 0; i < 12; i++) {
@@ -347,7 +347,7 @@ async function openToneBank(page: Page): Promise<boolean> {
         continue;
       }
       await card.click();
-      if ((await prompt(page)).choiceTokens.includes('ˇ')) return true;
+      if ((await prompt(page)).choiceTokens.includes(mark)) return true;
       await answerRight(page);
     }
   }
@@ -472,6 +472,51 @@ test('tone glyph ˇ: real U+02C7, fixed ≤ 32px, weight 600, nudged 5 units dow
   expect(selected.role).toBe('var(--r-ink-onPrimary)');
   if (process.env.SHOTS_DIR) await page.screenshot({ path: `${process.env.SHOTS_DIR}/cast-tone-selected.png` });
 });
+
+/** Padding, --tone-nudge, size, weight and ink vs box middles of every filled answer slot. */
+async function filledSlotNudges(page: Page) {
+  return page.locator(`${PANEL} .slice-cast-slot[data-filled="true"]`).evaluateAll((all) => all.map((e) => {
+    const s = getComputedStyle(e);
+    const range = document.createRange();
+    range.selectNodeContents(e);
+    const ink = range.getBoundingClientRect();
+    const box = e.getBoundingClientRect();
+    return {
+      text: e.textContent ?? '', kind: (e as HTMLElement).dataset.kind ?? '', padTop: parseFloat(s.paddingTop),
+      nudge: s.getPropertyValue('--tone-nudge').trim(), fontSize: parseFloat(s.fontSize), weight: s.fontWeight,
+      inkMid: ink.top + ink.height / 2, boxMid: box.top + box.height / 2, boxH: box.height,
+    };
+  }));
+}
+
+test('filled tone slot ˙: no padding nudge, same size and weight as before', async ({ page }) => {
+  expect(await openMen(page), 'the 們 prompt at seed 1').toBe(true);
+  await tapTokens(page, ['˙', 'ㄇ']);
+  const [dot, m] = await filledSlotNudges(page);
+  expect(dot!.text).toBe('˙');
+  expect(dot!.kind).toBe('tone');
+  expect(dot!.nudge).toBe('0');
+  expect(Math.abs(dot!.padTop)).toBeLessThanOrEqual(0.5);
+  // Size unchanged (the 1.75rem slot size, same as ㄇ); weight 600 like every tone slot.
+  expect(m!.text).toBe('ㄇ');
+  expect(dot!.fontSize).toBe(m!.fontSize);
+  expect(dot!.fontSize).toBe(28);
+  expect(dot!.weight).toBe('600');
+  // The line box is centered, not pushed into the lower third of the slot.
+  expect(Math.abs(dot!.inkMid - dot!.boxMid)).toBeLessThanOrEqual(0.5);
+});
+
+for (const mark of ['ˊ', 'ˇ', 'ˋ']) {
+  test(`filled tone slot ${mark}: keeps the +5 padding nudge`, async ({ page }) => {
+    expect(await openToneBank(page, mark), `a bank with ${mark}`).toBe(true);
+    await tapTokens(page, [mark]);
+    const slot = (await filledSlotNudges(page)).find((s) => s.text === mark)!;
+    expect(slot.kind).toBe('tone');
+    expect(slot.nudge).toBe('5');
+    expect(slot.weight).toBe('600');
+    expect(Math.abs(slot.padTop - (2 * 5 / 32) * slot.fontSize)).toBeLessThanOrEqual(0.5);
+  });
+}
 
 /** Overflow, outside-the-viewport and overlapping boxes inside the open panel. */
 async function panelProblems(page: Page): Promise<string[]> {
@@ -656,5 +701,19 @@ test('screenshot: 們 ˙ㄇㄣ with one empty slot at 640x360 and 390x844 (only 
     await tapTokens(page, ['˙', 'ㄇ']);
     await expect(page.locator(`${PANEL} .slice-cast-slot:not([data-filled])`)).toHaveCount(1);
     await page.screenshot({ path: `${dir}/cast-empty-slot-after-${w}x${h}.png` });
+  }
+});
+
+test('screenshot: 們 filled ˙ without the tone nudge at 640x360 and 390x844 (only with SHOTS_DIR)', async ({ page }) => {
+  const dir = process.env.SHOTS_DIR;
+  test.skip(!dir, 'set SHOTS_DIR to save screenshots');
+  await useSettings(page, 'light');
+  for (const [w, h] of [[640, 360], [390, 844]] as const) {
+    await page.setViewportSize({ width: w, height: h });
+    expect(await openMen(page), 'the 們 prompt at seed 1').toBe(true);
+    await tapTokens(page, ['˙', 'ㄇ']);
+    await expect(page.locator(`${PANEL} .slice-cast-slot:not([data-filled])`)).toHaveCount(1);
+    await expect(page.locator(`${PANEL} .slice-cast-slot[data-kind="tone"]`)).toHaveText('˙');
+    await page.screenshot({ path: `${dir}/cast-tone-dot-after-${w}x${h}.png` });
   }
 });
