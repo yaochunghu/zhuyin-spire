@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "item": "VS-A05",
+  "item": "VS-A05-rev1",
   "note": "Intent-chip shells and glyphs, map-node shells, type icons and state marks. Colours are VS-A01 role names only. Glyphs and marks are original; they must not copy Slay the Spire intent or map icons. Pencil-exempt parts are flagged on the recipe nodes.",
   "parts": {
     "group": {
@@ -392,6 +392,66 @@
         }
       ],
       "note": "Lantern (roof, wide brim, body, flame hole, handle). On-theme with 點燈人; not a Slay-the-Spire campfire. The brim keeps it from reading as a bag or a padlock."
+    },
+    "nodeIcon.fightBurst": {
+      "id": "nodeIcon.fightBurst",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "path",
+          "d": "M 0 -9.8 L 0.875 -9.727 L 1.672 -9.213 L 2.187 -7.925 L 2.347 -6.253 L 2.402 -4.989 L 2.633 -4.407 L 2.998 -4.126 L 3.377 -3.866 L 4.002 -3.826 L 5.222 -4.164 L 6.861 -4.529 L 8.245 -4.437 L 8.981 -3.839 L 9.32 -3.028 L 9.522 -2.173 L 9.278 -1.257 L 8.213 -0.369 L 6.672 0.3 L 5.487 0.743 L 5.005 1.142 L 4.85 1.576 L 4.72 2.018 L 4.876 2.624 L 5.574 3.679 L 6.428 5.126 L 6.768 6.47 L 6.426 7.355 L 5.76 7.928 L 5.009 8.384 L 4.062 8.436 L 2.889 7.697 L 1.777 6.438 L 0.989 5.448 L 0.46 5.113 L 0 5.1 L -0.46 5.113 L -0.989 5.448 L -1.777 6.438 L -2.889 7.697 L -4.062 8.436 L -5.009 8.384 L -5.76 7.928 L -6.426 7.355 L -6.768 6.47 L -6.428 5.126 L -5.574 3.679 L -4.876 2.624 L -4.72 2.018 L -4.85 1.576 L -5.005 1.142 L -5.487 0.743 L -6.672 0.3 L -8.213 -0.369 L -9.278 -1.257 L -9.522 -2.173 L -9.32 -3.028 L -8.981 -3.839 L -8.245 -4.437 L -6.861 -4.529 L -5.222 -4.164 L -4.002 -3.826 L -3.377 -3.866 L -2.998 -4.126 L -2.633 -4.407 L -2.402 -4.989 L -2.347 -6.253 L -2.187 -7.925 L -1.672 -9.213 L -0.875 -9.727 Z M -2.9 0 A 2.9 2.9 0 1 1 2.9 0 A 2.9 2.9 0 1 1 -2.9 0 Z",
+          "fill": "$fill",
+          "stroke": "$stroke",
+          "w": "$w",
+          "fillRule": "evenodd"
+        }
+      ],
+      "note": "Rev 1 encounter burst: five rounded lobes, one tip straight up, open centre. No diagonal X (錯號), not a plus, not a sharp 琉 counting star. Even-odd hole so stroke-only next still shows the ring."
+    },
+    "nodeIcon.restLantern": {
+      "id": "nodeIcon.restLantern",
+      "glyph": false,
+      "primitives": [
+        {
+          "op": "circle",
+          "cx": 0,
+          "cy": -13.2,
+          "r": 2.4,
+          "fill": "none",
+          "stroke": "$stroke",
+          "w": "$w"
+        },
+        {
+          "op": "path",
+          "d": "M 0 -9.6 L 0 -11.2",
+          "fill": "none",
+          "stroke": "$stroke",
+          "w": "$w"
+        },
+        {
+          "op": "path",
+          "d": "M -4.6 -9.6 Q 0 -10.8 4.6 -9.6 L 5.2 -9.2 Q 11.6 -5.8 11.8 -4.6 L -11.8 -4.6 Q -11.6 -5.8 -5.2 -9.2 Z",
+          "fill": "$fill",
+          "stroke": "$stroke",
+          "w": "$w"
+        },
+        {
+          "op": "path",
+          "d": "M -11.1 -5.3 H 11.1 A 1.3 1.3 0 0 1 12.4 -4 V -3.8 A 1.3 1.3 0 0 1 11.1 -2.5 H -11.1 A 1.3 1.3 0 0 1 -12.4 -3.8 V -4 A 1.3 1.3 0 0 1 -11.1 -5.3 Z",
+          "fill": "$fill",
+          "stroke": "$stroke",
+          "w": "$w"
+        },
+        {
+          "op": "path",
+          "d": "M -2.3 -3.8 H 2.3 A 2.8 2.8 0 0 1 5.1 -1 V 8.6 A 2.8 2.8 0 0 1 2.3 11.4 H -2.3 A 2.8 2.8 0 0 1 -5.1 8.6 V -1 A 2.8 2.8 0 0 1 -2.3 -3.8 Z M 0 -1.2 C 3.7 3.3 3.7 7 0 8.6 C -3.7 7 -3.7 3.3 0 -1.2 Z",
+          "fill": "$fill",
+          "stroke": "$stroke",
+          "w": "$w",
+          "fillRule": "evenodd"
+        }
+      ],
+      "note": "Rev 1 點燈人 lantern: hanging hook and ring, a wide flared shade/brim, a narrower body, and a large teardrop flame window (even-odd hole so it reads on gold and in stroke-only next). Not a trash bin, pot, bag, or STS campfire. Hook clears the current pin."
     },
     "nodeIcon.boss": {
       "id": "nodeIcon.boss",
