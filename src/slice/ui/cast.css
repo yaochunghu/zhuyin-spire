@@ -72,9 +72,9 @@
 .slice-cast-slot {
   min-width: 3rem; height: 3rem; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
   font-size: 1.75rem; font-weight: 700; border: 2px dashed var(--r-prompt-edge); border-radius: .5rem;
-  background: var(--r-prompt-box);
 }
-.slice-cast-slot[data-filled="true"] { border-style: solid; }
+/* Empty: dashed outline only, no glyph and no fill. Filled: solid edge on the prompt-box fill. */
+.slice-cast-slot[data-filled="true"] { border-style: solid; background: var(--r-prompt-box); }
 /* Tone: 600 like the token glyph; the same high-mark nudge (5/32 em) via padding, box size unchanged. */
 .slice-cast-slot[data-kind="tone"] { font-family: var(--cjk); font-weight: 600; padding-top: calc(2 * 5em / 32); }
 

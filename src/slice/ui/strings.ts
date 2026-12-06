@@ -77,6 +77,8 @@ export const REUSED_VS06 = {
   continue: '繼續 ▶',
   // src/game/coach.ts:121 (再算一次 title; VS-A06 cast.again label)
   again: '再算一次',
+  // src/ui/screens.ts:724 (potion belt empty slot label; here an empty answer slot's aria-label)
+  emptySlot: '空格',
 } as const;
 
 /**

@@ -230,9 +230,14 @@ export function createCastPanel(host: CastPanelHost, opts: { voice: boolean }) {
       row.setAttribute('aria-label', `${REUSED_VS05.answer} ${prompt.correctSpell}`);
     }
     for (let i = 0; i < Math.max(needed(), shown.length); i++) {
-      const slot = h('span', 'slice-cast-slot', shown[i] ?? '·');
+      const slot = h('span', 'slice-cast-slot', shown[i]);
       slot.dataset.glyph = '';
       if (shown[i]) slot.dataset.filled = 'true';
+      else {
+        // role=img so the 空格 name is exposed; a bare span's aria-label is often ignored.
+        slot.setAttribute('role', 'img');
+        slot.setAttribute('aria-label', REUSED_VS06.emptySlot);
+      }
       if (shown[i] && tokenKind(shown[i]!) === 'tone') slot.dataset.kind = 'tone';
       row.append(slot);
     }
