@@ -22,6 +22,8 @@ import monsterSlime from '../render/recipes/a04/monster.slime.json';
 import monsterGuardian from '../render/recipes/a04/monster.guardian.json';
 import monsterParts from '../render/recipes/a04/parts.json';
 import { REUSED_VS05 } from './strings';
+import { SLICE_CONFIG } from '../run/config';
+import type { SliceRun } from '../run/run';
 
 /* ---------- art packs (each with its own part table) ---------- */
 
@@ -120,6 +122,25 @@ export function chipsForEnemy(unit: EnemyUnit, combat: CombatState): ChipView[] 
   // Reused: src/ui/enemyCues.ts:31 '叫朋友來'.
   if (cues.includes('summon')) chips.push({ kind: 'summon', label: intentCueTitle(['summon']) });
   return chips;
+}
+
+/** Capture HP before an action so a view can play hurt animations afterwards. */
+export function enemyHpSnapshot(combat: CombatState): Record<string, number> {
+  return Object.fromEntries(combat.enemies.map((unit) => [unit.id, unit.hp]));
+}
+
+export function hurtEnemyIds(before: Readonly<Record<string, number>>, combat: CombatState): string[] {
+  return combat.enemies.filter((unit) => unit.alive && unit.hp > 0 &&
+    Object.hasOwn(before, unit.id) && unit.hp < before[unit.id]!).map((unit) => unit.id);
+}
+
+export function defeatedBoss(run: SliceRun): EnemyUnit | null {
+  if (run.encounter !== SLICE_CONFIG.lineup.boss || run.phase !== 'reward') return null;
+  return run.combat?.enemies.find((unit) => ENEMIES[unit.defId]?.isBoss && !unit.alive && unit.hp === 0) ?? null;
+}
+
+export function bossPhase(unit: EnemyUnit): 1 | 2 {
+  return (unit.phase ?? 0) > 0 ? 2 : 1;
 }
 
 /** Pose held on the board: defeated when down; the boss holds bigHit while its chip says heavy. */

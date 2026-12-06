@@ -31,7 +31,7 @@ export default defineConfig({
     },
     {
       name: 'slice-battle',
-      testMatch: /slice-(battle|vs07)\.spec\.ts/,
+      testMatch: /slice-(battle|vs07|vs08)\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } },
     },
     {

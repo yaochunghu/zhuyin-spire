@@ -127,6 +127,8 @@ export function fitSlotFont(slot: CastSlot, chars: number, lineHeight = 1.2): nu
 /* ---------- FX ---------- */
 
 const EASE: Record<string, (u: number) => number> = {
+  // Only the VS-A03/A04 recipes use ease-in (the monsters' defeated state).
+  'ease-in': (u) => u * u,
   'ease-out': (u) => 1 - (1 - u) * (1 - u),
   'ease-in-out': (u) => (u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u)),
 };
@@ -166,7 +168,7 @@ export function fxFrame(keyframes: readonly FxKeyframe[], t: number): FxFrame {
 export interface NodeXf { x: number; y: number; angle: number; sx: number; sy: number }
 
 /** Each node's transform in a pose (merge rule, as Art's VS-A06 preview applies poses). */
-export function poseTransforms(recipe: CastRecipe, pose: string): Map<string, NodeXf> {
+export function poseTransforms(recipe: ArtRecipe, pose: string): Map<string, NodeXf> {
   const out = new Map<string, NodeXf>();
   const walk = (node: ArtNode): void => {
     if (node.visible === false) return;
