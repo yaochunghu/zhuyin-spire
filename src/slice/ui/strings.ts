@@ -105,13 +105,13 @@ export const REUSED_VS05 = {
   block: '護盾',
   // src/ui/combatView.ts:635 (battlefield aria-label)
   battlefield: '戰鬥場地',
-  // src/ui/cards.ts:69 (cardAriaLabel: `注音 ${def.zhuyin}`)
+  // src/ui/cards.ts:70 (cardAriaLabel: `注音 ${def.zhuyin}`)
   zhuyin: '注音',
-  // src/ui/cards.ts:27 (typeLabel attack)
+  // src/ui/cards.ts:28 (typeLabel attack)
   typeAttack: '攻擊',
-  // src/ui/cards.ts:28 (typeLabel block)
+  // src/ui/cards.ts:29 (typeLabel block)
   typeBlock: '防守',
-  // src/ui/cards.ts:30 (typeLabel skill)
+  // src/ui/cards.ts:31 (typeLabel skill)
   typeSkill: '技能',
   // src/ui/castView.ts:314 (cast kid line)
   spell: '拼注音',
