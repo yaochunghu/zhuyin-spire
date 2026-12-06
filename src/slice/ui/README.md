@@ -155,7 +155,10 @@ plain slice buttons ≥ 64px). Glyphs, the word, the read-aloud line and labels 
 live HTML text on the slot boxes. Token poses idle / pressed (pointer down) /
 selected (tapped, gold, `ink.onPrimary` text, 2 units lower) / hint (the next
 correct token after 💡). Tone glyphs use one size, `min(32px, 32 units)`, in every
-state, in a CJK font stack (Noto Sans CJK TC first), so ˇ is U+02C7, never V.
+state, in a CJK font stack (Noto Sans CJK TC first), so ˇ is U+02C7, never V;
+weight 600 (tokens and filled answer slots; initials/finals stay 700), and in
+tokens the ink drops `TONE_GLYPH_NUDGE` (+5 units) because tone marks sit high in
+the em box.
 
 Flow:
 
