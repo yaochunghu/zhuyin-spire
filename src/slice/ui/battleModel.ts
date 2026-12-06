@@ -203,7 +203,7 @@ export function cardFace(card: CombatCard, combat: CombatState): CardFace {
     glyph: def.zhuyin,
     // Shipped card text (src/data/cards.ts RESONANCE_LIVE_PRESENTATION).
     effect: effectLines(def.description),
-    // `注音 ㄅ` is the shipped cardAriaLabel (src/ui/cards.ts:69), plus name and cost.
+    // `注音 ㄅ` is the shipped cardAriaLabel (src/ui/cards.ts:70), plus name and cost.
     label: `${REUSED_VS05.zhuyin} ${def.zhuyin}，${def.name}，${REUSED_VS05.energy} ${cost}`,
   };
 }

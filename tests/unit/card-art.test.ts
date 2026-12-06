@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CARDS, getCard, resolveCard, type CardDef } from '../../src/data/cards';
+import { getMathCastingPreferences, saveMathCastingPreferences } from '../../src/game/profiles';
 import {
   CARD_ART,
   CARD_ART_BY_CARD_ID,
@@ -45,6 +46,16 @@ function emojiCardFaceHtml(def: CardDef | ReturnType<typeof getCard>, cost = def
 }
 
 describe('card art', () => {
+  beforeEach(() => {
+    const values = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (key: string) => values.get(key) ?? null,
+      setItem: (key: string, value: string) => values.set(key, value),
+      removeItem: (key: string) => values.delete(key),
+    });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
   it('maps exactly the twenty-seven Ryuu cards ab_m001..ab_m027, one art key each', () => {
     expect(Object.keys(CARD_ART_BY_CARD_ID).sort()).toEqual(RYUU_ART_CARD_IDS);
     const keys = Object.values(CARD_ART_BY_CARD_ID);
@@ -88,7 +99,9 @@ describe('card art', () => {
         expect(html).toContain('class="card-art has-art"');
         expect(html).toContain('class="card-art-window"');
         expect(html).toContain(CARD_ART[CARD_ART_BY_CARD_ID[id]].src);
-        expect(html).toContain(`<div class="card-art-badge">${def.zhuyin}</div>`);
+        if (id !== 'ab_m025') {
+          expect(html).toContain(`<div class="card-art-badge">${def.zhuyin}</div>`);
+        }
         expect(html).toContain(`<div class="cost" aria-hidden="true">${def.cost}</div>`);
         expect(html).toContain(`<div class="card-name">${def.name}</div>`);
         expect(html).toContain(formatCardDescription(def));
@@ -98,6 +111,21 @@ describe('card art', () => {
       }
     }
     expect(cardArtHtml('ab_m001')).toContain('data-art-key="card:cardAbM001"');
+  });
+
+  it('uses the bound family for the m025 badge under both grade-two settings', () => {
+    const original = getMathCastingPreferences();
+    try {
+      for (const [gradeTwo, badge] of [[false, '＋'], [true, '×']] as const) {
+        saveMathCastingPreferences({ ...original, gradeTwo });
+        for (const level of [0, 1] as const) {
+          expect(cardFaceHtml(resolveCard('ab_m025', level)))
+            .toContain(`<div class="card-art-badge">${badge}</div>`);
+        }
+      }
+    } finally {
+      saveMathCastingPreferences(original);
+    }
   });
 
   it('leaves every card without art on its exact emoji face', () => {

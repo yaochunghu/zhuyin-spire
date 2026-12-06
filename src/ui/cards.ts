@@ -1,4 +1,5 @@
-import { getCard, type CardDef, type CardJob } from '../data/cards';
+import { getCard, getCardCastBinding, type CardDef, type CardJob } from '../data/cards';
+import { getMathCastingPreferences } from '../game/profiles';
 import { cardArtHtml } from './assets';
 
 const JOB_LABELS: Record<CardJob, { icon: string; label: string }> = {
@@ -69,6 +70,14 @@ export function cardAriaLabel(def: CardDef): string {
   return `注音 ${def.zhuyin}`;
 }
 
+function cardArtBadge(def: CardDef): string {
+  if (def.id !== 'ab_m025') return def.zhuyin;
+  const family = getCardCastBinding(def, 'math', getMathCastingPreferences()).adaptiveFamily;
+  if (family === 'add100') return '＋';
+  if (family === 'g2Times') return '×';
+  return def.zhuyin;
+}
+
 /**
  * StS-style card face: cost · type · 注音 art · name plate · description box.
  * Text/emoji, or a painted 4:3 window for cards in CARD_ART_BY_CARD_ID —
@@ -93,7 +102,7 @@ export function cardFaceHtml(
       <div class="card-art-window">
         <div class="card-art-frame">
           ${art}
-          <div class="card-art-badge">${def.zhuyin}</div>
+          <div class="card-art-badge">${cardArtBadge(def)}</div>
         </div>
       </div>
     </div>`
