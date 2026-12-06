@@ -170,7 +170,8 @@ Flow:
    shows 請大人念：「word」 (castView.ts:54 wording) when Web Speech is missing,
    the prompt is a `speechFallback` prompt, or speech.ts fires
    `zhuyin-speech-fallback` with this cue's speechText.
-4. Tap tokens into the 拼寫區 slots; ⌫ 倒退, 🗑️ 清空, ✓ 送出 (enabled once every
+4. Tap tokens into the 拼寫區 slots (an empty slot is a dashed outline with no
+   glyph or fill, aria-label 空格; a filled one is solid on the prompt-box fill); ⌫ 倒退, 🗑️ 清空, ✓ 送出 (enabled once every
    slot is filled; no auto-submit, no timer).
 5. 💡 家長協助（顯示完整拼法，本場一次）: `useHint` once per fight; shows 答案：spelling,
    lights the next token; then 家長協助已用完 and the bulb `off`.

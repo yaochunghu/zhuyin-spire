@@ -354,6 +354,68 @@ async function openToneBank(page: Page): Promise<boolean> {
   return false;
 }
 
+/** Seed 1: plays cards until the open prompt is 們 / ˙ㄇㄣ (about the second card). */
+async function openMen(page: Page): Promise<boolean> {
+  await openFight(page, 1);
+  for (let i = 0; i < 12; i++) {
+    if ((await saved(page)).phase !== 'fight') break;
+    const card = page.locator('.slice-card:not(:disabled)').first();
+    if (!(await card.count())) {
+      await page.locator('[data-battle="end-turn"]').click();
+      continue;
+    }
+    await card.click();
+    if ((await prompt(page)).answerTokens.join('') === '˙ㄇㄣ') return true;
+    await answerRight(page);
+  }
+  return false;
+}
+
+/** Text, aria-label and fill of every answer slot in the open panel. */
+async function slotInfo(page: Page) {
+  return page.locator(`${PANEL} .slice-cast-slot`).evaluateAll((all) => all.map((e) => {
+    const s = getComputedStyle(e);
+    return {
+      text: e.textContent ?? '', label: e.getAttribute('aria-label'), role: e.getAttribute('role'),
+      filled: (e as HTMLElement).dataset.filled === 'true',
+      border: s.borderTopStyle, bg: s.backgroundColor, w: e.getBoundingClientRect().width, h: e.getBoundingClientRect().height,
+    };
+  }));
+}
+
+test('empty answer slots: no · or ˙ placeholder, dashed with no fill, labelled 空格; filled slots unchanged', async ({ page }) => {
+  expect(await openMen(page), 'the 們 prompt at seed 1').toBe(true);
+  expect((await prompt(page)).answerTokens).toEqual(['˙', 'ㄇ', 'ㄣ']);
+  const fresh = await slotInfo(page);
+  expect(fresh).toHaveLength(3);
+  for (const s of fresh) {
+    expect(s.text).toBe('');
+    expect(s.text).not.toMatch(/[·˙]/);
+    expect(s.label).toBe('空格');
+    expect(s.role).toBe('img');
+    expect(s.border).toBe('dashed');
+    expect(s.bg).toBe('rgba(0, 0, 0, 0)');
+  }
+  await tapTokens(page, ['˙', 'ㄇ']);
+  const one = await slotInfo(page);
+  expect(one.map((s) => s.text)).toEqual(['˙', 'ㄇ', '']);
+  for (const s of one.filter((x) => x.filled)) {
+    expect(s.label).not.toBe('空格');
+    expect(s.border).toBe('solid');
+    expect(s.bg).not.toBe('rgba(0, 0, 0, 0)');
+  }
+  const empty = one[2]!;
+  expect(empty.filled).toBe(false);
+  expect(empty.text).not.toMatch(/[·˙]/);
+  expect(empty.label).toBe('空格');
+  expect(empty.role).toBe('img');
+  expect(empty.border).toBe('dashed');
+  expect(empty.bg).toBe('rgba(0, 0, 0, 0)');
+  // Same box whether empty or filled.
+  expect(Math.abs(empty.w - one[1]!.w)).toBeLessThanOrEqual(0.5);
+  expect(Math.abs(empty.h - one[1]!.h)).toBeLessThanOrEqual(0.5);
+});
+
 test('tone glyph ˇ: real U+02C7, fixed ≤ 32px, weight 600, nudged 5 units down, same size idle and selected (only a 2-unit drop)', async ({ page }) => {
   expect(await openToneBank(page), 'a bank with ˇ').toBe(true);
   const measure = () => page.evaluate(() => {
@@ -581,5 +643,18 @@ test('screenshot: selected ˇ at 640x360 and 390x844 (only with SHOTS_DIR)', asy
     await expect(page.locator(`${PANEL} .slice-cast-token[data-token="ˇ"]`)).toHaveAttribute('data-state', 'selected');
     await expect(page.locator(`${PANEL} .slice-cast-slot[data-kind="tone"]`)).toHaveText('ˇ');
     await page.screenshot({ path: `${dir}/cast-tone-selected-${w}x${h}.png` });
+  }
+});
+
+test('screenshot: 們 ˙ㄇㄣ with one empty slot at 640x360 and 390x844 (only with SHOTS_DIR)', async ({ page }) => {
+  const dir = process.env.SHOTS_DIR;
+  test.skip(!dir, 'set SHOTS_DIR to save screenshots');
+  await useSettings(page, 'light');
+  for (const [w, h] of [[640, 360], [390, 844]] as const) {
+    await page.setViewportSize({ width: w, height: h });
+    expect(await openMen(page), 'the 們 prompt at seed 1').toBe(true);
+    await tapTokens(page, ['˙', 'ㄇ']);
+    await expect(page.locator(`${PANEL} .slice-cast-slot:not([data-filled])`)).toHaveCount(1);
+    await page.screenshot({ path: `${dir}/cast-empty-slot-after-${w}x${h}.png` });
   }
 });
