@@ -96,7 +96,10 @@ rock) 96, boss (guardian) 160, hero 112; the svg is the whole recipe viewBox at
 `viewBox height × board / designBodyH`, its foot anchor on the bottom centre of a
 body-sized box. One shared `--board-scale` (from a ResizeObserver, 0.3 to 1.5)
 fits the board to the free space, growing or shrinking everyone alike, so the boss
-stays ~1.67× fodder. Hand cards are sized so the effect line is at least 11 CSS px
+stays ~1.67× fodder. In narrow portrait the board stacks (`--board-stack: 1`):
+the hero gets its own row and the enemies a full-width row below, with 14px stats
+and tighter padding and gaps, and the scale is solved for both rows together, so
+three slimes fit 390×844 at ~0.8 instead of the 0.3 floor. Hand cards are sized so the effect line is at least 11 CSS px
 at 1280×720 and 1024×768, and at least 9 px on the phone sizes.
 
 **Bindings.** `slimeWeak` → `monster.slime`, `bat` → `monster.bat`, `rock` →
@@ -208,3 +211,12 @@ Reward and rest show a heading, one action and the read-only map:
 - reward: 回到地圖 calls `pickReward(run, 'skip')`.
 - rest: 休息 calls `rest(run)`.
 - end: win line or `FAINT_TEXT` (faint is the VS-09 ending), and 回到標題.
+
+## Normal fights and fork (VS-07)
+
+The map routes the opening pair to 蝠與黏液 or 石怪小隊, then to 史萊姆小隊. The
+normal enemies use the VS-A04 bat, rock and slime recipes on the VS-05/06 board.
+After the fork, `branchTaken` marks the chosen node 完成 and the other 沒走.
+VS-07 unit tests cover both paths, seeded replay through save/load and intent
+resolution; browser tests cover play, targeting, map state and board sizes in both
+themes. Reward and later screens remain VS-09 stubs; boss behavior is VS-08.

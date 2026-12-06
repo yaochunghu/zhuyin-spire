@@ -52,6 +52,7 @@ function simulate(seed: number, personaId: ChildPersonaId, roundtrip: boolean, e
   const log: string[] = [];
   let resumed = false;
   let checkpointReached = false;
+  let branch: string | null = null;
   while (s.phase !== 'end' && steps < 2000) {
     steps++;
     const checkpoint = ['map', 'reward', 'rest'].includes(s.phase);
@@ -87,6 +88,10 @@ function simulate(seed: number, personaId: ChildPersonaId, roundtrip: boolean, e
       }, random);
       assert(id, 'no node');
       chooseNode(s, id);
+      if (choices.length > 1) {
+        branch = id;
+        assert(JSON.stringify(s.combat!.enemies.map((e) => e.defId)) === JSON.stringify(sliceEncounter(id)!.enemyIds), `wrong pack: ${id}`);
+      }
       if (id !== SLICE_CONFIG.lineup.rest) fights++;
       log.push(`node:${id}`);
       played = 0;
@@ -149,7 +154,7 @@ function simulate(seed: number, personaId: ChildPersonaId, roundtrip: boolean, e
     assert(fights === 4 && rests === 1 && rewards === 4, 'invalid winning shape');
   }
   log.push(JSON.stringify(s));
-  return { log: JSON.stringify(log), ending: s.ending, steps, casts, ms, maxStreak, checkpointReached };
+  return { log: JSON.stringify(log), ending: s.ending, steps, casts, ms, maxStreak, checkpointReached, branch };
 }
 
 export function nextWrongStreak(streak: number, correct: boolean): number {
@@ -187,6 +192,7 @@ export function main(): string {
       assert(a.log === b.log, `replay mismatch ${id} ${seed}`);
       return a;
     });
+    lines.push(`fork ${label}: ${SLICE_CONFIG.lineup.fork.map((branch) => `${branch}=${runs.filter((r) => r.branch === branch).length}`).join(' ')} (runs reaching fork)`);
     const wins = runs.filter((r) => r.ending === 'win').length;
     lines.push(
       `${label}\t${n}\t${(100 * wins / n).toFixed(1)}\t${(100 * (n - wins) / n).toFixed(1)}` +
