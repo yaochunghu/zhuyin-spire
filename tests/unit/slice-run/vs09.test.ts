@@ -168,8 +168,11 @@ describe('VS-A08 rev1 end-screen wiring', () => {
     expect(copy.NEW_VS09_STRINGS.stickerLabel).toBe('今天的音');
     expect(source).toMatch(/h\('p', 'slice-end-heading', NEW_VS09_STRINGS\.stickerLabel\)/);
     expect(source).toMatch(/dataset\.end = 'heading'/);
-    // DOM order in the side column: heading, praise, then the gifts box.
-    expect(source).toMatch(/side\.append\(giftsHeading, praise\);\s*if \(gifts\.childElementCount\) side\.append\(gifts\);/);
+    // Heading is created only when there are stickers; the zero case has praise alone.
+    expect(source).toMatch(/if \(model\.stickers\.length\) \{[\s\S]*?giftsHeading = h\('p', 'slice-end-heading'/);
+    expect(source).toMatch(/if \(giftsHeading\) side\.append\(giftsHeading\);\s*side\.append\(praise\);/);
+    // DOM order when stickers exist: heading, praise, then the gifts box.
+    expect(source).toMatch(/side\.append\(praise\);\s*if \(gifts\.childElementCount\) side\.append\(gifts\);/);
     // Stickers carry only the live glyph.
     expect(source).not.toMatch(/slots\.label/);
     expect(source).not.toMatch(/'label'/);

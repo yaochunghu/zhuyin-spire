@@ -161,16 +161,22 @@ async function expectEndCounts(page: Page) {
   expect(await praise.evaluate((e) => [e.tagName, e.closest('svg'), getComputedStyle(e).filter, parseFloat(getComputedStyle(e).fontSize) >= 16]))
     .toEqual(['P', null, 'none', true]);
   await expect(page.locator('[data-screen-heading]')).not.toHaveText(await praise.textContent() ?? '');
-  // 今天的音 once, as a live 14 px gifts heading (a p, not an h2, not in an svg) directly before the praise.
+  // 今天的音 once when there are stickers, as a live 14 px gifts heading (a p, not
+  // an h2, not in an svg) directly before the praise. With no stickers, omit it.
   const heading = page.locator('[data-end="heading"]');
-  await expect(heading).toHaveCount(1);
-  await expect(heading).toHaveText(STICKER_LABEL);
-  await expect(heading).toBeVisible();
   await expect(praise).toBeVisible();
-  expect(await heading.evaluate((e) => [e.tagName, e.closest('svg'), getComputedStyle(e).fontSize, getComputedStyle(e).fontWeight]))
-    .toEqual(['P', null, '14px', '700']);
-  await expect(heading.locator('xpath=following-sibling::*[1]')).toHaveAttribute('data-end', 'praise');
   expect(await page.locator('h2').count()).toBe(1);
+  if (symbols.length) {
+    await expect(heading).toHaveCount(1);
+    await expect(heading).toHaveText(STICKER_LABEL);
+    await expect(heading).toBeVisible();
+    expect(await heading.evaluate((e) => [e.tagName, e.closest('svg'), getComputedStyle(e).fontSize, getComputedStyle(e).fontWeight]))
+      .toEqual(['P', null, '14px', '700']);
+    await expect(heading.locator('xpath=following-sibling::*[1]')).toHaveAttribute('data-end', 'praise');
+  } else {
+    await expect(heading).toHaveCount(0);
+    await expect(page.locator('.slice-end-heading')).toHaveCount(0);
+  }
   // No sticker carries 今天的音 or a label slot.
   await expect(page.locator('.slice-sticker text[data-slot="label"]')).toHaveCount(0);
   expect(await page.locator('.slice-sticker svg').evaluateAll((all) => all.some((e) => e.textContent!.includes('今天的音')))).toBe(false);
@@ -390,8 +396,9 @@ test('faint ending with zero correct: 下次再一起認注音, no stickers, 0 c
   await expect(page.locator('svg.slice-end-hero')).toHaveAttribute('data-pose', 'faint');
   expect(await page.evaluate(() => document.body.innerText)).not.toContain('好棒');
   await expect(page.locator('.slice-keepsake')).toHaveCount(0);
-  // No right answer yet: no sticker row at all, the invite, and zero counts.
+  // No right answer yet: no sticker row, no 今天的音 heading, the invite, and zero counts.
   await expect(page.locator('.slice-stickers')).toHaveCount(0);
+  await expect(page.locator('[data-end="heading"], .slice-end-heading')).toHaveCount(0);
   await expect(page.locator('[data-end="praise"]')).toHaveText(PRAISE_NONE);
   expect(await expectEndCounts(page)).toEqual({ right: 0, wrong: 0, known: 0 });
   await expect(page.locator('[data-end="adult"] p')).toHaveText('答對 0 題，答錯 0 題，認得 0 個音');

@@ -272,9 +272,13 @@ export function endView(run: SliceRun): ScreenView {
     gifts.append(list);
   }
   // 今天的音 once, as live gifts-column text over the praise (layout.end heading
-  // slot, 14 px CSS); a p, since the message stays the screen's one h2.
-  const giftsHeading = h('p', 'slice-end-heading', NEW_VS09_STRINGS.stickerLabel);
-  giftsHeading.dataset.end = 'heading';
+  // slot, 14 px CSS); a p, since the message stays the screen's one h2. Omitted
+  // when there are no stickers: the praise line stands alone (Lead, 2026-12-07).
+  let giftsHeading: HTMLElement | null = null;
+  if (model.stickers.length) {
+    giftsHeading = h('p', 'slice-end-heading', NEW_VS09_STRINGS.stickerLabel);
+    giftsHeading.dataset.end = 'heading';
+  }
   // Praise (live text, both endings): names the stickers that follow it, or
   // invites the child back when there are none. Not the heading.
   const praise = h('p', 'slice-end-praise', model.praise);
@@ -286,7 +290,8 @@ export function endView(run: SliceRun): ScreenView {
   adult.dataset.end = 'adult';
   adult.append(h('summary', undefined, model.adult.label), h('p', undefined, model.adult.text));
   // Faint (or a win with nothing to show): no empty gift box, the buttons sit by the art.
-  side.append(giftsHeading, praise);
+  if (giftsHeading) side.append(giftsHeading);
+  side.append(praise);
   if (gifts.childElementCount) side.append(gifts);
   else main.dataset.gifts = 'none';
   side.append(actions, adult);
