@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { waitForFiniteAnimations } from './waitForFiniteAnimations';
 
 /* VS-09 reward, rest and both endings (win, faint) with 今天的音 and 再玩一次. Flag on (?slice=1). */
 
@@ -532,9 +533,9 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       for (const viewport of VIEWPORTS) {
         await page.setViewportSize(viewport);
-        await page.waitForTimeout(100);
+        await waitForFiniteAnimations(page);
         const where = `${state} ${viewport.width}x${viewport.height} ${theme}`;
-        expect(await layoutProblems(page), where).toEqual([]);
+        await expect.poll(() => layoutProblems(page), { message: where }).toEqual([]);
         expect(await smallButtons(page), where).toEqual([]);
         await childCopy(page);
       }
@@ -544,19 +545,18 @@ for (const theme of ['light', 'dark'] as const) {
 }
 
 test('the campfire breathes, and holds still under reduced motion', async ({ page }) => {
+  await page.clock.install();
   await page.setViewportSize(PLAY);
   await useTheme(page, 'light');
   await seed(page, 'rest');
   const flame = page.locator('svg.slice-campfire g[data-node="flame"]');
   const read = () => flame.getAttribute('transform');
   const a = await read();
-  await page.waitForTimeout(400);
-  expect(await read()).not.toBe(a);
+  await expect.poll(read).not.toBe(a);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.waitForTimeout(100);
+  await expect.poll(read).toBe('translate(160 188) rotate(0) scale(1 1)');
   const still = await read();
-  expect(still).toBe('translate(160 188) rotate(0) scale(1 1)');
-  await page.waitForTimeout(300);
+  await page.clock.runFor(300);
   expect(await read()).toBe(still);
 });
 
@@ -572,7 +572,7 @@ test('screenshots for review (only with SHOTS_DIR)', async ({ page }) => {
       if (!shots.has(state)) return;
       for (const viewport of SHOT_SIZES) {
         await page.setViewportSize(viewport);
-        await page.waitForTimeout(150);
+        await waitForFiniteAnimations(page);
         await page.screenshot({ path: `${dir}/${state}-${viewport.width}x${viewport.height}-${theme}.png` });
       }
       await page.setViewportSize(PLAY);

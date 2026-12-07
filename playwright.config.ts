@@ -19,29 +19,10 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
+    // Every slice spec runs once at the shared desktop viewport.
     {
-      name: 'slice-shell-desktop',
-      testMatch: /slice-shell\.spec\.ts/,
-      use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } },
-    },
-    {
-      name: 'slice-map',
-      testMatch: /slice-map\.spec\.ts/,
-      use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } },
-    },
-    {
-      name: 'slice-battle',
-      testMatch: /slice-(battle|vs07|vs08|vs09)\.spec\.ts/,
-      use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } },
-    },
-    {
-      name: 'slice-cast',
-      testMatch: /slice-cast\.spec\.ts/,
-      use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } },
-    },
-    {
-      name: 'slice-render-desktop',
-      testMatch: /slice-render\.spec\.ts/,
+      name: 'slice-desktop',
+      testMatch: /slice-.*\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } },
     },
     {

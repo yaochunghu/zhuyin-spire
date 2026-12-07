@@ -36,7 +36,7 @@ test('master limiter: threshold −1 dB, ratio 20, attack 3 ms, release 100 ms',
 
 test('voice ducks sfx −6 dB and music −12 dB, leaves taps alone, then recovers', async ({ page }) => {
   await page.evaluate(() => window.__mix!.setVoiceActivity('clip', true));
-  await page.waitForTimeout(300);
+  await expect.poll(() => page.evaluate(() => 20 * Math.log10(window.__mix!.getMixSnapshot().buses!.music))).toBeCloseTo(-12, 0);
   const ducked = await page.evaluate(() => window.__mix!.getMixSnapshot().buses!);
   expect(20 * Math.log10(ducked.sfx)).toBeCloseTo(-6, 0);
   expect(20 * Math.log10(ducked.music)).toBeCloseTo(-12, 0);
@@ -44,7 +44,7 @@ test('voice ducks sfx −6 dB and music −12 dB, leaves taps alone, then recove
   expect(ducked.voice).toBeCloseTo(1, 3);
 
   await page.evaluate(() => window.__mix!.setVoiceActivity('clip', false));
-  await page.waitForTimeout(700);
+  await expect.poll(() => page.evaluate(() => window.__mix!.getMixSnapshot().buses!.music)).toBeCloseTo(1, 2);
   const back = await page.evaluate(() => window.__mix!.getMixSnapshot().buses!);
   expect(back.sfx).toBeCloseTo(1, 2);
   expect(back.music).toBeCloseTo(1, 2);
@@ -69,11 +69,12 @@ test('card description + 3 quick taps: taps at full level, ding at once on the d
 });
 
 test('a correct answer inside a math prompt: the ding waits for the prompt + 150 ms', async ({ page }) => {
+  await page.clock.install();
   await page.evaluate(() => {
     window.__mix!.setVoiceActivity('clip', true, true);
     window.__mix!.sfx.ding();
   });
-  await page.waitForTimeout(400);
+  await page.clock.runFor(400);
   expect(await page.evaluate(() => window.__mix!.getMixSnapshot())).toMatchObject({ held: ['ding'], shots: [] });
   await page.evaluate(() => window.__mix!.setVoiceActivity('clip', false));
   await expect.poll(() => page.evaluate(() => window.__mix!.getMixSnapshot().shots.length)).toBe(1);

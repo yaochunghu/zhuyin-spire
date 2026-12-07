@@ -278,6 +278,7 @@ test('horizontal card movement does not cast and the pause menu freezes auto-sub
   page,
 }) => {
   test.setTimeout(90_000);
+  await page.clock.install();
   await openTutorial(page);
   const card = page.getByRole('button', { name: '注音 ㄇ', exact: true });
   const box = (await card.boundingBox())!;
@@ -335,7 +336,7 @@ test('horizontal card movement does not cast and the pause menu freezes auto-sub
   await expect(page.locator('.cast-screen')).toBeVisible();
   await enterHintedSpellAndOpenPauseMenu(page);
   await expect(page.getByRole('dialog', { name: '注音暫停' })).toBeVisible();
-  await page.waitForTimeout(700);
+  await page.clock.runFor(700);
   await expect(page.locator('.spell-reveal-overlay')).toHaveCount(0);
   await page.getByRole('button', { name: '▶️ 繼續玩' }).click({ force: true });
   // The resumed auto-submit is 380ms, but phone WebKit has shown this reveal
@@ -344,7 +345,7 @@ test('horizontal card movement does not cast and the pause menu freezes auto-sub
   await expect(page.locator('.spell-reveal-overlay')).toBeVisible();
 
   await page.getByRole('button', { name: '開啟暫停選單' }).click({ force: true });
-  await page.waitForTimeout(2_100);
+  await page.clock.runFor(2_100);
   await expect(page.locator('.spell-reveal-overlay')).toBeVisible();
   await page.getByRole('button', { name: '▶️ 繼續玩' }).click({ force: true });
   await page.locator('.spell-reveal-continue').click({ force: true });

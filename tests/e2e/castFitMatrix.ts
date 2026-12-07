@@ -1,5 +1,6 @@
 import { mkdir } from 'node:fs/promises';
 import { expect, type Page } from '@playwright/test';
+import { waitForFiniteAnimations } from './waitForFiniteAnimations';
 
 // P45-14: every cast surface × UI state × viewport. One navigation per
 // viewport; each surface is opened in-page and walked through the states.
@@ -148,7 +149,7 @@ async function openCastSurface(page: Page, surface: CastSurface): Promise<'zhuyi
 
   const key = opened.gateId === 'math' ? '.cast-choice-key' : '.cast-dock .spell-key';
   await expect(page.locator(key).first()).toBeVisible();
-  await page.waitForTimeout(200);
+  await waitForFiniteAnimations(page);
   return opened.gateId === 'math' ? 'math' : 'zhuyin';
 }
 

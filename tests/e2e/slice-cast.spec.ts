@@ -618,6 +618,7 @@ test.describe('reduced motion', () => {
   }
 
   test('both FX hold the static pose, with no animation', async ({ page }) => {
+    await page.clock.install();
     await openFight(page);
     await playFirstCard(page);
     await tapTokens(page, (await prompt(page)).answerTokens);
@@ -626,7 +627,7 @@ test.describe('reduced motion', () => {
     await expect(right.locator('svg')).toHaveAttribute('data-pose', 'static');
     const first = await transforms(page, 'right');
     expect(await right.evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
-    await page.waitForTimeout(150);
+    await page.clock.runFor(150);
     if (await right.count()) expect(await transforms(page, 'right')).toBe(first);
     await expect(page.locator(PANEL)).toHaveCount(0);
 
@@ -637,12 +638,13 @@ test.describe('reduced motion', () => {
     const wrong = page.locator('.slice-cast-fx[data-fx-kind="wrong"]');
     await expect(wrong.locator('svg')).toHaveAttribute('data-pose', 'static');
     const still = await transforms(page, 'wrong');
-    await page.waitForTimeout(150);
+    await page.clock.runFor(150);
     expect(await transforms(page, 'wrong')).toBe(still);
   });
 });
 
 test('screenshots for review (only with SHOTS_DIR)', async ({ page }) => {
+  await page.clock.install();
   const dir = process.env.SHOTS_DIR;
   test.skip(!dir, 'set SHOTS_DIR to save screenshots');
   await page.setViewportSize({ width: 1280, height: 720 });
@@ -652,7 +654,7 @@ test('screenshots for review (only with SHOTS_DIR)', async ({ page }) => {
   await tapTokens(page, (await prompt(page)).answerTokens);
   await page.locator(`${PANEL} [data-battle="submit"]`).click();
   await expect(page.locator(PANEL)).toHaveAttribute('data-fx', 'right');
-  await page.waitForTimeout(280);
+  await page.clock.runFor(280);
   await page.screenshot({ path: `${dir}/cast-right.png` });
   await expect(page.locator(PANEL)).toHaveCount(0);
   await playFirstCard(page);

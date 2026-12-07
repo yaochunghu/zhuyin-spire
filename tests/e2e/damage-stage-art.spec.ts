@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { waitForFiniteAnimations } from './waitForFiniteAnimations';
 
 type ReviewOptions = {
   enemyDefIds?: string[];
@@ -46,7 +47,7 @@ test('hero and boss stills follow the HP thresholds', async ({ page }) => {
     // Let the opening deal and entrance settle so the stills are in frame.
     await expect(page.locator('.combat-screen.fx-playing')).toHaveCount(0, { timeout: 8_000 });
     await expect(page.locator('.hand-card-hidden')).toHaveCount(0, { timeout: 8_000 });
-    await page.waitForTimeout(900);
+    await waitForFiniteAnimations(page);
     await page.screenshot({ path: `test-results/damage-stage-${item.shot}.png` });
   }
 });
