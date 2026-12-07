@@ -234,14 +234,23 @@ shipped file:line (a unit test checks them).
   root to `anchor.foot`). The message (好棒！ / 休息一下) is the screen's one `h2`,
   placed over the message slot like the title's start label (`cqw` font, 32 of 360).
   Win with a keepsake shows its card face (`role="img"`, the card's label; no
-  caption). Praise (`<p data-end="praise">`, both endings, same rule): live ink
-  text, not the heading, ≥ 16 px (20 px, 18 px on short landscape), directly
+  caption). The gifts column reads, top down: the 今天的音 heading, the praise,
+  then the stickers (and keepsake), when there is at least one sticker. Heading
+  (`<p class="slice-end-heading" data-end="heading">`): `stickerLabel` as
+  live ink text in the gifts column (VS-A08 rev1 `layout.end` heading slot), not in
+  the end art or on a sticker, a fixed 14 px CSS / 700 (a `p`: the message stays
+  the one `h2`). When there are no stickers, the heading is omitted and the praise line stands alone. Praise (`<p data-end="praise">`, both endings, same rule): live
+  ink text, not the heading, ≥ 16 px (20 px, 18 px on short landscape), directly
   before the gifts box: 你認得了 followed by the sticker symbols, or 下次再一起認注音
-  when there are none (the line still shows). 今天的音: one VS-A08 `sticker.frame`
-  per symbol in `endScreenModel(run).stickers`, deduplicated and sorted in 注音
-  order (ㄅ ㄆ ㄇ … ㄏ), the same order as the praise (`role="list"` labelled
-  今天的音; each `role="listitem"` labelled by its symbol only; glyph and label are
-  live SVG text); no row when the list is empty. `fitGifts` picks the card size
+  when there are none (the line still shows). Stickers: one VS-A08 rev1
+  `sticker.frame` (160×164) per symbol in `endScreenModel(run).stickers`,
+  deduplicated and sorted in 注音 order (ㄅ ㄆ ㄇ … ㄏ), the same order as the
+  praise (`role="list"` labelled 今天的音; each `role="listitem"` labelled by its
+  symbol only; the only text on a sticker is the live 注音 in the glyph slot
+  `[30,32,100,100]`, no per-sticker label); no row when the list is empty. The
+  gifts box takes the column's free height but packs its content to the top, so
+  heading, praise and stickers stay one tight stack (the column gap) and spare
+  space falls below the stickers, closed or open. `fitGifts` picks the card size
   and sticker grid (side by side or stacked) so up to 8 stickers fit with no
   overflow; a ResizeObserver refits it when the adult line opens. Buttons:
   再玩一次 (`data-action="play-again"`: a new seed, as 新遊戲, straight to the map)
@@ -266,10 +275,10 @@ Tests: `tests/unit/slice-run/vs09.test.ts` (models, G5, both endings, string cit
 (fights, three rewards with pick/skip/keyboard pick, rest, boss with 99 生命 set in
 `fightStart` only, keepsake, end with praise, 注音-ordered stickers and the adult
 counts from the saved run, 再玩一次), the faint ending after fight 1 was won in the
-UI (stickers, praise, counts) and with zero correct (下次再一起認注音, no row,
+UI (stickers, praise, counts) and with zero correct (下次再一起認注音, no heading, no row,
 0 counts), no digits outside 給大人看, the capped rest heal at full / 35 / 10 生命
 (and rest heals by exactly it), reload resume at reward and rest (AC4), AC6 text on
-every screen, layout (incl. praise ≥ 16 px on one line) and the 48×44 rule
+every screen, layout (incl. praise ≥ 16 px on one line, the 14 px 今天的音 heading, heading → praise → gifts with no empty band, no per-sticker label) and the 48×44 rule
 (buttons and the summary) on reward, rest (35 生命), end-win (8 stickers),
 end-faint (stickers) and end-zero, each end state closed and open, at five sizes
 in light and dark, the campfire idle and its reduced-motion hold, and `SHOTS_DIR`
@@ -278,9 +287,7 @@ end-win, end-win-adult (opened), end-faint, end-zero (opened), restart).
 
 Gaps: no cheer
 pose for the hero (Lead: idle for the slice). The end screen cannot be resumed
-after a reload (`canContinue` is false at `end`; the title shows 開始爬塔). At
-640×360 with 8 stickers the 今天的音 label is small (~5 px; ~6 px before the praise
-and adult lines took their ~80 px); the symbol stays ~21 px.
+after a reload (`canContinue` is false at `end`; the title shows 開始爬塔).
 
 ## Normal fights and fork (VS-07)
 

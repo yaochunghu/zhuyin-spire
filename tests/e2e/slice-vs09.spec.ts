@@ -81,7 +81,7 @@ async function layoutProblems(page: Page): Promise<string[]> {
     const vh = root.clientHeight;
     if (root.scrollWidth > vw) problems.push(`scrollWidth ${root.scrollWidth} > ${vw}`);
     if (root.scrollHeight > vh) problems.push(`scrollHeight ${root.scrollHeight} > ${vh}`);
-    const sel = '.slice-v9 :is(button, summary, h2, header > p:not(:empty), .slice-end-praise, .slice-end-adult[open] > p, .slice-sticker, .slice-keepsake, .slice-end-art, .slice-v9-stage)';
+    const sel = '.slice-v9 :is(button, summary, h2, header > p:not(:empty), .slice-end-heading, .slice-end-praise, .slice-end-adult[open] > p, .slice-sticker, .slice-keepsake, .slice-end-art, .slice-v9-stage)';
     const name = (e: Element) => `${e.tagName.toLowerCase()}.${e.getAttribute('class')}「${(e.getAttribute('aria-label') ?? e.textContent ?? '').trim().slice(0, 12)}」`;
     const boxes = [...document.querySelectorAll<HTMLElement>(sel)].flatMap((e) => {
       const r = e.getBoundingClientRect();
@@ -101,16 +101,29 @@ async function layoutProblems(page: Page): Promise<string[]> {
       }
     }
     // Live text must sit inside its own box (the message in its slot, no clipping).
-    for (const t of document.querySelectorAll<HTMLElement>('.slice-v9 :is(h2, .slice-btn, summary, .slice-end-praise, .slice-end-adult[open] > p)')) {
+    for (const t of document.querySelectorAll<HTMLElement>('.slice-v9 :is(h2, .slice-btn, summary, .slice-end-heading, .slice-end-praise, .slice-end-adult[open] > p)')) {
       if (t.scrollWidth > t.clientWidth + 1) problems.push(`${name(t)} text wider than its box`);
     }
-    // Praise and the opened adult line stay one readable line (≥ 16 px praise).
-    for (const t of document.querySelectorAll<HTMLElement>('.slice-end-praise, .slice-end-adult[open] > p')) {
+    // Heading, praise and the opened adult line stay one readable line (≥ 16 px praise).
+    for (const t of document.querySelectorAll<HTMLElement>('.slice-end-heading, .slice-end-praise, .slice-end-adult[open] > p')) {
       const lh = parseFloat(getComputedStyle(t).lineHeight);
       if (t.getBoundingClientRect().height > lh * 1.5) problems.push(`${name(t)} wraps`);
     }
     const praise = document.querySelector<HTMLElement>('.slice-end-praise');
     if (praise && parseFloat(getComputedStyle(praise).fontSize) < 16) problems.push(`praise ${getComputedStyle(praise).fontSize}`);
+    // 今天的音 heading: a fixed 14 px CSS line, not scaled with the art or the stickers.
+    const heading = document.querySelector<HTMLElement>('.slice-end-heading');
+    if (heading && getComputedStyle(heading).fontSize !== '14px') problems.push(`heading ${getComputedStyle(heading).fontSize}`);
+    // One tight stack: heading, praise, gifts; no empty band between them.
+    if (heading && praise) {
+      const hb = heading.getBoundingClientRect();
+      const pb = praise.getBoundingClientRect();
+      if (pb.top < hb.bottom - 0.5 || pb.top - hb.bottom > 16) problems.push(`heading to praise gap ${pb.top - hb.bottom}`);
+      const gifts = [...document.querySelectorAll<HTMLElement>('.slice-end-gifts > *')].map((e) => e.getBoundingClientRect().top);
+      if (gifts.length && (Math.min(...gifts) < pb.bottom - 0.5 || Math.min(...gifts) - pb.bottom > 16)) {
+        problems.push(`praise to gifts gap ${Math.min(...gifts) - pb.bottom}`);
+      }
+    }
     return problems;
   });
 }
@@ -148,6 +161,25 @@ async function expectEndCounts(page: Page) {
   expect(await praise.evaluate((e) => [e.tagName, e.closest('svg'), getComputedStyle(e).filter, parseFloat(getComputedStyle(e).fontSize) >= 16]))
     .toEqual(['P', null, 'none', true]);
   await expect(page.locator('[data-screen-heading]')).not.toHaveText(await praise.textContent() ?? '');
+  // 今天的音 once when there are stickers, as a live 14 px gifts heading (a p, not
+  // an h2, not in an svg) directly before the praise. With no stickers, omit it.
+  const heading = page.locator('[data-end="heading"]');
+  await expect(praise).toBeVisible();
+  expect(await page.locator('h2').count()).toBe(1);
+  if (symbols.length) {
+    await expect(heading).toHaveCount(1);
+    await expect(heading).toHaveText(STICKER_LABEL);
+    await expect(heading).toBeVisible();
+    expect(await heading.evaluate((e) => [e.tagName, e.closest('svg'), getComputedStyle(e).fontSize, getComputedStyle(e).fontWeight]))
+      .toEqual(['P', null, '14px', '700']);
+    await expect(heading.locator('xpath=following-sibling::*[1]')).toHaveAttribute('data-end', 'praise');
+  } else {
+    await expect(heading).toHaveCount(0);
+    await expect(page.locator('.slice-end-heading')).toHaveCount(0);
+  }
+  // No sticker carries 今天的音 or a label slot.
+  await expect(page.locator('.slice-sticker text[data-slot="label"]')).toHaveCount(0);
+  expect(await page.locator('.slice-sticker svg').evaluateAll((all) => all.some((e) => e.textContent!.includes('今天的音')))).toBe(false);
   if (symbols.length) {
     // The praise comes directly before the gifts: the stickers follow it.
     expect(await praise.evaluate((e) => !!(e.compareDocumentPosition(document.querySelector('.slice-stickers')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
@@ -332,7 +364,8 @@ test('full loop to the win ending through the UI, then 再玩一次', async ({ p
     const symbol = await stickers.nth(i).getAttribute('aria-label');
     expect(answered).toContain(symbol);
     await expect(stickers.nth(i).locator('text[data-slot="glyph"]')).toHaveText(symbol!);
-    await expect(stickers.nth(i).locator('text[data-slot="label"]')).toHaveText(STICKER_LABEL);
+    await expect(stickers.nth(i).locator('text[data-slot="label"]')).toHaveCount(0);
+    expect(await stickers.nth(i).locator('svg').textContent()).not.toContain(STICKER_LABEL);
   }
   await expect(page.locator('.slice-hp')).toHaveCount(0);
   await childCopy(page);
@@ -363,8 +396,9 @@ test('faint ending with zero correct: 下次再一起認注音, no stickers, 0 c
   await expect(page.locator('svg.slice-end-hero')).toHaveAttribute('data-pose', 'faint');
   expect(await page.evaluate(() => document.body.innerText)).not.toContain('好棒');
   await expect(page.locator('.slice-keepsake')).toHaveCount(0);
-  // No right answer yet: no sticker row at all, the invite, and zero counts.
+  // No right answer yet: no sticker row, no 今天的音 heading, the invite, and zero counts.
   await expect(page.locator('.slice-stickers')).toHaveCount(0);
+  await expect(page.locator('[data-end="heading"], .slice-end-heading')).toHaveCount(0);
   await expect(page.locator('[data-end="praise"]')).toHaveText(PRAISE_NONE);
   expect(await expectEndCounts(page)).toEqual({ right: 0, wrong: 0, known: 0 });
   await expect(page.locator('[data-end="adult"] p')).toHaveText('答對 0 題，答錯 0 題，認得 0 個音');

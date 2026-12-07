@@ -1,14 +1,14 @@
 {
   "id": "sticker.frame",
   "version": 1,
-  "item": "VS-A08",
+  "item": "VS-A08-rev1",
   "part": "sticker-frame",
   "title": "Sticker frame · 今天的音",
   "viewBox": [
     0,
     0,
     160,
-    204
+    164
   ],
   "faceOrigin": [
     0,
@@ -17,8 +17,8 @@
   "slots": {
     "glyph": {
       "box": [
-        20,
-        28,
+        30,
+        32,
         100,
         100
       ],
@@ -29,23 +29,7 @@
       "fontSizeMin": 48,
       "fontSizeMax": 72,
       "fontWeight": 700,
-      "note": "Live 注音 symbol the child met today (one character). Real text, never drawn as art, never pencilled. Uses ink (not ink.onPrimary: dark ink.onPrimary on sticker.fill is 1.79:1)."
-    },
-    "label": {
-      "box": [
-        12,
-        136,
-        116,
-        32
-      ],
-      "glyph": true,
-      "role": "ink",
-      "align": "center",
-      "fontSize": 15,
-      "fontSizeMin": 13,
-      "fontSizeMax": 18,
-      "fontWeight": 700,
-      "note": "Live label, filled by Dev with 今天的音. Real text, never drawn, never pencilled. Uses ink (dark ink.soft on sticker.fill is 6.90:1)."
+      "note": "Live 注音 symbol the child met today (one character). Real text, never drawn as art, never pencilled. Centred in the plate now that the per-sticker label is gone. Uses ink (not ink.onPrimary: dark ink.onPrimary on sticker.fill is 1.79:1)."
     }
   },
   "root": {
@@ -79,5 +63,5 @@
       }
     ]
   },
-  "notes": "One 今天的音 sticker. It says look what you learned today. The symbol and the caption are live text in slots. No 注音 is drawn as art. Tape + brass edge + sparkle make it read as a sticker even in greyscale."
+  "notes": "One 今天的音 sticker. It says look what you learned today. The symbol is live text in the glyph slot; there is no per-sticker label. The 今天的音 heading lives once on the end screen (layout.end heading slot). No 注音 is drawn as art. Tape + brass edge + sparkle make it read as a sticker even in greyscale. No tilt."
 }

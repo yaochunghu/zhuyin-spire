@@ -43,11 +43,33 @@
       "fontSizeMax": 40,
       "fontWeight": 700,
       "note": "Live message. Faint is filled with 「休息一下」. Cheer wording is Lead/Dev copy (this recipe does not choose it). Real text, never drawn, never pencilled."
+    },
+    "heading": {
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 14,
+      "fontSizeMin": 14,
+      "fontSizeMax": 18,
+      "fontWeight": 700,
+      "region": "gifts",
+      "note": "Live section heading, filled with 今天的音. Sits in the gifts column above the praise line, not inside the 360×440 end.screen art and not on each sticker. Real text, never drawn, never pencilled. Role ink on ground. fontSize 14 is CSS pixels: 14 px at 640×360 and at 390×844 (0.875rem at a 16 px root, same as the 生命 stats line). Do not put this in the sticker viewBox: that was the old bug (15 px × stickerCssWidth/160 ≈ 5–6 px at 640×360)."
+    },
+    "praise": {
+      "glyph": true,
+      "role": "ink",
+      "align": "center",
+      "fontSize": 20,
+      "fontSizeMin": 18,
+      "fontSizeMax": 20,
+      "fontWeight": 700,
+      "region": "gifts",
+      "note": "Live praise line under the heading, filled by Dev (e.g. 你認得了 ㄅ ㄆ ㄇ … or 下次再一起認注音). Real text, never drawn. fontSize 20 is CSS pixels (1.25rem), min 18 on short landscape (1.125rem), matching the shipped .slice-end-praise sizes. Order: heading > praise > stickers."
     }
   },
   "states": [
     "cheer",
     "faint"
   ],
-  "notes": "Shared end-screen layout. Same slot boxes in cheer and faint. Light and dark share this layout."
+  "notes": "Shared end-screen layout. Art slots hero and message stay in the 360×440 end.screen viewBox, same in cheer and faint, light and dark. heading and praise are gifts-column typography (region: gifts), not art slots. Order in the gifts column: heading (今天的音) > praise > stickers."
 }

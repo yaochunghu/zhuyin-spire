@@ -160,3 +160,28 @@ describe('VS-09 replaces the reward and rest stubs', () => {
     }
   });
 });
+
+describe('VS-A08 rev1 end-screen wiring', () => {
+  it('shows 今天的音 once as the gifts heading, then praise, then stickers; no per-sticker label', () => {
+    const source = readFileSync('src/slice/ui/endings.ts', 'utf8');
+    // The heading reuses stickerLabel: no new kid-facing string.
+    expect(copy.NEW_VS09_STRINGS.stickerLabel).toBe('今天的音');
+    expect(source).toMatch(/h\('p', 'slice-end-heading', NEW_VS09_STRINGS\.stickerLabel\)/);
+    expect(source).toMatch(/dataset\.end = 'heading'/);
+    // Heading is created only when there are stickers; the zero case has praise alone.
+    expect(source).toMatch(/if \(model\.stickers\.length\) \{[\s\S]*?giftsHeading = h\('p', 'slice-end-heading'/);
+    expect(source).toMatch(/if \(giftsHeading\) side\.append\(giftsHeading\);\s*side\.append\(praise\);/);
+    // DOM order when stickers exist: heading, praise, then the gifts box.
+    expect(source).toMatch(/side\.append\(praise\);\s*if \(gifts\.childElementCount\) side\.append\(gifts\);/);
+    // Stickers carry only the live glyph.
+    expect(source).not.toMatch(/slots\.label/);
+    expect(source).not.toMatch(/'label'/);
+    const css = readFileSync('src/slice/ui/endings.css', 'utf8');
+    const heading = /\.slice-end-heading \{([^}]*)\}/.exec(css)?.[1] ?? '';
+    expect(heading).toMatch(/font-size: 14px;/);
+    expect(heading).toMatch(/font-weight: 700;/);
+    expect(heading).toMatch(/color: var\(--r-ink\);/);
+    expect(css).toMatch(/\.slice-sticker \{[^}]*aspect-ratio: 160 \/ 164;/);
+    expect(css).not.toMatch(/160 \/ 204/);
+  });
+});
