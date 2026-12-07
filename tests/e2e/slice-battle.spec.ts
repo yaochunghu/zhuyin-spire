@@ -405,9 +405,10 @@ test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
 
   test('hero and monster idle loops are frozen', async ({ page }) => {
+    await page.clock.install();
     await openFight(page);
     const first = await idleTransforms(page);
-    await page.waitForTimeout(500);
+    await page.clock.runFor(500);
     expect(await idleTransforms(page)).toEqual(first);
   });
 });
@@ -416,8 +417,7 @@ test('idle loops play when motion is allowed (control for the frozen check)', as
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await openFight(page);
   const first = await idleTransforms(page);
-  await page.waitForTimeout(500);
-  expect(await idleTransforms(page)).not.toEqual(first);
+  await expect.poll(() => idleTransforms(page)).not.toEqual(first);
 });
 
 test('glyphs and numbers on the board are real, unfiltered text', async ({ page }) => {

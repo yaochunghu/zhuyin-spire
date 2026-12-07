@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { CAST_FIT_VIEWPORTS, runCastStateMatrix } from './castFitMatrix';
+import { waitForFiniteAnimations } from './waitForFiniteAnimations';
 
 // The 共鳴武者 注音 dock must show a readable word inside its box, every slot,
 // key, and control as a separate full-size tap target on screen without
@@ -104,7 +105,7 @@ async function openZhuyinCast(page: Page, mode: (typeof MODES)[number]): Promise
   });
   await expect(page.locator('.cast-cue-pane .speech-fallback-note')).toBeVisible();
   // Let the dock's open transition settle before measuring.
-  await page.waitForTimeout(600);
+  await waitForFiniteAnimations(page);
 }
 
 for (const mode of MODES) {
@@ -391,7 +392,7 @@ test('practice cast controls stay on screen, including after the answer is shown
   });
   await expect(page.locator('.practice-screen .spell-key').first()).toBeVisible();
   await showSpeechFallback(page);
-  await page.waitForTimeout(400);
+  await waitForFiniteAnimations(page);
   await expectTappable(page, '.practice-screen .spell-key');
   await expectTappable(page, '.practice-screen .spell-ctrl');
   await expectTappable(page, '.practice-screen .hint-btn');
@@ -442,7 +443,7 @@ test('shrine cast keeps 家長協助 tappable, including after the hint', async 
   });
   await expect(page.locator('.cast-dock .hint-btn')).toBeVisible();
   await showSpeechFallback(page);
-  await page.waitForTimeout(400);
+  await waitForFiniteAnimations(page);
   await expectTappable(page, '.cast-dock .hint-btn');
   await expectTappable(page, '.cast-dock .spell-ctrl');
   await expectTappable(page, '.cast-dock .spell-key');
@@ -521,7 +522,7 @@ test('tutorial cast keeps the lesson banner visible and clear of slots', async (
   await expect(page.getByRole('button', { name: '注音 ㄇ', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: '注音 ㄇ', exact: true }).click();
   await expect(page.locator('.cast-dock .spell-slot').first()).toBeVisible();
-  await page.waitForTimeout(400);
+  await waitForFiniteAnimations(page);
   const bannerFit = await page.evaluate(() => {
     const banner = document.querySelector('.tutorial-guide')!;
     const rect = banner.getBoundingClientRect();
@@ -611,7 +612,7 @@ test('tutorial cast keeps the lesson banner under the HUD', async ({ page }, tes
   await foldDebug(page);
   await page.getByRole('button', { name: '注音 ㄇ', exact: true }).click();
   await expect(page.locator('.cast-dock .spell-slot').first()).toBeVisible();
-  await page.waitForTimeout(400);
+  await waitForFiniteAnimations(page);
   await page.locator('.cast-dock .hint-btn').click();
   await expect(page.locator('.spell-hint-reveal')).toBeVisible();
   const fit = await page.evaluate(() => {
@@ -671,7 +672,7 @@ test('tutorial cast keeps ⌫ 🗑️ ✓ tappable at 360x740', async ({ page },
   await foldDebug(page);
   await page.getByRole('button', { name: '注音 ㄇ', exact: true }).click();
   await expect(page.locator('.cast-dock .spell-ctrl')).toHaveCount(3);
-  await page.waitForTimeout(400);
+  await waitForFiniteAnimations(page);
   const keys = await page.locator('.cast-dock .spell-ctrl').evaluateAll((els) =>
     els.map((el) => {
       const r = el.getBoundingClientRect();

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { CAST_FIT_VIEWPORTS, runCastStateMatrix } from './castFitMatrix';
+import { waitForFiniteAnimations } from './waitForFiniteAnimations';
 
 // Playtest PR #61 (A3, A4, A10): the 數星人 question must be readable and
 // fully inside its box, its three answers must be big separate tap targets on
@@ -72,7 +73,7 @@ async function openMathCast(page: Page): Promise<void> {
   await expect(page.locator('.cast-choice-key')).toHaveCount(3);
   await expect(page.locator('.cast-cue-pane .cue-word')).toBeVisible();
   // Let the dock's open transition settle before measuring.
-  await page.waitForTimeout(600);
+  await waitForFiniteAnimations(page);
 }
 
 test('the math question is high-contrast and fits inside its box', async ({ page }, testInfo) => {

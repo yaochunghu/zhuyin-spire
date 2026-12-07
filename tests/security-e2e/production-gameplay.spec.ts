@@ -88,6 +88,7 @@ test('production tutorial requires full casts and reaches a saved reward', async
 });
 
 test('hidden page and native pause modal compose without submitting a pending cast', async ({ page }) => {
+  await page.clock.install();
   await enterTutorial(page);
   await page.getByRole('button', { name: '注音 ㄇ', exact: true }).click();
   await page.locator('.hint-btn').click();
@@ -105,7 +106,7 @@ test('hidden page and native pause modal compose without submitting a pending ca
   await expect(page.locator('#zhuyin-phone-menu-root')).toHaveJSProperty('open', true);
   await page.getByRole('button', { name: '▶️ 繼續玩', exact: true }).click();
   // Deliberately wait past the 380 ms submission boundary while hidden.
-  await page.waitForTimeout(650);
+  await page.clock.runFor(650);
   await expect(page.locator('.cast-screen')).toBeVisible();
   await expect(page.locator('.spell-reveal-overlay')).toHaveCount(0);
   await page.evaluate(() => {

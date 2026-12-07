@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { waitForFiniteAnimations } from './waitForFiniteAnimations';
 
 /** Local review runs save shots here; CI has no such directory and skips them. */
 const SHOT_DIR = '/workspace/zhuyin-scratch/screens-backdrop';
@@ -37,7 +38,7 @@ async function expectScene(page: Page, file: string, shot?: string) {
     const size = page.viewportSize();
     const dir = size ? `${SHOT_DIR}/${size.width}x${size.height}` : SHOT_DIR;
     mkdirSync(dir, { recursive: true });
-    await page.waitForTimeout(700);
+    await waitForFiniteAnimations(page);
     await page.screenshot({ path: `${dir}/${shot}.png` });
   }
 }

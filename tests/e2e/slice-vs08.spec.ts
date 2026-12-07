@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { waitForFiniteAnimations } from './waitForFiniteAnimations';
 
 /* VS-08 boss 塔守護獸 (boss1) on the slice board. Flag on (?slice=1), seed 7. */
 
@@ -280,7 +281,7 @@ async function bossFight(page: Page, at: At) {
   await expect(page.locator('[data-battle="end-turn"]')).toHaveCount(0);
   await expect(page.locator('.slice-card:not(:disabled)')).toHaveCount(0);
   expect(await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).phase, KEY)).toBe('reward');
-  await page.waitForTimeout(900);
+  await page.clock.runFor(900);
   await visit('defeated');
   await expect(cont).toBeFocused();
   await cont.click();
@@ -301,11 +302,11 @@ for (const theme of ['light', 'dark'] as const) {
     await bossFight(page, async (state) => {
       for (const viewport of VIEWPORTS) {
         await page.setViewportSize(viewport);
-        await page.waitForTimeout(150);
+        await waitForFiniteAnimations(page);
         const where = `${state} ${viewport.width}x${viewport.height} ${theme}`;
-        expect(await layoutProblems(page, '.slice-battle'), where).toEqual([]);
-        expect(await figureProblems(page), where).toEqual([]);
-        expect(await smallButtons(page), where).toEqual([]);
+        await expect.poll(() => layoutProblems(page, '.slice-battle'), { message: where }).toEqual([]);
+        await expect.poll(() => figureProblems(page), { message: where }).toEqual([]);
+        await expect.poll(() => smallButtons(page), { message: where }).toEqual([]);
         if ((state === 'phase1' || state === 'summon') && viewport.width !== 844 && viewport.width !== 1024) {
           scales.push(`${state} ${viewport.width}x${viewport.height}: ${await boardScale(page)}`);
         }
@@ -343,7 +344,7 @@ test('screenshots for review (only with SHOTS_DIR)', async ({ page }) => {
     await bossFight(page, async (state) => {
       for (const viewport of SHOT_SIZES) {
         await page.setViewportSize(viewport);
-        await page.waitForTimeout(150);
+        await waitForFiniteAnimations(page);
         await page.screenshot({ path: `${dir}/${state}-${viewport.width}x${viewport.height}-${theme}.png` });
       }
     });

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { waitForFiniteAnimations } from './waitForFiniteAnimations';
 
 // Playtest v0.4.2 (M1, M2): the parent coach must never sit on top of a map
 // dot, and the campfire's three choices must fit on screen without scrolling.
@@ -86,7 +87,7 @@ async function coveredVisibleDots(page: Page): Promise<{ visible: number; covere
 
 async function expectCoachClearOfDots(page: Page): Promise<void> {
   await expect(page.locator('.map-dot.available').first()).toBeAttached();
-  await page.waitForTimeout(300);
+  await waitForFiniteAnimations(page);
   // The map scrolls the next rooms into view after it renders; on a slow
   // runner that can land after the first measurement, so wait for it.
   await expect
@@ -157,7 +158,7 @@ test('all three campfire choices fit on screen without scrolling', async ({ page
   });
   const choices = page.locator('.rest-choice');
   await expect(choices).toHaveCount(3);
-  await page.waitForTimeout(400);
+  await waitForFiniteAnimations(page);
   for (const choice of await choices.all()) {
     await expect(choice).toBeInViewport({ ratio: 1 });
   }

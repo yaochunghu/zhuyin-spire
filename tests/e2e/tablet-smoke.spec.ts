@@ -343,6 +343,7 @@ test('combat animation batches do not remount the settled battlefield', async ({
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name !== 'tablet-landscape');
+  await page.clock.install();
   await page.goto('/?debug=1');
   await page
     .locator('.debug-row')
@@ -387,7 +388,7 @@ test('combat animation batches do not remount the settled battlefield', async ({
 
   await page.locator('.hand .card:not([disabled])').first().click();
   await expect.poll(removedScreens).toBeGreaterThanOrEqual(1);
-  await page.waitForTimeout(2_500);
+  await page.clock.runFor(2_500);
   expect(await removedScreens()).toBe(1);
 
   await page.evaluate(
@@ -400,7 +401,7 @@ test('combat animation batches do not remount the settled battlefield', async ({
   );
   await page.locator('.end-turn-btn').click();
   await expect.poll(removedScreens).toBeGreaterThanOrEqual(1);
-  await page.waitForTimeout(5_000);
+  await page.clock.runFor(5_000);
   expect(await removedScreens()).toBe(1);
   await expect(page.locator('.hand-card-hidden')).toHaveCount(0);
 });

@@ -60,6 +60,8 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Coding footguns (already paid for)
 
+- A flake fix names its root cause, never asserts on transient classes, and any timeout raise needs a written reason and a linked issue.
+
 - **Never full-remount combat mid-FX** — breaks drag listeners and fly-card anchors (`clearFloatSoon` / `combatFxPlaying`).
 - **Cast skip** must stay behind debug flags.
 - Never reset casting history at new-run start; shuffle bags and learning belong
