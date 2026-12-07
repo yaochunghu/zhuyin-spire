@@ -1,7 +1,7 @@
 {
  "meta": {
   "name": "注音之塔 VS-A01 role table",
-  "status": "v1 rev 2 (additive: +3 roles figure.leaf, figure.blush, figure.star.blue; all v1 roles unchanged)",
+  "status": "v1 rev 2 (additive: +3 roles figure.leaf, figure.blush, figure.star.blue; all v1 roles unchanged; VS-12 +1 role line.hero, dark #7a6290, Lead ruling 2026-12-07)",
   "revision": 2,
   "owner": "Spire Art",
   "date": "2026-12-03 Asia/Taipei",
@@ -572,6 +572,15 @@
    "measuredAgainst": "figure.* fills (7:1), ground in light (3:1)"
   },
   {
+   "id": "line.hero",
+   "group": "line",
+   "css": "--r-line-hero",
+   "light": "#3b2644",
+   "dark": "#7a6290",
+   "use": "Outline of the 共鳴武者 hero figure (VS-12, Lead ruling 2026-12-07): same ink as line.onFigure in light; a lighter violet in dark so the silhouette's pencil line reads against the dark ground (3:1).",
+   "measuredAgainst": "ground"
+  },
+  {
    "id": "node.done.fill",
    "group": "node",
    "css": "--r-node-done-fill",
@@ -785,6 +794,12 @@
   }
  ],
  "pairs": [
+  {
+   "fg": "line.hero",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0
+  },
   {
    "fg": "ink",
    "bg": "ground",

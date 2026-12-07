@@ -1,4 +1,5 @@
-import { createRig } from '../render';
+import { createRig, type PencilMode } from '../render';
+import { createFrameMonitor, SLOW_BOIL_INTERVAL_S, type PencilRuntime } from '../render/frameBudget';
 import hero from '../render/recipes/hero.json';
 import { createTitleMark } from '../ui/slots';
 import { createSliceScreens } from '../ui/screens';
@@ -43,18 +44,42 @@ app.addEventListener('change', (event) => {
   store.set(settings);
 });
 let frame = 0;
+// VS-12 frame-rate fallback: watched only while the boil runs. Step 1 halves the boil rate, step 2
+// turns pencil off for this session (in memory; the saved setting stays). No message to the child;
+// data-pencil-runtime is for tests and adults' dev tools only.
+const budget = createFrameMonitor();
+let mode: PencilMode = 'on';
+const runtime = (state: PencilRuntime) => {
+  app.dataset.pencilRuntime = state;
+  if (state === 'slow') for (const r of [rig, titleRig]) r.setBoilInterval(SLOW_BOIL_INTERVAL_S);
+  if (state === 'off' && mode !== 'off') { mode = 'off'; rig.setPencil(mode); titleRig.setPencil(mode); }
+};
+app.dataset.pencilRuntime = budget.state;
+// rAF stops in a hidden tab; coming back must not read as one long slow frame.
+document.addEventListener('visibilitychange', () => budget.pause());
 watchAppearance(document.documentElement, store, matchMedia('(prefers-color-scheme: dark)'), reducedQuery, (theme, pencil) => {
   reduced = pencil === 'reduced-motion';
+  mode = budget.state === 'off' ? 'off' : pencil;
   screens.refreshMotion();
   rig.setTheme(theme);
-  rig.setPencil(pencil);
+  rig.setPencil(mode);
   titleRig.setTheme(theme);
-  titleRig.setPencil(pencil);
+  titleRig.setPencil(mode);
   cancelAnimationFrame(frame);
-  if (pencil !== 'reduced-motion') {
+  budget.pause();
+  if (mode !== 'reduced-motion') {
     // The hero is only on the title; skip redraws while the map is showing.
-    const animate = (time: number) => { if (rig.svg.isConnected) rig.tick(time / 1000);
-      if (titleRig.svg.isConnected) titleRig.tick(time / 1000); frame = requestAnimationFrame(animate); };
+    const animate = (time: number) => {
+      const boiling = mode === 'on' && rig.svg.isConnected;
+      if (rig.svg.isConnected) rig.tick(time / 1000);
+      if (titleRig.svg.isConnected) titleRig.tick(time / 1000);
+      if (!boiling) budget.pause();
+      else {
+        const before = budget.state;
+        if (budget.frame(time) !== before) runtime(budget.state);
+      }
+      frame = requestAnimationFrame(animate);
+    };
     frame = requestAnimationFrame(animate);
   }
 });
