@@ -23,7 +23,38 @@ export default defineConfig({
     {
       name: 'slice-desktop',
       testMatch: /slice-.*\.spec\.ts/,
+      testIgnore: /slice-smoke\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } },
+    },
+    {
+      name: 'slice-smoke-chromium-phone',
+      testMatch: /slice-smoke\.spec\.ts/,
+      use: { ...devices['Pixel 5'], viewport: { width: 390, height: 844 } },
+    },
+    {
+      name: 'slice-smoke-chromium-tablet',
+      testMatch: /slice-smoke\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1024, height: 768 } },
+    },
+    {
+      name: 'slice-smoke-firefox-phone',
+      testMatch: /slice-smoke\.spec\.ts/,
+      use: { ...devices['Desktop Firefox'], viewport: { width: 390, height: 844 } },
+    },
+    {
+      name: 'slice-smoke-firefox-tablet',
+      testMatch: /slice-smoke\.spec\.ts/,
+      use: { ...devices['Desktop Firefox'], viewport: { width: 1024, height: 768 } },
+    },
+    {
+      name: 'slice-smoke-webkit-phone',
+      testMatch: /slice-smoke\.spec\.ts/,
+      use: { ...devices['iPhone 13'], viewport: { width: 390, height: 844 } },
+    },
+    {
+      name: 'slice-smoke-webkit-tablet',
+      testMatch: /slice-smoke\.spec\.ts/,
+      use: { ...devices['Desktop Safari'], viewport: { width: 1024, height: 768 } },
     },
     {
       name: 'child-model-desktop',
