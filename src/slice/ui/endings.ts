@@ -183,8 +183,8 @@ function sticker(symbol: string): HTMLLIElement {
   li.setAttribute('aria-label', symbol);
   li.dataset.sticker = symbol;
   const svg = art(renderArt(STICKER, PARTS), 'slice-sticker-art');
+  // Only the live 注音 sits on the sticker; 今天的音 is the column heading (rev 1).
   slotText(svg, 'glyph', STICKER.slots.glyph!, symbol);
-  slotText(svg, 'label', STICKER.slots.label!, NEW_VS09_STRINGS.stickerLabel);
   li.append(svg);
   return li;
 }
@@ -271,6 +271,10 @@ export function endView(run: SliceRun): ScreenView {
     for (const symbol of model.stickers) list.append(sticker(symbol));
     gifts.append(list);
   }
+  // 今天的音 once, as live gifts-column text over the praise (layout.end heading
+  // slot, 14 px CSS); a p, since the message stays the screen's one h2.
+  const giftsHeading = h('p', 'slice-end-heading', NEW_VS09_STRINGS.stickerLabel);
+  giftsHeading.dataset.end = 'heading';
   // Praise (live text, both endings): names the stickers that follow it, or
   // invites the child back when there are none. Not the heading.
   const praise = h('p', 'slice-end-praise', model.praise);
@@ -282,7 +286,7 @@ export function endView(run: SliceRun): ScreenView {
   adult.dataset.end = 'adult';
   adult.append(h('summary', undefined, model.adult.label), h('p', undefined, model.adult.text));
   // Faint (or a win with nothing to show): no empty gift box, the buttons sit by the art.
-  side.append(praise);
+  side.append(giftsHeading, praise);
   if (gifts.childElementCount) side.append(gifts);
   else main.dataset.gifts = 'none';
   side.append(actions, adult);

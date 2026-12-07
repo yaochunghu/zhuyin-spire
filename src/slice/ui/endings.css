@@ -41,21 +41,30 @@
   font-size: var(--slice-end-font); font-weight: 700; line-height: 1; white-space: nowrap; color: var(--r-ink);
 }
 .slice-end-side { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: .75rem; }
+/* The gifts box takes the free height (fitGifts measures it) but packs its
+   content to the top, so heading, praise and stickers stay one tight stack and
+   the spare space falls below the stickers, never between praise and stickers. */
 .slice-end-gifts {
-  flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+  flex: 1 1 0; min-height: 0; display: flex; align-items: flex-start; justify-content: center; gap: 8px;
 }
-.slice-end-gifts[data-dir="column"] { flex-direction: column; }
+.slice-end-gifts[data-dir="column"] { flex-direction: column; align-items: center; justify-content: flex-start; }
 .slice-keepsake { flex: none; height: var(--keep-h, 160px); width: calc(var(--keep-h, 160px) * 177 / 238); }
 .slice-stickers {
   list-style: none; margin: 0; padding: 0; flex: none;
   display: grid; grid-template-columns: repeat(var(--sticker-cols, 4), var(--sticker-w, 80px)); gap: 8px;
   justify-content: center;
 }
-.slice-sticker { width: var(--sticker-w, 80px); aspect-ratio: 160 / 204; }
+.slice-sticker { width: var(--sticker-w, 80px); aspect-ratio: 160 / 164; }
 .slice-sticker-art { display: block; width: 100%; height: 100%; }
 
 .slice-v9-end[data-gifts="none"] .slice-end-side { justify-content: center; }
 
+/* 今天的音 heading over the praise: fixed 14 px CSS (layout.end heading slot),
+   not scaled with the art or the sticker viewBox. */
+.slice-end-heading {
+  flex: none; margin: 0; text-align: center; color: var(--r-ink);
+  font-size: 14px; font-weight: 700; line-height: 1.3;
+}
 /* Praise: one line of ink just above the stickers; never smaller than 16 px. */
 .slice-end-praise {
   flex: none; margin: 0; text-align: center; color: var(--r-ink);

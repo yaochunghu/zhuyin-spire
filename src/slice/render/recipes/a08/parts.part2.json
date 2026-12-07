@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "item": "VS-A08",
+  "item": "VS-A08-rev1",
   "part": "part-2",
-  "note": "Campfire, end-screen and sticker-frame parts. Separate from the signed-off title-mark parts.json. Colours are VS-A01 role names. No 注音 or words are drawn.",
+  "note": "Campfire, end-screen and sticker-frame parts for VS-A08-rev1. Separate from the signed-off title-mark parts.json. Colours are VS-A01 role names. No 注音 or words are drawn. stickerPlate is 140×140 (rev 1).",
   "parts": {
     "group": {
       "id": "group",
@@ -267,13 +267,13 @@
       "primitives": [
         {
           "op": "path",
-          "d": "M 22 0 H 118 A 22 22 0 0 1 140 22 V 158 A 22 22 0 0 1 118 180 H 22 A 22 22 0 0 1 0 158 V 22 A 22 22 0 0 1 22 0 Z",
+          "d": "M 22 0 H 118 A 22 22 0 0 1 140 22 V 118 A 22 22 0 0 1 118 140 H 22 A 22 22 0 0 1 0 118 V 22 A 22 22 0 0 1 22 0 Z",
           "fill": "sticker.fill",
           "stroke": "sticker.edge",
           "w": 2.4
         }
       ],
-      "note": "今天的音 sticker body. The 注音 symbol and the 今天的音 label are live text in slots, never drawn. Gold-brass edge is the official sticker.edge role (3.17:1 on the fill in light)."
+      "note": "今天的音 sticker body. The live 注音 glyph sits alone in the plate (the 今天的音 heading lives once on the end screen, not on each sticker). Gold-brass edge is the official sticker.edge role (3.17:1 on the fill in light)."
     },
     "stickerTape": {
       "id": "stickerTape",
