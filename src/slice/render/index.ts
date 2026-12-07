@@ -6,4 +6,4 @@ export { loadRecipe, applyPose } from './recipe';
 export type { Recipe, RecipeNode } from './recipe';
 export type { Theme } from './theme';
 export type { PencilMode } from './pencil';
-export function createRig(recipe: unknown, options: {theme?:Theme; pencil?:PencilMode; seed?:string|number} = {}): Rig { return new Rig(recipe,options); }
+export function createRig(recipe: unknown, options: {theme?:Theme|'inherit'; pencil?:PencilMode; seed?:string|number} = {}): Rig { return new Rig(recipe,options); }

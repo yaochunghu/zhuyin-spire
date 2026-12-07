@@ -86,7 +86,8 @@ export function renderNodeIcon(kind: NodeKind, state: NodeState): SVGSVGElement 
     walk(recipe.root);
   }
   // Clean strokes: state marks stay crisp on a small map icon.
-  const rig = createRig(recipe, { pencil: 'off' });
+  // theme 'inherit': the icon takes the page's role values, so it follows dark mode (VS-12).
+  const rig = createRig(recipe, { pencil: 'off', theme: 'inherit' });
   const svg = rig.svg;
   svg.classList.add('slice-node-icon');
   svg.setAttribute('aria-hidden', 'true');

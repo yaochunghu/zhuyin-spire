@@ -11,7 +11,7 @@ export type Theme = 'light' | 'dark';
 export type Kind = 'text' | 'prompt' | 'nonText';
 export interface Role { id: string; group: string; css: string; light: string; dark: string; measuredAgainst?: string; decorative?: boolean }
 export interface Row {
-  source: 'pairs' | 'measuredAgainst' | 'pencil';
+  source: 'pairs' | 'measuredAgainst' | 'pencil' | 'rule';
   fg: string;
   bg: string;
   theme: Theme;
@@ -91,6 +91,11 @@ const nodeFills = ['node.done.fill', 'node.current.fill', 'node.next.fill', 'nod
  */
 export function resolvePhrase(role: Role, phrase: string): { other: string; themes?: Theme[]; alt?: string }[] | null {
   const p = phrase.trim();
+  // Lead's ruling (VS-12, 2026-12-07): the cast picture plate's edge is decorative, exempt from 3:1.
+  if (role.id === 'emoji.plate' && p === 'emoji.plateEdge') return [];
+  // Lead's ruling (VS-12, 2026-12-07): the current node is judged against the ground and the other
+  // nodes (currentNodeRows), not its edge against its own fill.
+  if (role.id === 'node.current.edge' && p === 'own fill') return [];
   if (roles.has(p)) {
     if (role.id.startsWith('figure.') && p === 'ground') return [{ other: p, alt: 'line.onFigure' }];
     if (role.id === 'emoji.plate' && p === 'ground') return [{ other: p, alt: 'emoji.plateEdge' }];
@@ -143,21 +148,32 @@ export function measuredAgainstRows(): { rows: Row[]; unresolved: string[] } {
 export const rowKey = (r: Pick<Row, 'source' | 'fg' | 'bg' | 'theme'>) => `${r.source} ${r.fg} on ${r.bg} (${r.theme})`;
 
 /**
- * Pairs that fail §2 today. Reported to Lead/Art VS-12; per the spec Art changes the line, not the rule,
- * so neither the table nor the threshold is touched here. Each stays an expected failure until fixed.
+ * Pairs that fail §2 today and are reported to Lead/Art (Art changes the line, not the rule).
+ * Empty after Lead's rulings of 2026-12-07 (hero outline gets a dark value, map node icons follow the
+ * theme, current node judged against ground and the other nodes, plate edge exempt). A new failure
+ * goes here with its reason, never into roles.json or a threshold.
  */
-export const KNOWN_FAILS: Record<string, string> = {
-  'pencil line.onFigure on ground (dark)':
-    'reported to Lead/Art VS-12: the hero\'s pencil outline (#3b2644 in both themes) on the dark ground. The table pairs it with ground in light only ("silhouette carried by the fill in dark"), but spec §2 says dark-mode pencil lines must not drop under the non-text 3:1.',
-  'measuredAgainst node.current.edge on node.current.fill (dark)':
-    'reported to Lead/Art VS-12: the current map node\'s edge against its own gold fill in dark. measuredAgainst lists "own fill"; the table has no pair for it.',
-  'measuredAgainst emoji.plate on emoji.plateEdge (dark)':
-    'reported to Lead/Art VS-12: the cast picture plate against its own edge in dark. measuredAgainst lists "emoji.plateEdge"; the table pairs the edge with ground and panel only.',
-};
+export const KNOWN_FAILS: Record<string, string> = {};
 
 /** Screenshot (written by slice-vs12.spec.ts) showing each known fail. */
-export const KNOWN_FAIL_SHOTS: Record<string, string> = {
-  'pencil line.onFigure on ground (dark)': 'contrast-fail-hero-outline-dark.png',
-  'measuredAgainst node.current.edge on node.current.fill (dark)': 'contrast-fail-current-node-dark.png',
-  'measuredAgainst emoji.plate on emoji.plateEdge (dark)': 'contrast-fail-emoji-plate-dark.png',
-};
+export const KNOWN_FAIL_SHOTS: Record<string, string> = {};
+
+const OTHER_NODES = ['node.done.fill', 'node.next.fill', 'node.locked.fill'];
+/**
+ * Lead's rule (VS-12, 2026-12-07): the current map node stands out at ≥ 3:1 against the ground AND
+ * against the other (non-current) nodes. "Stands out" is the better of its fill and its edge (the
+ * silhouette is carried by whichever reads: the fill in dark, the edge in light), measured against the
+ * ground and against each other state's fill. Its edge against its own fill no longer matters.
+ */
+export function currentNodeRows(): Row[] {
+  return THEMES.flatMap((theme) => ['ground', ...OTHER_NODES].map((bg) => measure({
+    source: 'rule', fg: 'node.current.fill', alt: 'node.current.edge', bg, theme, kind: 'nonText',
+  })));
+}
+
+/** For the record (Lead asked for the numbers): the hero's fills against the dark ground. */
+export function heroFillRows(): Row[] {
+  return THEMES.flatMap((theme) => ['figure.face', 'figure.cloth', 'figure.hair'].map((fg) => measure({
+    source: 'rule', fg, bg: 'ground', theme, kind: 'nonText',
+  })));
+}

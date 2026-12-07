@@ -8,21 +8,21 @@ export const PARTS: Record<string, (p: Pen, params: any) => unknown> = {
   // ---------- hero ----------
   leg: (p, { len = 34, foot = 7 }) => { p.line([0,0], [0,len]); p.line([0,len], [foot,len]); },
   robe: (p, { fill = "figure.cloth" }) => {
-    p.shape([[-9,-32],[10,-32],[14,0],[-13,0]], { fill, color: "line.onFigure" });
+    p.shape([[-9,-32],[10,-32],[14,0],[-13,0]], { fill, color: "line.hero" });
     p.line([-6,-32], [6,-14], { w: DETAIL, color: "line.onFigure" });             // wrap line
     p.line([-12,-7], [13,-7], { w: DETAIL, color: "line.onFigure" });             // sash line (kept pale)
   },
   sleeve: (p, { len = 15, wd = 3.4, fill = "figure.cloth" }) =>
-    p.shape([[-wd,0],[wd,0],[wd*0.8,len],[-wd*0.8,len]], { fill, color: "line.onFigure" }),
+    p.shape([[-wd,0],[wd,0],[wd*0.8,len],[-wd*0.8,len]], { fill, color: "line.hero" }),
   forearm: (p, { len = 12 }) => p.line([0,0], [0,len]),
-  fist: (p) => p.circle(0, 0, 3.2, { fill: "figure.cloth", color: "line.onFigure" }),
+  fist: (p) => p.circle(0, 0, 3.2, { fill: "figure.cloth", color: "line.hero" }),
   head: (p, { r = 12 }) => {
-    p.circle(0, 0, r, { fill: "figure.face", color: "line.onFigure" });
+    p.circle(0, 0, r, { fill: "figure.face", color: "line.hero" });
     p.circle(5, -1, 1.5, { fill: "figure.hair", w: 0 });          // one eye: three-quarter view facing right
     p.arc(5, 2.5, 3.4, 0.25, Math.PI - 0.7, { w: DETAIL, color: "line.onFigure" }); // gentle smile
   },
-  hairCap: (p, { r = 12 }) => p.arc(0, 0, r, Math.PI * 1.02, Math.PI * 1.78, { w: LINE + 0.6, color: "line.onFigure" }),
-  topknot: (p) => p.circle(0, 0, 5, { fill: "figure.hair", color: "line.onFigure" }),
+  hairCap: (p, { r = 12 }) => p.arc(0, 0, r, Math.PI * 1.02, Math.PI * 1.78, { w: LINE + 0.6, color: "line.hero" }),
+  topknot: (p) => p.circle(0, 0, 5, { fill: "figure.hair", color: "line.hero" }),
   ribbon: (p, { color = "hero.accent" }) => {
     const c = color;
     p.ellipse(0, 0, 3.4, 2.4, { fill: c, color: c, w: DETAIL });

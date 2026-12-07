@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { waitForFiniteAnimations } from './waitForFiniteAnimations';
@@ -11,8 +11,10 @@ const SEED = 7;
 const VIEWPORTS = [{ width: 640, height: 360 }, { width: 844, height: 390 }, { width: 1280, height: 720 }, { width: 390, height: 844 }, { width: 1024, height: 768 }];
 const SHOT_SIZES = [{ width: 390, height: 844 }, { width: 640, height: 360 }];
 const PLAY = { width: 1280, height: 720 };
-/** Art review shots, fps.json and the contrast screenshots go here when set (never committed). */
+/** Art review shots, fps.jsonl and the contrast screenshots go here when set (never committed). */
 const SHOTS_DIR = process.env.VS12_SHOTS_DIR;
+/** File-name prefix for the shots (e.g. `r2-`). */
+const PREFIX = process.env.VS12_SHOT_PREFIX ?? '';
 const roleTable = JSON.parse(readFileSync('src/slice/render/roles.json', 'utf8')) as {
   roles: { css: string; light: string; dark: string; alpha?: Record<string, number> }[];
 };
@@ -384,16 +386,9 @@ test('AC8 the rendered theme variables are the role table values (light and dark
   }
 });
 
-/**
- * Map node icons are pinned to light. renderNodeIcon builds them with createRig's default theme, which
- * writes the light --r-* values inline on each icon's <svg>, and nothing re-themes them. Reported to
- * Lead/Art VS-12; it is kept as an expected failure because fixing it changes what the child sees.
- */
-const PINNED_LIGHT: Partial<Record<Screen, string>> = { map: 'slice-node-icon' };
-
 for (const screen of SCREENS) {
+  // Map node icons used to be pinned to light (createRig's default theme, written inline); they now inherit the page theme.
   test(`AC8 ${screen}: every slice svg draws with the dark role values in dark`, async ({ page }) => {
-    test.fail(!!PINNED_LIGHT[screen], `${PINNED_LIGHT[screen]} keeps light role values in dark (reported to Lead/Art VS-12)`);
     await open(page, screen, 'dark', 'on');
     const pinned = await page.evaluate(() => {
       const ground = (e: Element) => getComputedStyle(e).getPropertyValue('--r-ground').trim().toLowerCase();
@@ -427,13 +422,11 @@ async function throttle(page: Page, rate: number) {
   return cdp;
 }
 
+/** One JSON object per line, appended in one call: no check-then-write, so parallel workers cannot race. */
 function writeFps(entry: Record<string, unknown>) {
   if (!SHOTS_DIR) return;
   mkdirSync(SHOTS_DIR, { recursive: true });
-  const file = join(SHOTS_DIR, 'fps.json');
-  const runs = existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as unknown[]) : [];
-  runs.push({ at: new Date().toISOString(), ...entry });
-  writeFileSync(file, `${JSON.stringify(runs, null, 2)}\n`);
+  appendFileSync(join(SHOTS_DIR, 'fps.jsonl'), `${JSON.stringify({ at: new Date().toISOString(), ...entry })}\n`);
 }
 
 /**
@@ -525,7 +518,7 @@ test.describe('AC14 frame rate and the pencil fallback (Chromium, CDP)', () => {
 
 test('Art review screenshots and contrast evidence (only with VS12_SHOTS_DIR)', async ({ page }) => {
   test.skip(!SHOTS_DIR, 'set VS12_SHOTS_DIR to write screenshots');
-  test.setTimeout(180_000); // 36 captures plus three evidence shots; about 40 s locally.
+  test.setTimeout(180_000); // 36 captures plus four evidence shots; about 40 s locally.
   mkdirSync(SHOTS_DIR!, { recursive: true });
   // Reduced motion: pencil 開 keeps its static wobble and nothing moves, so captures repeat exactly.
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -537,34 +530,31 @@ test('Art review screenshots and contrast evidence (only with VS12_SHOTS_DIR)', 
         await page.setViewportSize(viewport);
         await expect.poll(() => layoutProblems(page, scopeOf(screen))).toEqual([]);
         await waitForFiniteAnimations(page);
-        await page.screenshot({ path: join(SHOTS_DIR!, `${screen}-${theme}-${viewport.width}x${viewport.height}.png`) });
+        await page.screenshot({ path: join(SHOTS_DIR!, `${PREFIX}${screen}-${theme}-${viewport.width}x${viewport.height}.png`) });
       }
     }
   }
-  // AC8 known fails (tests/support/sliceContrast.ts KNOWN_FAIL_SHOTS), each in dark at 1280×720.
+  // Evidence for Art's look check, light and dark at 1280×720: the hero outline and every map node state.
   await page.setViewportSize(PLAY);
-  await open(page, 'title', 'dark', 'on');
-  await waitForFiniteAnimations(page);
-  await page.locator('#slice-root figure').screenshot({ path: join(SHOTS_DIR!, 'contrast-fail-hero-outline-dark.png') });
-  await open(page, 'cast', 'dark', 'on');
-  await waitForFiniteAnimations(page);
-  await page.locator('[data-cast="picture"]').screenshot({ path: join(SHOTS_DIR!, 'contrast-fail-emoji-plate-dark.png') });
-  // The map never shows a current node (only next / done / locked); draw the real icon on the dark ground,
-  // without its pinned light variables (PINNED_LIGHT), so it shows the table's dark values being measured.
-  await open(page, 'map', 'dark', 'on');
-  await page.evaluate(async () => {
-    const { renderNodeIcon } = await import(/* @vite-ignore */ '/src/slice/ui/slots.ts');
-    const box = document.createElement('div');
-    box.id = 'vs12-current-node';
-    box.style.cssText = 'position:fixed;left:0;top:0;padding:24px;background:var(--r-ground);display:flex;gap:24px;z-index:9';
-    for (const state of ['current', 'next', 'done']) {
-      const svg = renderNodeIcon('fight', state) as SVGSVGElement;
-      svg.removeAttribute('style');
-      svg.style.width = '136px';
-      svg.style.height = '160px';
-      box.append(svg);
-    }
-    document.body.append(box);
-  });
-  await page.locator('#vs12-current-node').screenshot({ path: join(SHOTS_DIR!, 'contrast-fail-current-node-dark.png') });
+  for (const theme of ['light', 'dark'] as const) {
+    await open(page, 'title', theme, 'on');
+    await waitForFiniteAnimations(page);
+    await page.locator('#slice-root figure').screenshot({ path: join(SHOTS_DIR!, `${PREFIX}hero-outline-${theme}.png`) });
+    // The map never shows a current node (only next / done / locked), so draw every real icon state on the ground.
+    await open(page, 'map', theme, 'on');
+    await page.evaluate(async () => {
+      const { renderNodeIcon } = await import(/* @vite-ignore */ '/src/slice/ui/slots.ts');
+      const box = document.createElement('div');
+      box.id = 'vs12-node-states';
+      box.style.cssText = 'position:fixed;left:0;top:0;padding:24px;background:var(--r-ground);display:flex;gap:24px;z-index:9';
+      for (const state of ['current', 'next', 'done', 'locked']) {
+        const svg = renderNodeIcon('fight', state as 'current') as SVGSVGElement;
+        svg.style.width = '136px';
+        svg.style.height = '160px';
+        box.append(svg);
+      }
+      document.body.append(box);
+    });
+    await page.locator('#vs12-node-states').screenshot({ path: join(SHOTS_DIR!, `${PREFIX}node-states-${theme}.png`) });
+  }
 });
