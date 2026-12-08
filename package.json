@@ -11,6 +11,7 @@
     "simulate:resonance": "node scripts/simulate-resonance-pool.mjs",
     "lint": "eslint tests",
     "test": "vitest run",
+    "test:gates": "vitest run --config vitest.gates.config.ts",
     "generate:save-fixtures": "vitest run --config vitest.generate.config.ts",
     "test:watch": "vitest",
     "test:setup": "playwright install --with-deps chromium firefox webkit",

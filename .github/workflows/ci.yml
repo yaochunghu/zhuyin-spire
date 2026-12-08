@@ -76,3 +76,27 @@ jobs:
             playwright-report
           if-no-files-found: ignore
           retention-days: 7
+
+  slice-content-gates:
+    name: Slice content gates
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Use the project npm version
+        run: npm install --global npm@11.19.1 --ignore-scripts
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run slice content gates
+        run: |
+          gate_status=0
+          npm run test:gates || gate_status=$?
+          cat "${GITHUB_STEP_SUMMARY:-/dev/null}"
+          exit "$gate_status"
