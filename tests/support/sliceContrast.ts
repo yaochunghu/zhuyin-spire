@@ -89,7 +89,7 @@ const nodeFills = ['node.done.fill', 'node.current.fill', 'node.next.fill', 'nod
  * focus ring's inner stroke, and a fill's own outline (the table: "silhouette carried by the outline in
  * light, by the fill in dark").
  */
-export function resolvePhrase(role: Role, phrase: string): { other: string; themes?: Theme[]; alt?: string }[] | null {
+export function resolvePhrase(role: Role, phrase: string): { other: string; themes?: Theme[]; alt?: string; alpha?: number }[] | null {
   const p = phrase.trim();
   // Lead's ruling (VS-12, 2026-12-07): the cast picture plate's edge is decorative, exempt from 3:1.
   if (role.id === 'emoji.plate' && p === 'emoji.plateEdge') return [];
@@ -118,14 +118,17 @@ export function resolvePhrase(role: Role, phrase: string): { other: string; them
     return fills[p]?.map((other) => ({ other, alt: 'focus.ring' })) ?? null;
   }
   if (p === 'line.onFigure (7:1)') return [{ other: 'line.onFigure' }];
+  // Art VS-A01-rev3: the figure outline is a pencil stroke, measured on the ground at its 0.95 opacity.
+  if (p === 'ground (3:1, both themes, at 0.95 alpha)') return [{ other: 'ground', alpha: 0.95 }];
+  if (p === 'figure.garden (3:1, edge boundary)') return [{ other: 'figure.garden' }];
   if (p === 'card.*.tint and card.paper (3:1)') {
     return ['card.attack.tint', 'card.block.tint', 'card.skill.tint', 'card.power.tint', 'card.paper'].map((other) => ({ other }));
   }
   return null;
 }
 
-/** "a, b / c (x)" → phrases; commas and slashes separate partners. */
-export const phrases = (text: string) => text.split(/,|\s\/\s/).map((s) => s.trim()).filter(Boolean);
+/** "a, b / c (x, y); d" → phrases; commas, semicolons and slashes separate partners, except inside parentheses. */
+export const phrases = (text: string) => text.split(/[,;](?![^()]*\))|\s\/\s/).map((s) => s.trim()).filter(Boolean);
 
 export function measuredAgainstRows(): { rows: Row[]; unresolved: string[] } {
   const rows: Row[] = [];
@@ -135,9 +138,9 @@ export function measuredAgainstRows(): { rows: Row[]; unresolved: string[] } {
     for (const phrase of phrases(role.measuredAgainst)) {
       const partners = resolvePhrase(role, phrase);
       if (!partners) { unresolved.push(`${role.id}: ${phrase}`); continue; }
-      for (const { other, themes, alt } of partners) {
+      for (const { other, themes, alt, alpha } of partners) {
         for (const theme of themes ?? THEMES) {
-          rows.push(measure({ source: 'measuredAgainst', fg: role.id, bg: other, theme, kind: kindOf(role.id, other), alt }));
+          rows.push(measure({ source: 'measuredAgainst', fg: role.id, bg: other, theme, kind: kindOf(role.id, other), alt, alpha }));
         }
       }
     }

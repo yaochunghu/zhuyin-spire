@@ -57,7 +57,8 @@ function pencilRows(): Row[] {
     visit(createRig(recipe).toJSON().root as Node);
   }
   // line.onFigure strokes are details drawn over a figure fill (wrap line, mouth, slime outline), so they
-  // are measured on that fill. The hero's outline is line.hero, which sits on the ground (Lead, 2026-12-07).
+  // are measured on that fill. The hero's outer silhouette is line.figureOutline, which sits on the ground
+  // (Lead, 2026-12-07; Art VS-A01-rev3).
   const bgOf = (fg: string) => (fg === 'line.onFigure' ? 'figure.face' : 'ground');
   return [...strongest].flatMap(([fg, alpha]) => THEMES.map((theme) => measure({ source: 'pencil', fg, bg: bgOf(fg), theme, kind: 'nonText', alpha })));
 }
@@ -80,7 +81,7 @@ describe('VS-12 AC8 contrast (roles.json, both themes)', () => {
 
   it('finds the pencil line roles by drawing the live recipes', () => {
     const fgs = new Set(pencilRows().map((r) => r.fg));
-    expect([...fgs].sort()).toEqual(['hero.accent', 'line', 'line.hero', 'line.onFigure']);
+    expect([...fgs].sort()).toEqual(['hero.accent', 'line', 'line.figureOutline', 'line.onFigure']);
   });
 
   const rows = (() => {
@@ -119,7 +120,7 @@ describe('VS-12 AC8 contrast (roles.json, both themes)', () => {
       '',
       "## Lead's rulings applied (VS-12, 2026-12-07)",
       '',
-      '- Hero outline: new role `line.hero`, light #3b2644 (unchanged), dark #7a6290; tested against the ground at ≥ 3:1 (Art measured 3.58:1, about 3.4:1 at the 0.95 pencil opacity).',
+      '- Hero outline: role `line.figureOutline` (Art VS-A01-rev3, renamed from the VS-12 hero-only role), light #3b2644 (unchanged), dark #7a6290. Rev3 puts it on the outer silhouette only (robe, head, hair cap, topknot, front sleeve and fist); interior strokes (wrap and sash lines, smile, back sleeve and fist, the sprout leaf) stay `line.onFigure`. Art\'s rev3 pairs test it on the ground at 0.95 alpha and on the fills it bounds (figure.face, figure.cloth, figure.garden), all ≥ 3:1.',
       '- Map node icons now take the page theme (they were pinned to light). The current node is judged against the ground and the other nodes (better of fill and edge, ≥ 3:1); its edge against its own fill no longer counts.',
       '- The cast picture plate edge is decorative: exempt from 3:1.',
       '',

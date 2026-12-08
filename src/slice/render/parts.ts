@@ -6,23 +6,26 @@ export const PARTS: Record<string, (p: Pen, params: any) => unknown> = {
   // ---------- shared ----------
   shadow: (p, { rx = 20, ry = 6 }) => p.ellipse(0, 0, rx, ry, { fill: "shadow", w: 0 }),
   // ---------- hero ----------
+  // Art VS-A01-rev3: line.figureOutline is the outer silhouette only (robe, head, hairCap, topknot, and the
+  // front sleeve and fist, which stick out past the robe). Interior strokes stay line.onFigure: wrap and
+  // sash lines, smile, and the back sleeve and fist (armB/fistB in hero.json), which sit on the robe.
   leg: (p, { len = 34, foot = 7 }) => { p.line([0,0], [0,len]); p.line([0,len], [foot,len]); },
   robe: (p, { fill = "figure.cloth" }) => {
-    p.shape([[-9,-32],[10,-32],[14,0],[-13,0]], { fill, color: "line.hero" });
+    p.shape([[-9,-32],[10,-32],[14,0],[-13,0]], { fill, color: "line.figureOutline" });
     p.line([-6,-32], [6,-14], { w: DETAIL, color: "line.onFigure" });             // wrap line
     p.line([-12,-7], [13,-7], { w: DETAIL, color: "line.onFigure" });             // sash line (kept pale)
   },
-  sleeve: (p, { len = 15, wd = 3.4, fill = "figure.cloth" }) =>
-    p.shape([[-wd,0],[wd,0],[wd*0.8,len],[-wd*0.8,len]], { fill, color: "line.hero" }),
+  sleeve: (p, { len = 15, wd = 3.4, fill = "figure.cloth", color = "line.figureOutline" }) =>
+    p.shape([[-wd,0],[wd,0],[wd*0.8,len],[-wd*0.8,len]], { fill, color }),
   forearm: (p, { len = 12 }) => p.line([0,0], [0,len]),
-  fist: (p) => p.circle(0, 0, 3.2, { fill: "figure.cloth", color: "line.hero" }),
+  fist: (p, { color = "line.figureOutline" }) => p.circle(0, 0, 3.2, { fill: "figure.cloth", color }),
   head: (p, { r = 12 }) => {
-    p.circle(0, 0, r, { fill: "figure.face", color: "line.hero" });
-    p.circle(5, -1, 1.5, { fill: "figure.hair", w: 0 });          // one eye: three-quarter view facing right
+    p.circle(0, 0, r, { fill: "figure.face", color: "line.figureOutline" });
+    p.circle(5, -1, 1.5, { fill: "line.onFigure", w: 0 });       // one eye: three-quarter view facing right (Art, PR 142: line.onFigure, like the smile)
     p.arc(5, 2.5, 3.4, 0.25, Math.PI - 0.7, { w: DETAIL, color: "line.onFigure" }); // gentle smile
   },
-  hairCap: (p, { r = 12 }) => p.arc(0, 0, r, Math.PI * 1.02, Math.PI * 1.78, { w: LINE + 0.6, color: "line.hero" }),
-  topknot: (p) => p.circle(0, 0, 5, { fill: "figure.hair", color: "line.hero" }),
+  hairCap: (p, { r = 12 }) => p.arc(0, 0, r, Math.PI * 1.02, Math.PI * 1.78, { w: LINE + 0.6, color: "line.figureOutline" }),
+  topknot: (p) => p.circle(0, 0, 5, { fill: "figure.hair", color: "line.figureOutline" }),
   ribbon: (p, { color = "hero.accent" }) => {
     const c = color;
     p.ellipse(0, 0, 3.4, 2.4, { fill: c, color: c, w: DETAIL });

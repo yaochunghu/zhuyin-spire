@@ -54,6 +54,9 @@
             ],
             "angle": -35,
             "z": -1,
+            "params": {
+              "color": "line.onFigure"
+            },
             "children": [
               {
                 "id": "foreB",
@@ -70,7 +73,10 @@
                     "at": [
                       0,
                       12
-                    ]
+                    ],
+                    "params": {
+                      "color": "line.onFigure"
+                    }
                   }
                 ]
               }
