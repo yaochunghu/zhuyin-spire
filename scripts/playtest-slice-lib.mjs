@@ -303,7 +303,8 @@ export function taipeiClock(date) {
   return `${t.year}-${t.month}-${t.day} ${t.hour}:${t.minute}:${t.second} Asia/Taipei`;
 }
 
-const cell = (value) => String(value ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+// Backslashes first, so a backslash already in the text cannot undo the escape of a pipe.
+const cell = (value) => String(value ?? '').replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
 export const formatSteps = (steps) => steps.map((step, i) => `${i + 1}. **${step.name}**: ${step.result}. ${step.note}`).join('\n');
 

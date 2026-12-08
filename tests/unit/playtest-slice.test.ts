@@ -9,6 +9,7 @@ import {
   parseArgs,
   reportValues,
   STEP_NAMES,
+  formatRuns,
   taipeiClock,
   taipeiStamp,
   wrongTokens,
@@ -249,5 +250,14 @@ describe('the slice ships no vendored runtime library (VS-13 AC4)', () => {
   it('states "none" in THIRD_PARTY_NOTICES.md', () => {
     const notices = readFileSync('THIRD_PARTY_NOTICES.md', 'utf8');
     expect(notices).toMatch(/## Vertical slice[\s\S]*no vendored or third-party runtime library/);
+  });
+});
+
+describe('table cells', () => {
+  it('escapes backslashes before pipes so a cell cannot break the table', () => {
+    const runs = [{ name: 'a\\', ending: 'win', casts: 1, wallMs: 1000, error: 'x\\|y' }];
+    const table = formatRuns(runs);
+    expect(table).toContain('a\\\\');
+    expect(table).toContain('x\\\\\\|y');
   });
 });
