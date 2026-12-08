@@ -183,6 +183,39 @@ fallback (`add100`). The `length` family is the same kind of later layer: it
 asks 公分 only at tier 5, and no live card binds to it. 長尺掃 asks `compare`,
 which stays inside 一年級.
 
+## Slice content gates (VS-11)
+
+Run `npm run test:gates` for the real-data CI job. Gate functions are in
+`tests/support/contentGates/`; real run/provider adapters and voice playback
+fakes are in `realData.ts` and `voiceHarness.ts`. The CI entry point is
+`tests/gates/slice-content-gates.test.ts`. Broken fixtures and per-gate proof
+tests are under `tests/fixtures/content-gates/` and
+`tests/unit/content-gates/`.
+
+- **G1** checks provider prompts across all eight slice symbols and all three
+  modes, then cross-checks prompts from `run.ts`. It checks family membership,
+  the complete first-syllable spelling and tone, answer tokens, bank uniqueness,
+  distractor source and tone limit, and the default-curriculum coverage floors.
+  Named exception: ㄇ's variant floor is 23 instead of 24. Reason: 罵 cut from
+  ㄇ on 2026-11-01 (Lead ruling 2026-12-08). The exception is for ㄇ only and
+  only for variants: ㄅ and ㄆ stay at 24 variants / 12 spellings, and the ㄇ
+  spelling floor stays 12. It lives in `G1_VARIANT_FLOOR_EXCEPTIONS` in
+  `tests/support/contentGates/g1Zhuyin.ts`.
+- **G3** checks card-face, description, and teacher-clip equality; scans slice
+  copy, cast cues, and card faces for pinyin; and compares praise and adult copy
+  returned by the real end-screen model with frozen literals.
+- **G4** checks each real prompt's registered clip and file or visible
+  read-aloud fallback. The voice harness drives `voice.ts` and `castVoice.ts`
+  through sequential, preempting, queued, cast-open, replay, and mute scenarios.
+- **G5** checks 1,000 seeds each for starter, partially owned, and near-full
+  decks against `SLICE_CONFIG`; it also reports owned-nothing and full-pool
+  edge behavior.
+
+Failures print every `Gx item [rule]: detail` line grouped by gate. The G1
+listing in stdout and the job summary is for QA review only: emoji-to-word match
+and 《重編國語辭典修訂本》 readings remain manual checks and are not judged by
+CI.
+
 ## 珠算 provider
 
 `mathProvider` is registered next to 注音. `english` is still reserved and the
