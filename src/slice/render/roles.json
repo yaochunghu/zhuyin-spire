@@ -1,10 +1,10 @@
 {
  "meta": {
   "name": "注音之塔 VS-A01 role table",
-  "status": "v1 rev 2 (additive: +3 roles figure.leaf, figure.blush, figure.star.blue; all v1 roles unchanged; VS-12 +1 role line.hero, dark #7a6290, Lead ruling 2026-12-07)",
-  "revision": 2,
+  "status": "v1 rev 3 (additive: +1 role line.figureOutline; all other roles and values unchanged)",
+  "revision": 3,
   "owner": "Spire Art",
-  "date": "2026-12-03 Asia/Taipei",
+  "date": "2026-12-07 Asia/Taipei",
   "themes": [
    "light",
    "dark"
@@ -572,13 +572,14 @@
    "measuredAgainst": "figure.* fills (7:1), ground in light (3:1)"
   },
   {
-   "id": "line.hero",
+   "id": "line.figureOutline",
    "group": "line",
-   "css": "--r-line-hero",
+   "css": "--r-line-figureOutline",
    "light": "#3b2644",
    "dark": "#7a6290",
-   "use": "Outline of the 共鳴武者 hero figure (VS-12, Lead ruling 2026-12-07): same ink as line.onFigure in light; a lighter violet in dark so the silhouette's pencil line reads against the dark ground (3:1).",
-   "measuredAgainst": "ground"
+   "use": "Outer silhouette stroke of a figure (hero, monster) only. Interior details (mouth, wrap lines, eyes) stay line.onFigure. Light = same as line.onFigure; dark is lifted so the silhouette reads on the dark ground. Exception: the sprout leaf (figure.leaf) keeps line.onFigure on all its strokes, including its edge (dark outline on leaf would be 2.72:1); the light leaf fill already carries its own silhouette on the dark ground.",
+   "measuredAgainst": "ground (3:1, both themes, at 0.95 alpha); figure.face, figure.cloth, figure.garden (3:1, edge boundary)",
+   "derivedFrom": "#3b2644 lifted toward #8f739f (figure.hair dark)"
   },
   {
    "id": "node.done.fill",
@@ -794,12 +795,6 @@
   }
  ],
  "pairs": [
-  {
-   "fg": "line.hero",
-   "bg": "ground",
-   "kind": "nonText",
-   "min": 3.0
-  },
   {
    "fg": "ink",
    "bg": "ground",
@@ -1810,6 +1805,35 @@
    "min": 3.0,
    "alt": "focus.inner",
    "note": "best of outer ring / inner stroke"
+  },
+  {
+   "fg": "line.figureOutline",
+   "bg": "ground",
+   "kind": "nonText",
+   "min": 3.0,
+   "alpha": 0.95,
+   "note": "silhouette outline on ground, both themes (spec section 2; Lead ruling VS-12 2026-12-07)"
+  },
+  {
+   "fg": "line.figureOutline",
+   "bg": "figure.face",
+   "kind": "nonText",
+   "min": 3.0,
+   "note": "outline against the fill it bounds"
+  },
+  {
+   "fg": "line.figureOutline",
+   "bg": "figure.cloth",
+   "kind": "nonText",
+   "min": 3.0,
+   "note": "outline against the fill it bounds"
+  },
+  {
+   "fg": "line.figureOutline",
+   "bg": "figure.garden",
+   "kind": "nonText",
+   "min": 3.0,
+   "note": "outline against the fill it bounds"
   }
  ],
  "distinct": [
