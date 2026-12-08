@@ -196,6 +196,11 @@ tests are under `tests/fixtures/content-gates/` and
   modes, then cross-checks prompts from `run.ts`. It checks family membership,
   the complete first-syllable spelling and tone, answer tokens, bank uniqueness,
   distractor source and tone limit, and the default-curriculum coverage floors.
+  Named exception: ㄇ's variant floor is 23 instead of 24. Reason: 罵 cut from
+  ㄇ on 2026-11-01 (Lead ruling 2026-12-08). The exception is for ㄇ only and
+  only for variants: ㄅ and ㄆ stay at 24 variants / 12 spellings, and the ㄇ
+  spelling floor stays 12. It lives in `G1_VARIANT_FLOOR_EXCEPTIONS` in
+  `tests/support/contentGates/g1Zhuyin.ts`.
 - **G3** checks card-face, description, and teacher-clip equality; scans slice
   copy, cast cues, and card faces for pinyin; and compares praise and adult copy
   returned by the real end-screen model with frozen literals.

@@ -21,6 +21,21 @@ export interface CoverageRecord {
 
 const TONES = new Set(['ˊ', 'ˇ', 'ˋ', '˙']);
 
+/**
+ * Named G1 coverage exceptions, by symbol. Only the variant floor may be
+ * relaxed here; the distinct-spelling floor is never changed by an exception.
+ * Applies to the listed symbol only: every other initial keeps its floor.
+ */
+export const G1_VARIANT_FLOOR_EXCEPTIONS: Readonly<Record<string, { minVariants: number; reason: string }>> = {
+  // 罵 cut from ㄇ on 2026-11-01 (Lead ruling 2026-12-08). ㄇ: 23 variant floor instead of 24.
+  ㄇ: { minVariants: 23, reason: '罵 cut from ㄇ on 2026-11-01 (Lead ruling 2026-12-08)' },
+};
+
+/** The variant floor a symbol really has to meet, after any named exception. */
+export function effectiveMinVariants(symbol: string, minVariants: number): number {
+  return G1_VARIANT_FLOOR_EXCEPTIONS[symbol]?.minVariants ?? minVariants;
+}
+
 /** Check real prompt syllables and banks so malformed casts fail before playtests. */
 export function checkG1(
   prompts: PromptRecord[],
@@ -84,12 +99,13 @@ export function checkG1(
   }
 
   for (const row of coverage) {
-    if (row.variants < row.minVariants) {
+    const minVariants = effectiveMinVariants(row.symbol, row.minVariants);
+    if (row.variants < minVariants) {
       violations.push({
         gate: 'G1',
         item: row.symbol,
         rule: 'prompt variant coverage floor',
-        detail: `${row.variants} variants; need ${row.minVariants}`,
+        detail: `${row.variants} variants; need ${minVariants}`,
       });
     }
     if (row.spellings < row.minSpellings) {
