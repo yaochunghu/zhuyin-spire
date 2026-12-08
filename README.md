@@ -58,6 +58,31 @@ reward, and act-clear save for 共鳴武者 and one for 珠算武者.
 code and rewrites those files. `npm test` loads each file through the save
 parser and replays the choices with a save in between. Do not hand-edit the JSON.
 
+## Vertical slice flag (testing only)
+
+The vertical slice is one short, complete run (title, a five-step map with one fork,
+three normal fights, a boss, a rest, card rewards, two endings) drawn in code. It lives
+in `src/slice/` and is **off by default**. **Nothing in the shipped game links to it**: the
+title, the settings and the debug panel have no slice button, so a player never finds it
+by accident.
+
+Turn it on in one of two ways:
+
+- Add `?slice=1` to the address, for example `http://localhost:5173/?slice=1` in development
+  or `https://yaochunghu.github.io/zhuyin-spire/?slice=1` on the published build. It applies
+  to that page load only.
+- In the browser console on the game's own address, run
+  `localStorage.setItem('zhuyin-spire-slice', '1')` (`'true'` also works) and reload.
+  It stays on until `localStorage.removeItem('zhuyin-spire-slice')`.
+
+With the flag off the shipped game loads unchanged and no slice code is requested. With it
+on, `&seed=<digits>` fixes the seed of a new run (for repeatable tests). The slice keeps its
+own saves under keys that start with `zhuyin-spire-slice-` and does not touch the shipped
+game's save.
+
+Playtest kit: `npm run build && npm run playtest:slice` plays the slice in a browser against
+the production build and writes a filled report. See [docs/playtest/slice/README.md](docs/playtest/slice/README.md).
+
 ## Privacy and security
 
 The game has no account system, backend, ads, analytics, tracking cookies, or

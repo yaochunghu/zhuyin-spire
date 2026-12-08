@@ -89,6 +89,14 @@ narrator voice `nEsUPAkAtglCHxVUeXMk`, same plan and model, PLACEHOLDER.
 Batch 3 extras are QA-passed ElevenLabs `eleven_v4` speech generated for this
 project, with no outside sounds, under the same Starter commercial-use license.
 
+## Vertical slice (`?slice=1`)
+
+The slice ships **no vendored or third-party runtime library**. Its art is drawn in code as
+SVG in the DOM from this repository's own recipes (`src/slice/render/`), its text is live
+DOM text, and `package.json` has no `dependencies`. The playtest kit
+(`scripts/playtest-slice.mjs`) is a development tool that uses the existing Playwright dev
+dependency and is not part of the production bundle.
+
 ## Slay-the-Spire-style map-generation reference
 
 The procedural map pipeline was informed by the open-source project
