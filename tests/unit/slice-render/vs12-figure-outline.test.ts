@@ -67,6 +67,15 @@ describe('VS-12 rev3: line.figureOutline on the hero silhouette only', () => {
     for (const id of ['legB', 'legF', 'foreB', 'foreF']) expect(new Set(strokes[id]), id).toEqual(new Set(['line']));
   });
 
+  it("draws the title hero's eye dot in line.onFigure, the same as the smile (Art, #142)", () => {
+    const g = new ElementMock('g');
+    PARTS.head!(new Pen(g as unknown as SVGGElement, 'figure-outline', 'off', 0), {});
+    // Drawing order: face fill, head outline, eye dot (fill only), smile.
+    const fills = g.children.filter((e) => e.attributes.fill && e.attributes.fill !== 'none').map((e) => roleByCss.get(e.attributes.fill!));
+    expect(fills).toEqual(['figure.face', 'line.onFigure']);
+    expect(strokeRoles('head')).toEqual(['line.figureOutline', 'line.onFigure']);
+  });
+
   it('keeps line.onFigure on every sprout leaf stroke', () => {
     expect(strokeRoles('leaf')).toEqual(['line.onFigure', 'line.onFigure']);
   });

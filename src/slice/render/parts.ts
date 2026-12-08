@@ -21,7 +21,7 @@ export const PARTS: Record<string, (p: Pen, params: any) => unknown> = {
   fist: (p, { color = "line.figureOutline" }) => p.circle(0, 0, 3.2, { fill: "figure.cloth", color }),
   head: (p, { r = 12 }) => {
     p.circle(0, 0, r, { fill: "figure.face", color: "line.figureOutline" });
-    p.circle(5, -1, 1.5, { fill: "figure.hair", w: 0 });          // one eye: three-quarter view facing right
+    p.circle(5, -1, 1.5, { fill: "line.onFigure", w: 0 });       // one eye: three-quarter view facing right (Art, PR 142: line.onFigure, like the smile)
     p.arc(5, 2.5, 3.4, 0.25, Math.PI - 0.7, { w: DETAIL, color: "line.onFigure" }); // gentle smile
   },
   hairCap: (p, { r = 12 }) => p.arc(0, 0, r, Math.PI * 1.02, Math.PI * 1.78, { w: LINE + 0.6, color: "line.figureOutline" }),
