@@ -2,7 +2,8 @@
 
 What is on screen, and what is only stored. The loader is `src/ui/assets.ts`
 (`ART_ASSETS`, `THEME_ASSETS`, `RELIC_ART`, and `sceneKeysFor` for room
-backdrops). A file that no `ART_ASSETS` entry imports is not shipped by the
+backdrops). Which art a content id gets is decided in `src/ui/artLookup.ts`
+(see [Art lookup](#art-lookup)). A file that no `ART_ASSETS` entry imports is not shipped by the
 build and the game does not show it.
 
 Regular and elite enemy sprites stay on their existing `ART_ASSETS` keys.
@@ -145,7 +146,10 @@ stages share each fresh boss canvas (512×512, ground y=489). They render in
 the same `.combat-hero-art` / `.enemy-miniature-art` box with no per-image
 offset. Combat preloads the hero and boss stills.
 
-Only 共鳴武者 (`echoMage`) has hero art. 珠算武者 stays on its emoji.
+Both playable heroes have hero art. 共鳴武者 (`echoMage`) also has the combat
+poses below. Since PR #104, 珠算武者／數星人 (`abacusFist`) uses the three
+`hero-bead-fighter*.webp` stills (fresh, scuffed, beaten) and no longer its
+emoji. It has no pose frames, so a pose flash keeps its current still.
 
 | File | Key | Use | px | Bytes | KB |
 |---|---|---|---|---|---|
@@ -157,6 +161,9 @@ Only 共鳴武者 (`echoMage`) has hero art. 珠算武者 stays on its emoji.
 | `hero-martial-artist-defend.webp` | `heroMartialArtistDefend` | defend pose | 512×512 | 22,512 | 22.0 |
 | `hero-martial-artist-hurt.webp` | `heroMartialArtistHurt` | hurt pose | 512×512 | 25,156 | 24.6 |
 | `hero-martial-artist-faint.webp` | `heroMartialArtistFaint` | faint still at 0 HP (lying flat, bottom y=492) | 512×512 | 16,872 | 16.5 |
+| `hero-bead-fighter.webp` | `heroBeadFighter` | 珠算武者 fresh still | 512×512 | 21,702 | 21.2 |
+| `hero-bead-fighter-scuffed.webp` | `heroBeadFighterScuffed` | 珠算武者 scuffed still | 512×512 | 22,350 | 21.8 |
+| `hero-bead-fighter-beaten.webp` | `heroBeadFighterBeaten` | 珠算武者 beaten still | 512×512 | 21,938 | 21.4 |
 | `enemies/boss-1-scuffed.webp` | `enemyBoss1Scuffed` | boss1 / boss | 512×512 | 48,754 | 47.6 |
 | `enemies/boss-1-beaten.webp` | `enemyBoss1Beaten` | boss1 / boss | 512×512 | 40,600 | 39.6 |
 | `enemies/boss-2-scuffed.webp` | `enemyBoss2Scuffed` | boss2 | 512×512 | 50,710 | 49.5 |
@@ -169,8 +176,8 @@ Only 共鳴武者 (`echoMage`) has hero art. 珠算武者 stays on its emoji.
 Paths are under `src/assets/art/`. The fresh boss stills (`boss-1/2/3.webp`)
 did not change.
 
-**TempoGolem is dormant.** The two TempoGolem stills (768×768, ground y=740)
-are registered so they ship, and `stageArtKeyFor('tempoGolem', …)` resolves
+**TempoGolem is dormant.** The two TempoGolem damage stills (scuffed and
+beaten; 768×768, ground y=740) are registered but dormant. They are registered so they ship, and `stageArtKeyFor('tempoGolem', …)` resolves
 them. But there is no TempoGolem enemy and no fresh TempoGolem idle yet, so
 nothing shows them. When the boss lands, add its enemy def, a fresh idle key,
 and `tempoGolem.fresh` in `STAGE_ART`. Also map the def id to `tempoGolem` if
@@ -296,3 +303,24 @@ Original art generated with Grok Bot's built-in image generation. See
 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md). Room plates came from
 Grok Imagine. Relic icons, tokens, props, and transitions came from
 GenerateImage. Prompts were text only.
+
+## Art lookup
+
+`src/ui/artLookup.ts` is the one place that answers "what draws this id?" for
+cards (and curse cards), enemies and bosses, relics, potions, heroes, and every
+`ART_ASSETS` key (backdrops, tokens, props, plates, transitions, hero poses,
+boss stages). It reads the registry in `src/ui/assets.ts` and returns up to
+three sources per id: a code-drawn SVG recipe id, a painted webp, an emoji.
+`src/ui/artView.ts` builds the shipped game's markup from it.
+
+| Surface | Order |
+|---|---|
+| Shipped game (`src/main.ts`) | webp, then emoji. Code-drawn art is ignored, so the shipped game looks the same as before. |
+| Slice (`?slice=1`) | SVG. With no recipe: a visible "missing art" box in dev builds; the webp, then emoji, in production. It never draws another id's picture. |
+
+To give an id a code-drawn picture: add its recipe JSON to the slice recipe
+pack, add one row to `ENEMY_RECIPES` or `HERO_RECIPES` in `artLookup.ts`, and
+register the recipe in `src/slice/ui/battleModel.ts`. The unit test
+`tests/unit/art-lookup.test.ts` fails if any id in `src/data` has no SVG, webp
+or emoji, or if a recipe id has no recipe. To move the shipped game onto SVG
+later, change the `shipped` branch of `resolveArt`; no caller changes.

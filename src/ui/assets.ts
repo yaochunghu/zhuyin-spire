@@ -966,12 +966,6 @@ export const CARD_ART_BY_CARD_ID: Readonly<Record<string, CardArtKey>> = {
   ab_m027: 'cardAbM027',
 };
 
-export function cardArtKeyFor(cardId: string): CardArtKey | null {
-  return Object.prototype.hasOwnProperty.call(CARD_ART_BY_CARD_ID, cardId)
-    ? CARD_ART_BY_CARD_ID[cardId]
-    : null;
-}
-
 export const REQUIRED_ART_ASSET_KEYS = Object.freeze(
   Object.keys(ART_ASSETS) as ArtAssetKey[],
 );
@@ -1059,13 +1053,6 @@ export const ENEMY_ART_BY_DEF_ID = {
   boss: 'enemyBoss1',
 } as const satisfies Record<EnemyArtDefId, ArtAssetKey>;
 
-export function enemyArtKeyFor(enemyDefId: string): ArtAssetKey | null {
-  return (
-    ENEMY_ART_BY_DEF_ID[enemyDefId as EnemyArtDefId] ??
-    null
-  );
-}
-
 export function actTransitionArtKeyFor(
   clearedAct: number,
 ): ArtAssetKey | null {
@@ -1074,9 +1061,9 @@ export function actTransitionArtKeyFor(
   return null;
 }
 
-const ACT_THEMES = ['garden', 'library', 'observatory', 'heart'] as const;
+export const ACT_THEMES = ['garden', 'library', 'observatory', 'heart'] as const;
 
-const THEME_ASSETS: Record<
+export const THEME_ASSETS: Record<
   Exclude<VisualTheme, 'foyer'>,
   { scene: ArtAssetKey; token: ArtAssetKey; prop: ArtAssetKey }
 > = {
@@ -1284,211 +1271,3 @@ export function sceneKeysFor(
   return chain.filter(has);
 }
 
-function cssUrl(src: string): string {
-  return `url("${src.replaceAll('"', '\\"')}")`;
-}
-
-/** The first two scenes, stacked, so a failed load still shows the next one. */
-export function sceneImageCss(keys: readonly ArtAssetKey[]): string {
-  if (keys.length === 0) return 'none';
-  return keys
-    .slice(0, 2)
-    .map((key) => cssUrl(ART_ASSETS[key].src))
-    .join(', ');
-}
-
-export function applyVisualTheme(
-  root: HTMLElement,
-  screen: Screen,
-  state: SceneState,
-): VisualTheme {
-  const theme = visualThemeFor(screen, state.actIndex);
-  root.dataset.visualTheme = theme;
-  root.dataset.actIndex = String(
-    Math.max(0, Math.min(ACT_THEMES.length - 1, state.actIndex)),
-  );
-  document.documentElement.dataset.visualTheme = theme;
-  root.style.setProperty('--scene-image', sceneImageCss(sceneKeysFor(state, screen)));
-
-  if (theme === 'foyer') {
-    root.style.setProperty('--room-token-image', cssUrl(ART_ASSETS.tokenGarden.src));
-    root.style.setProperty('--theme-prop-image', cssUrl(ART_ASSETS.propLantern.src));
-    return theme;
-  }
-
-  const themeAssets = THEME_ASSETS[theme];
-  root.style.setProperty(
-    '--room-token-image',
-    cssUrl(ART_ASSETS[themeAssets.token].src),
-  );
-  root.style.setProperty(
-    '--theme-prop-image',
-    cssUrl(ART_ASSETS[themeAssets.prop].src),
-  );
-  return theme;
-}
-
-function artMarkup(
-  key: string,
-  asset: ArtAsset,
-  className: string,
-  decorative: boolean,
-  fallbackSrc = '',
-): string {
-  const classes = ['art-image', className].filter(Boolean).join(' ');
-  const fallbackAttr =
-    fallbackSrc && fallbackSrc !== asset.src ? ` data-fallback-src="${fallbackSrc}"` : '';
-  return `<span class="${classes}" data-art-key="${key}">
-    <span class="art-image-fallback" aria-hidden="true">${asset.fallback}</span>
-    <img src="${asset.src}" alt="${decorative ? '' : asset.alt}" decoding="async" draggable="false"${
-      decorative ? ' aria-hidden="true"' : ''
-    }${fallbackAttr}>
-  </span>`;
-}
-
-/**
- * `fallbackKey` names the still to try when `key` fails to load (for example
- * the fresh hero behind a pose or damage stage); the emoji covers both.
- */
-export function artImageHtml(
-  key: ArtAssetKey,
-  className = '',
-  decorative = false,
-  fallbackKey?: ArtAssetKey,
-): string {
-  return artMarkup(
-    key,
-    ART_ASSETS[key],
-    className,
-    decorative,
-    fallbackKey ? ART_ASSETS[fallbackKey].src : '',
-  );
-}
-
-/** Painted relic face, or the emoji when this relic has no icon. */
-export function relicFaceHtml(relicId: string, emoji: string): string {
-  if (!Object.prototype.hasOwnProperty.call(RELIC_ART, relicId)) return emoji;
-  const asset = RELIC_ART[relicId as keyof typeof RELIC_ART];
-  return artMarkup(`relic:${relicId}`, asset, 'relic-art', true);
-}
-
-/** Painted card window, or null when this card keeps its emoji face. */
-export function cardArtHtml(cardId: string): string | null {
-  const key = cardArtKeyFor(cardId);
-  if (!key) return null;
-  return artMarkup(`card:${key}`, CARD_ART[key], 'card-art-image', true);
-}
-
-const preloadedCardArt = new Set<string>();
-
-/** Warm the cache so drawn cards show their art on the first frame. */
-export function preloadCardArt(cardIds: Iterable<string>): void {
-  if (typeof Image === 'undefined') return;
-  for (const cardId of cardIds) {
-    const key = cardArtKeyFor(cardId);
-    if (!key) continue;
-    const src = CARD_ART[key].src;
-    if (preloadedCardArt.has(src)) continue;
-    preloadedCardArt.add(src);
-    const image = new Image();
-    image.decoding = 'async';
-    image.src = src;
-  }
-}
-
-/** Replace the node's contents with the relic face. */
-export function paintRelicFace(parent: HTMLElement, relicId: string, emoji: string): void {
-  const markup = relicFaceHtml(relicId, emoji);
-  parent.replaceChildren();
-  if (markup === emoji) {
-    parent.textContent = emoji;
-    return;
-  }
-  parent.insertAdjacentHTML('beforeend', markup);
-}
-
-export function hydrateArtImages(root: ParentNode): void {
-  root.querySelectorAll<HTMLElement>('[data-art-key]').forEach((wrapper) => {
-    const image = wrapper.querySelector<HTMLImageElement>('img');
-    if (!image) {
-      wrapper.classList.add('is-error');
-      return;
-    }
-
-    // Listeners stay bound: combat swaps pose and damage-stage art in place.
-    if (wrapper.dataset.artHydrated === '1') return;
-    wrapper.dataset.artHydrated = '1';
-
-    const markLoaded = () => {
-      wrapper.classList.remove('is-error');
-      wrapper.classList.add('is-loaded');
-    };
-    const markError = () => {
-      const fallbackSrc = image.dataset.fallbackSrc;
-      if (fallbackSrc && image.getAttribute('src') !== fallbackSrc) {
-        image.src = fallbackSrc;
-        return;
-      }
-      wrapper.classList.remove('is-loaded');
-      wrapper.classList.add('is-error');
-    };
-
-    image.addEventListener('load', markLoaded);
-    image.addEventListener('error', markError);
-    if (image.complete) {
-      if (image.naturalWidth > 0) markLoaded();
-      else markError();
-    }
-  });
-}
-
-export function actAmbienceElement(theme: VisualTheme): HTMLElement | null {
-  if (theme === 'foyer') return null;
-  const layer = document.createElement('div');
-  // Act IV has no ambience of its own yet; it reuses the observatory stars.
-  const ambience = theme === 'heart' ? 'observatory' : theme;
-  layer.className = `act-ambience act-ambience-${ambience}`;
-  layer.setAttribute('aria-hidden', 'true');
-  const count = ambience === 'observatory' ? 6 : 5;
-  for (let index = 0; index < count; index += 1) {
-    const particle = document.createElement('span');
-    particle.className = 'act-ambience-particle';
-    particle.style.setProperty('--particle-index', String(index));
-    layer.appendChild(particle);
-  }
-  return layer;
-}
-
-export function towerProgressElement(
-  screen: Screen,
-  actIndex: number,
-): HTMLElement {
-  const current = screen === 'title' || screen === 'relicPick' || screen === 'practice'
-    ? -1
-    : screen === 'victory'
-      ? 2
-      : Math.max(0, Math.min(2, actIndex));
-  const place = ACT_PLACE_NAMES[current] ?? ACT_PLACE_NAMES[0];
-  const icons = ['🌿', '📚', '🔭'];
-  const rail = document.createElement('div');
-  rail.className = 'tower-progress';
-  rail.setAttribute(
-    'aria-label',
-    screen === 'victory'
-      ? `塔樓進度：${TOWER_SUMMIT_NAME}`
-      : current < 0
-        ? `塔樓三幕：${ACT_PLACE_NAMES.join('、')}`
-        : `塔樓進度：第${current + 1}幕，${place}`,
-  );
-
-  icons.forEach((icon, index) => {
-    const floor = document.createElement('span');
-    floor.className = 'tower-progress-floor';
-    if (index === current) floor.classList.add('is-current');
-    if (index < current || screen === 'victory') floor.classList.add('is-complete');
-    floor.textContent = icon;
-    floor.setAttribute('aria-hidden', 'true');
-    rail.appendChild(floor);
-  });
-  return rail;
-}

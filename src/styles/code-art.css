@@ -1,0 +1,138 @@
+/*
+ * `?art=code`: sizing for the slice's code-drawn art inside the shipped screens.
+ * Imported only by src/ui/codeArt.ts, so the default game never loads it. Colours
+ * come from the --r-* roles that installCodeArt writes on :root.
+ */
+
+.code-art {
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+}
+
+.code-art > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hero and enemies: the slice recipes leave room around the figure, so draw them larger. */
+.combat-hero-art.code-art > svg,
+.enemy-miniature-art.code-art > svg {
+  transform: scale(1.35);
+  transform-origin: 50% 84%;
+}
+
+/* Card frame: fills the card; the shipped text and painted art window sit on top of it. */
+.card.has-code-frame {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.card .code-art-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.card.has-code-frame > :not(.code-art-frame) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Map node icon. */
+.map-dot-emoji:has(> .code-art) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Intent chips replace the number in the intent pill. */
+.code-art-chip {
+  width: 3rem;
+  height: 2.4rem;
+  vertical-align: middle;
+}
+
+/* Title wordmark: sits above the hero. At most about 20% of the viewport tall. */
+.code-art-title {
+  display: block;
+  width: min(190px, 50vw, calc(20vh * 284 / 88));
+  height: auto;
+  margin: 0 auto;
+  aspect-ratio: 284 / 88;
+}
+
+/* Cast keys: the token face is the key. */
+.spell-key.has-code-key,
+.cast-choice-key.has-code-key {
+  position: relative;
+  isolation: isolate;
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.code-art-key-face {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Campfire, end screen and stickers. The end drawing and stickers are kept small so the coach, card and buttons fit in 1024x768. */
+.code-art-campfire {
+  display: block;
+  width: min(220px, 25vh);
+  height: auto;
+  margin: 0 auto;
+  aspect-ratio: 320 / 300;
+}
+
+.code-art-ending {
+  display: block;
+  width: min(150px, 17vh);
+  height: auto;
+  margin: 0 auto;
+  aspect-ratio: 360 / 440;
+}
+
+.code-art-stickers {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.code-art-sticker {
+  width: 30px;
+  height: 30px;
+}
+
+/* Map legend: the fight icon matches the code-drawn fight nodes. */
+.code-art-legend-icon {
+  width: 1.5em;
+  height: 1.5em;
+  vertical-align: -0.4em;
+}
+
+/*
+ * Dark roles: the code frames and key faces are dark card.paper, so the shipped
+ * 注音 (which keeps --toy-ink) switches to the dark ink role (#fff7e5).
+ */
+:root[data-code-art-theme='dark'] .card.has-code-frame .zhuyin,
+:root[data-code-art-theme='dark'] .spell-key.has-code-key,
+:root[data-code-art-theme='dark'] .cast-choice-key.has-code-key {
+  color: var(--r-ink);
+}
+
+:root[data-code-art-theme='dark'] .card.has-code-frame .zhuyin {
+  text-shadow: none;
+}
+
+/* The shipped end screen reserves 82px above and 40px below; trim it so the taller code card still fits. */
+.end-screen:has(.code-art-ending) {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}

@@ -6,8 +6,11 @@ import {
   getCurrentActNodes,
   selectMapNode,
 } from '../game/state';
-import { actTransitionArtKeyFor, artImageHtml } from './assets';
-import type { MapNode } from '../data/map';
+import { actTransitionArtKeyFor } from './assets';
+import { resolveArt, type UiArtId } from './artLookup';
+import { artImageHtml } from './artView';
+import { codeArtSlotHtml, type CodeArtState } from './codeArtHost';
+import type { MapNode, NodeKind } from '../data/map';
 import { sfx } from '../game/audio';
 import { gameplayMs } from '../game/settings';
 import { openDeckViewer } from './deckViewer';
@@ -29,6 +32,34 @@ function nodeCenter(
     x: Math.max(4, Math.min(96, xBase + (n.layoutX ?? 0) * 0.16)),
     y: Math.max(3, Math.min(97, yBase + (n.layoutY ?? 0) * 0.11)),
   };
+}
+
+/** Node kinds the slice draws. Elite, shop, event and the rest keep their emoji. */
+const CODE_NODE_ICONS: Partial<Record<NodeKind, UiArtId>> = {
+  fight: 'node.fight',
+  rest: 'node.rest',
+  boss: 'node.boss',
+};
+
+function nodeIconState(isHere: boolean, isAvailable: boolean, isDone: boolean): CodeArtState {
+  if (isHere) return 'current';
+  if (isAvailable) return 'next';
+  if (isDone) return 'done';
+  return 'locked';
+}
+
+/** The code-drawn icon slot for a map node, or null to keep the emoji. */
+function codeNodeIconHtml(
+  kind: NodeKind,
+  emoji: string,
+  state: CodeArtState,
+  className?: string,
+): string | null {
+  const id = CODE_NODE_ICONS[kind];
+  if (!id) return null;
+  const icon = resolveArt({ kind: 'ui', id }, 'shipped');
+  if (icon.source !== 'svg') return null;
+  return codeArtSlotHtml(icon.recipe, emoji, { state, className });
 }
 
 export function renderMap(): HTMLElement {
@@ -168,7 +199,9 @@ export function renderMap(): HTMLElement {
     btn.dataset.act = String(n.act);
     const emoji = document.createElement('span');
     emoji.className = 'map-dot-emoji';
-    emoji.textContent = n.emoji;
+    const nodeIcon = codeNodeIconHtml(n.kind, n.emoji, nodeIconState(isHere, isAvail, isDone));
+    if (nodeIcon) emoji.innerHTML = nodeIcon;
+    else emoji.textContent = n.emoji;
     btn.appendChild(emoji);
     btn.setAttribute(
       'aria-label',
@@ -204,8 +237,14 @@ export function renderMap(): HTMLElement {
 
   const legend = document.createElement('div');
   legend.className = 'map-legend adult-text';
-  legend.textContent =
-    '⚔️戰鬥  ❓奇遇  💀菁英  🔥休息  🏪商店  💎寶箱  🐉Boss · 亮圈＝可點';
+  const legendText = '⚔️戰鬥  ❓奇遇  💀菁英  🔥休息  🏪商店  💎寶箱  🐉Boss · 亮圈＝可點';
+  // Flag on: the fight nodes show the slice's spark, so the legend's 戰鬥 icon shows it too.
+  const legendFightIcon = codeNodeIconHtml('fight', '⚔️', 'next', 'code-art-legend-icon');
+  if (legendFightIcon) {
+    legend.innerHTML = legendFightIcon + legendText.slice('⚔️'.length);
+  } else {
+    legend.textContent = legendText;
+  }
   bottom.appendChild(legend);
 
   const actions = document.createElement('div');

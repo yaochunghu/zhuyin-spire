@@ -4,6 +4,7 @@
  * (run.combat) and shipped data; nothing is stored.
  */
 import { getCard, type CardDef } from '../../data/cards';
+import { resolveArt, type CodeDrawnRecipeId, type HeroRecipeId, type MonsterRecipeId } from '../../ui/artLookup';
 import { ENEMIES, intentTotalDamage, intentTotalLabel } from '../../data/enemies';
 import { effectiveCost, intentForUnit, intentStepForUnit, type CombatCard, type CombatState, type EnemyUnit } from '../../game/combat';
 import { intentCueTitle, intentCues } from '../../ui/enemyCues';
@@ -33,28 +34,42 @@ export const PACKS = {
   monsters: partTable(monsterParts),
 } satisfies Record<string, PartTable>;
 
-export const HERO_RECIPE = heroRurik as unknown as ArtRecipe;
+export const HERO_RECIPES = { 'hero.rurik': heroRurik } as unknown as Record<HeroRecipeId, ArtRecipe>;
+export const HERO_RECIPE = HERO_RECIPES['hero.rurik'];
+/** The hero the slice plays. */
+export const SLICE_HERO_ID = 'echoMage';
 
 export const MONSTER_RECIPES = {
   'monster.slime': monsterSlime,
   'monster.bat': monsterBat,
   'monster.rock': monsterRock,
   'monster.guardian': monsterGuardian,
-} as unknown as Record<'monster.slime' | 'monster.bat' | 'monster.rock' | 'monster.guardian', ArtRecipe>;
-export type MonsterRecipeId = keyof typeof MONSTER_RECIPES;
+} as unknown as Record<MonsterRecipeId, ArtRecipe>;
+export type { MonsterRecipeId };
 
-/** Slice enemy defId → VS-A04 recipe. The `boss` map node aliases boss1. */
-export const ENEMY_RECIPE: Readonly<Record<string, MonsterRecipeId>> = {
-  slimeWeak: 'monster.slime',
-  bat: 'monster.bat',
-  rock: 'monster.rock',
-  boss1: 'monster.guardian',
-  boss: 'monster.guardian',
-};
+function isMonsterRecipe(id: CodeDrawnRecipeId): id is MonsterRecipeId {
+  return id in MONSTER_RECIPES;
+}
 
-/** Unknown defIds fall back to the slime, silently (nothing is shown to the child). */
-export function monsterRecipeId(defId: string): MonsterRecipeId {
-  return ENEMY_RECIPE[defId] ?? 'monster.slime';
+function isHeroRecipe(id: CodeDrawnRecipeId): id is HeroRecipeId {
+  return id in HERO_RECIPES;
+}
+
+/**
+ * The code-drawn recipe for an enemy def id, or null when it has none. There is
+ * no stand-in: the board shows a missing-art placeholder (dev) or the enemy's
+ * webp (production), see enemyCol in battle.ts.
+ */
+export function monsterRecipeId(defId: string): MonsterRecipeId | null {
+  const art = resolveArt({ kind: 'enemy', id: defId }, 'slice');
+  return art.source === 'svg' && isMonsterRecipe(art.recipe) ? art.recipe : null;
+}
+
+/** The code-drawn recipe for a playable hero. A hero without one is a bug, not a fallback. */
+export function heroRecipe(characterId: string): ArtRecipe {
+  const art = resolveArt({ kind: 'hero', id: characterId }, 'slice');
+  if (art.source === 'svg' && isHeroRecipe(art.recipe)) return HERO_RECIPES[art.recipe];
+  throw new Error(`No code-drawn hero recipe for ${characterId}`);
 }
 
 /* ---------- board sizing ---------- */
@@ -115,7 +130,7 @@ export function chipsForEnemy(unit: EnemyUnit, combat: CombatState): ChipView[] 
     // Reused: src/data/enemies.ts:726 intentTotalLabel (total only, never N×M).
     label: intentTotalLabel(intent, weak),
   }];
-  // Same summon test as the shipped board (src/ui/combatView.ts:400, enemyCues.ts intentCues).
+  // Same summon test as the shipped board (src/ui/combatView.ts:403, enemyCues.ts intentCues).
   const step = intentStepForUnit(unit, 0);
   const canSummon = !unit.summoned && combat.enemies.length < 3;
   const cues = intentCues(step.step, { phaseEnter: false, canSummon, hasBuffableAlly: false, canGrowSelf: false });
@@ -146,8 +161,9 @@ export function bossPhase(unit: EnemyUnit): 1 | 2 {
 /** Pose held on the board: defeated when down; the boss holds bigHit while its chip says heavy. */
 export function enemyPose(unit: EnemyUnit, combat: CombatState): 'idle' | 'defeated' | 'bigHit' {
   if (!unit.alive || unit.hp <= 0) return 'defeated';
-  const recipe = MONSTER_RECIPES[monsterRecipeId(unit.defId)];
-  if (recipe.poses?.bigHit && intentForUnit(unit, combat).kind === 'heavy') return 'bigHit';
+  const recipeId = monsterRecipeId(unit.defId);
+  const recipe = recipeId ? MONSTER_RECIPES[recipeId] : null;
+  if (recipe?.poses?.bigHit && intentForUnit(unit, combat).kind === 'heavy') return 'bigHit';
   return 'idle';
 }
 
@@ -232,7 +248,7 @@ function faceFor(defId: string, cost: number): CardFace {
     glyph: def.zhuyin,
     // Shipped card text (src/data/cards.ts RESONANCE_LIVE_PRESENTATION).
     effect: effectLines(def.description),
-    // `注音 ㄅ` is the shipped cardAriaLabel (src/ui/cards.ts:70), plus name and cost.
+    // `注音 ㄅ` is the shipped cardAriaLabel (src/ui/cards.ts:72), plus name and cost.
     label: `${REUSED_VS05.zhuyin} ${def.zhuyin}，${def.name}，${REUSED_VS05.energy} ${cost}`,
   };
 }

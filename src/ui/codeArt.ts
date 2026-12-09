@@ -1,0 +1,141 @@
+/**
+ * The code-drawn art host for the shipped game. Only `main.ts` loads this
+ * file, and only with `?art=code`, so the slice's recipes and renderer stay
+ * out of the default bundle. It draws with the slice's own functions and
+ * recipes; nothing here is new art.
+ */
+import '../styles/code-art.css';
+import { renderArt, type ArtFigure, type ArtRecipe, type PartTable } from '../slice/render/artTree';
+import { applyTheme } from '../slice/render/theme';
+import { createSettingsStore } from '../slice/shell/settings';
+import { effectiveTheme } from '../slice/shell/theme';
+import {
+  FRAME_RECIPES,
+  HERO_RECIPES,
+  MONSTER_RECIPES,
+  PACKS,
+  type FrameKind,
+} from '../slice/ui/battleModel';
+import { renderNodeIcon } from '../slice/ui/slots';
+import type { NodeKind } from '../slice/ui/nodeState';
+import type { CodeDrawnRecipeId, UiArtId } from './artLookup';
+import { drawChrome } from './codeArtChrome';
+import { setCodeArtHost, type CodeArtBuildOptions } from './codeArtHost';
+
+const FRAME_BY_ID: Partial<Record<UiArtId, FrameKind>> = {
+  'frame.attack': 'attack',
+  'frame.block': 'block',
+  'frame.skill': 'skill',
+};
+
+const NODE_BY_ID: Partial<Record<UiArtId, NodeKind>> = {
+  'node.fight': 'fight',
+  'node.rest': 'rest',
+  'node.boss': 'boss',
+};
+
+/** Every recipe id the host can draw. A test checks it against the lookup's ids. */
+export const CODE_ART_RECIPES: readonly CodeDrawnRecipeId[] = [
+  'monster.slime',
+  'monster.bat',
+  'monster.rock',
+  'monster.guardian',
+  'hero.rurik',
+  'node.fight',
+  'node.rest',
+  'node.boss',
+  'frame.attack',
+  'frame.block',
+  'frame.skill',
+  'chip.attack',
+  'chip.block',
+  'chip.heavy',
+  'chip.multiHit',
+  'chip.summon',
+  'title.mark',
+  'cast.token.initial',
+  'cast.token.final',
+  'cast.token.tone',
+  'cast.choice',
+  'campfire',
+  'end.screen',
+  'sticker.frame',
+];
+
+/** Figures with an idle loop that are on screen. One rAF loop moves them all. */
+const animated = new Set<ArtFigure>();
+let frameRequest = 0;
+
+function tickAnimated(time: number): void {
+  frameRequest = 0;
+  for (const figure of animated) {
+    if (figure.svg.isConnected) figure.tick(time / 1000);
+    else animated.delete(figure);
+  }
+  if (animated.size > 0) frameRequest = requestAnimationFrame(tickAnimated);
+}
+
+/** Draw a recipe. Idle loops run unless the device asks for reduced motion. */
+function drawFigure(recipe: ArtRecipe, parts: PartTable): SVGSVGElement {
+  const figure = renderArt(recipe, parts);
+  figure.svg.setAttribute('aria-hidden', 'true');
+  figure.svg.setAttribute('focusable', 'false');
+  if (!recipe.idle?.length) return figure.svg;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    figure.still();
+    return figure.svg;
+  }
+  animated.add(figure);
+  if (!frameRequest) frameRequest = requestAnimationFrame(tickAnimated);
+  return figure.svg;
+}
+
+/**
+ * The slice frame is 177x238 (0.74). Shipped cards are taller and differ per
+ * screen (hand, reward, shop, deck), so the frame stretches to fill the card.
+ */
+function drawCardFrame(kind: FrameKind): SVGSVGElement {
+  const svg = drawFigure(FRAME_RECIPES[kind], PACKS.frames);
+  svg.setAttribute('preserveAspectRatio', 'none');
+  return svg;
+}
+
+function isIn<T extends object>(table: T, key: string): key is Extract<keyof T, string> {
+  return Object.hasOwn(table, key);
+}
+
+/** A fresh drawing for a recipe id, or null when there is none. */
+export function buildCodeArt(id: CodeDrawnRecipeId, options: CodeArtBuildOptions): SVGSVGElement | null {
+  if (isIn(MONSTER_RECIPES, id)) return drawFigure(MONSTER_RECIPES[id], PACKS.monsters);
+  if (isIn(HERO_RECIPES, id)) return drawFigure(HERO_RECIPES[id], PACKS.hero);
+  const frame = FRAME_BY_ID[id as UiArtId];
+  if (frame) return drawCardFrame(frame);
+  const node = NODE_BY_ID[id as UiArtId];
+  if (node) return renderNodeIcon(node, options.state ?? 'locked');
+  const chrome = drawChrome(id, options, drawFigure);
+  if (chrome) {
+    chrome.setAttribute('aria-hidden', 'true');
+    chrome.setAttribute('focusable', 'false');
+  }
+  return chrome;
+}
+
+/** Same colour roles as the slice: its theme setting, else the device's light or dark. */
+function watchColourRoles(): void {
+  const store = createSettingsStore();
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+  const apply = (): void => {
+    const theme = effectiveTheme(store.get().theme, dark.matches);
+    applyTheme(document.documentElement, theme);
+    // Lets code-art.css recolour shipped glyphs (card and cast key 注音) for the dark roles.
+    document.documentElement.dataset.codeArtTheme = theme;
+  };
+  dark.addEventListener('change', apply);
+  store.subscribe(apply);
+  apply();
+}
+
+export function installCodeArt(): void {
+  watchColourRoles();
+  setCodeArtHost({ build: buildCodeArt });
+}

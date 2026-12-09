@@ -63,7 +63,10 @@ import {
   session,
   showFlash,
 } from './runtime';
-import { artImageHtml, preloadCardArt } from './assets';
+import { resolveArt } from './artLookup';
+import { artImageHtml, preloadCardArt } from './artView';
+import { codeArtSlotHtml } from './codeArtHost';
+import { intentArtHtml, optionalCodeArt } from './codeArtMarkup';
 import {
   enemyArtKeyForHp,
   enemyStageArtKeys,
@@ -470,9 +473,13 @@ function renderEnemySlot(
   const freshEnemyArtKey = freshArtKeyFor(unit.defId) ?? undefined;
   const poofNow = dead && !holdPortrait;
   const debutPoof = poofNow && justSlain;
-  const portrait = enemyArtKey
+  const portraitFallback = enemyArtKey
     ? artImageHtml(enemyArtKey, 'enemy-miniature-art', false, freshEnemyArtKey)
     : def.emoji;
+  const enemyDrawing = resolveArt({ kind: 'enemy', id: unit.defId }, 'shipped');
+  const portrait = enemyDrawing.source === 'svg'
+    ? codeArtSlotHtml(enemyDrawing.recipe, portraitFallback, { className: 'enemy-miniature-art' })
+    : portraitFallback;
   // Small corner badges stay visible on phones, where the 下回合 pill is hidden.
   const leftBadges = [
     strengthInfo
@@ -489,6 +496,9 @@ function renderEnemySlot(
     leftBadges || rightBadges
       ? `<span class="enemy-cue-badges" aria-hidden="true"><span class="enemy-cue-col">${leftBadges}</span><span class="enemy-cue-col">${rightBadges}</span></span>`
       : '';
+  const summonChip = nowCues.includes('summon')
+    ? optionalCodeArt('chip.summon', '', { className: 'code-art-chip' })
+    : '';
   slot.innerHTML = `
     <div class="enemy-intent-stack">
       ${
@@ -496,13 +506,13 @@ function renderEnemySlot(
           ? ''
           : `<div class="intent intent-now intent-pulse intent-${intent.kind}${urgent ? ' intent-urgent' : ''}${nowCues.length ? ` intent-cue intent-cue-${nowCues[0]}` : ''}" title="本回合：${intentTitle}${nowStrengthMark ? `（含力量 +${strength}）` : ''}${nowCues.length ? ` · ${intentCueTitle(nowCues)}` : ''}${urgent ? ' · 建議擋' : ''}">
         <span class="intent-badge adult-text">${urgent ? '⚠ 本回合' : '本回合'}</span>
-        <span class="intent-total">${intentTotalLabel(intent, weak)}</span>
+        ${intentArtHtml(intent.kind, intentTotalLabel(intent, weak))}${summonChip}
         ${multiHint ? `<span class="intent-multi-hint adult-text">${multiHint}</span>` : ''}
         ${intentChipsHtml(nowCues, nowStrengthMark)}
       </div>
       <div class="intent intent-next intent-${nextIntent.kind}${nextUrgent ? ' intent-urgent-soft' : ''}${nextCues.length ? ` intent-cue intent-cue-${nextCues[0]}` : ''}" title="${intentNextHint(nextIntent, nextWeak)}${nextStrengthMark ? `（含力量 +${nextStrength}）` : ''}${nextCues.length ? ` · ${intentCueTitle(nextCues)}` : ''}">
         <span class="intent-badge adult-text">下回合</span>
-        <span class="intent-total intent-next-total">${intentTotalLabel(nextIntent, nextWeak)}</span>
+        ${intentArtHtml(nextIntent.kind, intentTotalLabel(nextIntent, nextWeak), true)}
         ${intentChipsHtml(nextCues, nextStrengthMark)}
       </div>`
       }
@@ -718,12 +728,15 @@ export function renderCombat(): HTMLElement {
     ...c.enemies.flatMap((unit) => enemyStageArtKeys(unit.defId)),
   ]);
   preloadCardArt([...c.hand, ...c.drawPile, ...c.discardPile].map((card) => card.defId));
+  const heroFallback = heroHasArt
+    ? artImageHtml(heroArtKey, 'combat-hero-art', true, heroBaseArtKey(c.heroMaxHp, c.heroMaxHp, characterId))
+    : '🧒';
+  const heroDrawing = resolveArt({ kind: 'hero', id: characterId ?? '' }, 'shipped');
+  const heroPortrait = heroDrawing.source === 'svg'
+    ? codeArtSlotHtml(heroDrawing.recipe, heroFallback, { className: 'combat-hero-art' })
+    : heroFallback;
   heroZone.innerHTML = `
-    <div class="hero-actor" aria-hidden="true">${
-      heroHasArt
-        ? artImageHtml(heroArtKey, 'combat-hero-art', true, heroBaseArtKey(c.heroMaxHp, c.heroMaxHp, characterId))
-        : '🧒'
-    }</div>
+    <div class="hero-actor" aria-hidden="true">${heroPortrait}</div>
     <div class="hero-vitals">
       <div class="hero-bars">
         <div class="${heroBarCls}" data-hero-bar><span style="width:${heroPct}%"></span></div>

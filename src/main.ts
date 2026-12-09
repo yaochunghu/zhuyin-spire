@@ -27,6 +27,8 @@ import { openOptions } from './ui/options';
 import { cancelSpeech } from './game/speech';
 import { applyGameSettingsToDocument, loadGameSettings } from './game/settings';
 import { bindUi, session } from './ui/runtime';
+import { parseArtFlag, setShippedArtPolicy } from './ui/artLookup';
+import { hydrateCodeArt } from './ui/codeArtHost';
 import { openDeckViewer } from './ui/deckViewer';
 import { teachingTimers } from './ui/pauseTimers';
 import { voiceAfterRender, voiceCueAgain, voiceOutcome } from './ui/voiceDirector';
@@ -37,7 +39,7 @@ import {
   actAmbienceElement,
   hydrateArtImages,
   towerProgressElement,
-} from './ui/assets';
+} from './ui/artView';
 import {
   renderEnd,
   renderCharacterPick,
@@ -338,6 +340,7 @@ function render(): void {
       break;
   }
   hydrateArtImages(appEl);
+  hydrateCodeArt(appEl);
   voiceAfterRender(runState, shownScreen);
 }
 
@@ -367,7 +370,18 @@ window.addEventListener('zhuyin-profile-change', () => {
   if (runState.screen === 'title') render();
 });
 
-render();
+// `?art=code`: draw with the slice's code-drawn art where it has a drawing. The art host
+// loads lazily, so the default game never fetches it. If it fails to load, the webp
+// and emoji fallbacks in every slot show instead.
+if (parseArtFlag(location.search) === 'code') {
+  setShippedArtPolicy('code');
+  import('./ui/codeArt')
+    .then(({ installCodeArt }) => installCodeArt())
+    .catch(() => undefined)
+    .then(render);
+} else {
+  render();
+}
 
 // Vite folds this condition at build time, so ordinary public builds do not
 // emit the debug-panel chunk at all. Debug-capable builds still start hidden.

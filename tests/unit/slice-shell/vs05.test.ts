@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import * as run from '../../../src/slice/run/run';
 import type { EnemyUnit } from '../../../src/game/combat';
-import { cardFace, chipsForEnemy, effectLines, enemyPose, ENEMY_RECIPE, frameFor, monsterRecipeId } from '../../../src/slice/ui/battleModel';
+import { cardFace, chipsForEnemy, effectLines, enemyPose, frameFor, monsterRecipeId } from '../../../src/slice/ui/battleModel';
 import { NEW_VS05_STRINGS, REUSED_VS05, STRINGS } from '../../../src/slice/ui/strings';
 
 const N_TIMES_M = /\d\s*[×xX*＊]\s*\d/;
@@ -66,11 +66,11 @@ describe('VS-05 intent chips', () => {
     expect(enemyPose(unit({}), c)).toBe('idle');
   });
 
-  it('binds enemies to the VS-A04 recipes, unknown ids to the slime', () => {
-    expect(ENEMY_RECIPE).toEqual({
-      slimeWeak: 'monster.slime', bat: 'monster.bat', rock: 'monster.rock', boss1: 'monster.guardian', boss: 'monster.guardian',
-    });
-    expect(monsterRecipeId('somethingElse')).toBe('monster.slime');
+  it('binds enemies to recipes and leaves unknown ids unresolved', () => {
+    expect(['slimeWeak', 'bat', 'rock', 'boss1', 'boss'].map(monsterRecipeId)).toEqual([
+      'monster.slime', 'monster.bat', 'monster.rock', 'monster.guardian', 'monster.guardian',
+    ]);
+    expect(monsterRecipeId('somethingElse')).toBeNull();
   });
 });
 

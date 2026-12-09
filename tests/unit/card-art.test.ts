@@ -3,12 +3,9 @@ import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CARDS, getCard, resolveCard, type CardDef } from '../../src/data/cards';
 import { getMathCastingPreferences, saveMathCastingPreferences } from '../../src/game/profiles';
-import {
-  CARD_ART,
-  CARD_ART_BY_CARD_ID,
-  cardArtHtml,
-  cardArtKeyFor,
-} from '../../src/ui/assets';
+import { cardArtKeyFor } from '../../src/ui/artLookup';
+import { cardArtHtml } from '../../src/ui/artView';
+import { CARD_ART, CARD_ART_BY_CARD_ID } from '../../src/ui/assets';
 import {
   cardAriaLabel,
   cardFaceHtml,
