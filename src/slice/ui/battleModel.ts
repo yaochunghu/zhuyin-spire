@@ -130,7 +130,7 @@ export function chipsForEnemy(unit: EnemyUnit, combat: CombatState): ChipView[] 
     // Reused: src/data/enemies.ts:726 intentTotalLabel (total only, never N×M).
     label: intentTotalLabel(intent, weak),
   }];
-  // Same summon test as the shipped board (src/ui/combatView.ts:400, enemyCues.ts intentCues).
+  // Same summon test as the shipped board (src/ui/combatView.ts:403, enemyCues.ts intentCues).
   const step = intentStepForUnit(unit, 0);
   const canSummon = !unit.summoned && combat.enemies.length < 3;
   const cues = intentCues(step.step, { phaseEnter: false, canSummon, hasBuffableAlly: false, canGrowSelf: false });
@@ -248,7 +248,7 @@ function faceFor(defId: string, cost: number): CardFace {
     glyph: def.zhuyin,
     // Shipped card text (src/data/cards.ts RESONANCE_LIVE_PRESENTATION).
     effect: effectLines(def.description),
-    // `注音 ㄅ` is the shipped cardAriaLabel (src/ui/cards.ts:70), plus name and cost.
+    // `注音 ㄅ` is the shipped cardAriaLabel (src/ui/cards.ts:72), plus name and cost.
     label: `${REUSED_VS05.zhuyin} ${def.zhuyin}，${def.name}，${REUSED_VS05.energy} ${cost}`,
   };
 }

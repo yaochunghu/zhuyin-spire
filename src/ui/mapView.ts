@@ -7,8 +7,10 @@ import {
   selectMapNode,
 } from '../game/state';
 import { actTransitionArtKeyFor } from './assets';
+import { resolveArt, type UiArtId } from './artLookup';
 import { artImageHtml } from './artView';
-import type { MapNode } from '../data/map';
+import { codeArtSlotHtml, type CodeArtState } from './codeArtHost';
+import type { MapNode, NodeKind } from '../data/map';
 import { sfx } from '../game/audio';
 import { gameplayMs } from '../game/settings';
 import { openDeckViewer } from './deckViewer';
@@ -30,6 +32,29 @@ function nodeCenter(
     x: Math.max(4, Math.min(96, xBase + (n.layoutX ?? 0) * 0.16)),
     y: Math.max(3, Math.min(97, yBase + (n.layoutY ?? 0) * 0.11)),
   };
+}
+
+/** Node kinds the slice draws. Elite, shop, event and the rest keep their emoji. */
+const CODE_NODE_ICONS: Partial<Record<NodeKind, UiArtId>> = {
+  fight: 'node.fight',
+  rest: 'node.rest',
+  boss: 'node.boss',
+};
+
+function nodeIconState(isHere: boolean, isAvailable: boolean, isDone: boolean): CodeArtState {
+  if (isHere) return 'current';
+  if (isAvailable) return 'next';
+  if (isDone) return 'done';
+  return 'locked';
+}
+
+/** The code-drawn icon slot for a map node, or null to keep the emoji. */
+function codeNodeIconHtml(kind: NodeKind, emoji: string, state: CodeArtState): string | null {
+  const id = CODE_NODE_ICONS[kind];
+  if (!id) return null;
+  const icon = resolveArt({ kind: 'ui', id }, 'shipped');
+  if (icon.source !== 'svg') return null;
+  return codeArtSlotHtml(icon.recipe, emoji, { state });
 }
 
 export function renderMap(): HTMLElement {
@@ -169,7 +194,9 @@ export function renderMap(): HTMLElement {
     btn.dataset.act = String(n.act);
     const emoji = document.createElement('span');
     emoji.className = 'map-dot-emoji';
-    emoji.textContent = n.emoji;
+    const nodeIcon = codeNodeIconHtml(n.kind, n.emoji, nodeIconState(isHere, isAvail, isDone));
+    if (nodeIcon) emoji.innerHTML = nodeIcon;
+    else emoji.textContent = n.emoji;
     btn.appendChild(emoji);
     btn.setAttribute(
       'aria-label',

@@ -1,0 +1,127 @@
+/*
+ * `?art=code`: sizing for the slice's code-drawn art inside the shipped screens.
+ * Imported only by src/ui/codeArt.ts, so the default game never loads it. Colours
+ * come from the --r-* roles that installCodeArt writes on :root.
+ */
+
+.code-art {
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+}
+
+.code-art > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hero and enemies: the slice recipes leave room around the figure, so draw them larger. */
+.combat-hero-art.code-art > svg,
+.enemy-miniature-art.code-art > svg {
+  transform: scale(1.35);
+  transform-origin: 50% 84%;
+}
+
+/* Card frame: fills the card; the shipped text and painted art window sit on top of it. */
+.card.has-code-frame {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.card .code-art-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.card.has-code-frame > :not(.code-art-frame) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Map node icon. */
+.map-dot-emoji:has(> .code-art) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Intent chips replace the number in the intent pill. */
+.code-art-chip {
+  width: 3rem;
+  height: 2.4rem;
+  vertical-align: middle;
+}
+
+/* Title mark. The start plate is a pointer shortcut to the real start button. */
+.code-art-title {
+  display: block;
+  width: min(260px, 33vh);
+  height: auto;
+  margin: 0 auto;
+  aspect-ratio: 360 / 400;
+}
+
+.code-art-title [data-title-start] {
+  cursor: pointer;
+  pointer-events: all;
+}
+
+/* The shipped preview box is a fixed square; the mark sets its own height. */
+.title-screen .hero-preview:has(> .code-art-title) {
+  width: auto;
+  height: auto;
+  margin-bottom: 0;
+}
+
+.title-screen:has(.code-art-title) .title-zhuyin-row {
+  display: none;
+}
+
+/* Cast keys: the token face is the key. */
+.spell-key.has-code-key,
+.cast-choice-key.has-code-key {
+  position: relative;
+  isolation: isolate;
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.code-art-key-face {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Campfire, end screen and stickers. */
+.code-art-campfire {
+  display: block;
+  width: min(220px, 25vh);
+  height: auto;
+  margin: 0 auto;
+  aspect-ratio: 320 / 300;
+}
+
+.code-art-ending {
+  display: block;
+  width: min(260px, 28vh);
+  height: auto;
+  margin: 0 auto;
+  aspect-ratio: 360 / 440;
+}
+
+.code-art-stickers {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.code-art-sticker {
+  width: 38px;
+  height: 38px;
+}

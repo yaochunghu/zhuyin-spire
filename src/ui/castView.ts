@@ -16,6 +16,8 @@ import {
   nextPracticePrompt,
   useParentHint,
 } from '../game/state';
+import { castTokenKind } from './castTokenKind';
+import { optionalCodeArt } from './codeArtMarkup';
 import { playPendingCombatFx, presentBattleEnding } from './combatView';
 import { heroPoseForCardType, queueHeroPose } from './heroPose';
 import { teachingTimers } from './pauseTimers';
@@ -413,6 +415,11 @@ export function renderCastCheck(isPractice = false): HTMLElement {
       button.type = 'button';
       button.className = `spell-key cast-choice-key${largeChoices ? ' cast-choice-lg' : ''}`;
       button.textContent = token;
+      const choiceFace = optionalCodeArt('cast.choice', '', {
+        className: 'code-art-key-face',
+        parentClass: 'has-code-key',
+      });
+      if (choiceFace) button.insertAdjacentHTML('afterbegin', choiceFace);
       button.disabled = session.castLocked;
       button.addEventListener('click', () => {
         if (session.castLocked) return;
@@ -451,6 +458,11 @@ export function renderCastCheck(isPractice = false): HTMLElement {
     const isTone = sym === 'ˊ' || sym === 'ˇ' || sym === 'ˋ' || sym === '˙';
     b.className = 'spell-key' + (isTone ? ' tone-key' : '');
     b.textContent = sym;
+    const tokenFace = optionalCodeArt(`cast.token.${castTokenKind(sym)}`, '', {
+      className: 'code-art-key-face',
+      parentClass: 'has-code-key',
+    });
+    if (tokenFace) b.insertAdjacentHTML('afterbegin', tokenFace);
     b.setAttribute('aria-label', isTone ? `聲調 ${sym}` : sym);
     const consumed = session.spellUsedBankIdx.includes(idx);
     b.disabled = consumed || session.castLocked || session.spellAttempt.length >= maxLen;

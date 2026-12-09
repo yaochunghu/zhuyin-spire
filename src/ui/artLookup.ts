@@ -34,6 +34,7 @@ import {
 } from './assets';
 
 export type ArtRef =
+  | { kind: 'ui'; id: UiArtId }
   | { kind: 'card'; id: string }
   | { kind: 'enemy'; id: string }
   | { kind: 'relic'; id: string }
@@ -44,7 +45,54 @@ export type ArtRef =
 
 export type MonsterRecipeId = 'monster.slime' | 'monster.bat' | 'monster.rock' | 'monster.guardian';
 export type HeroRecipeId = 'hero.rurik';
-export type CodeDrawnRecipeId = MonsterRecipeId | HeroRecipeId;
+
+/**
+ * Code-drawn screen chrome (not content): map node icons, intent chips, card
+ * frames and the title, cast, campfire and end-screen pieces. They have no
+ * webp or emoji of their own; where the flag is off, the shipped markup stays.
+ */
+export type UiArtId =
+  | 'node.fight'
+  | 'node.rest'
+  | 'node.boss'
+  | 'chip.attack'
+  | 'chip.block'
+  | 'chip.heavy'
+  | 'chip.multiHit'
+  | 'chip.summon'
+  | 'frame.attack'
+  | 'frame.block'
+  | 'frame.skill'
+  | 'title.mark'
+  | 'cast.token.initial'
+  | 'cast.token.final'
+  | 'cast.token.tone'
+  | 'cast.choice'
+  | 'campfire'
+  | 'end.screen'
+  | 'sticker.frame';
+export type CodeDrawnRecipeId = MonsterRecipeId | HeroRecipeId | UiArtId;
+
+/**
+ * 'default' is today's shipped game (webp, then emoji). 'code' is the
+ * `?art=code` opt-in: SVG first, then webp, then emoji.
+ */
+export type ShippedArtPolicy = 'default' | 'code';
+
+let shippedArtPolicy: ShippedArtPolicy = 'default';
+
+/** Only the exact value `?art=code` turns it on. */
+export function parseArtFlag(search: string): ShippedArtPolicy {
+  return new URLSearchParams(search).get('art') === 'code' ? 'code' : 'default';
+}
+
+export function setShippedArtPolicy(policy: ShippedArtPolicy): void {
+  shippedArtPolicy = policy;
+}
+
+export function getShippedArtPolicy(): ShippedArtPolicy {
+  return shippedArtPolicy;
+}
 
 /**
  * Enemy def id -> code-drawn recipe. To draw a new enemy, add its recipe JSON
@@ -120,6 +168,8 @@ export function enemyArtKeyFor(enemyDefId: string): ArtAssetKey | null {
 /** Every source that exists for this id, with no surface policy applied. */
 export function lookupArt(ref: ArtRef): ArtSources {
   switch (ref.kind) {
+    case 'ui':
+      return { svg: ref.id };
     case 'asset': {
       const asset = assetFor(ref.key);
       return { image: asset, emoji: asset.fallback };
@@ -163,13 +213,14 @@ export function lookupArt(ref: ArtRef): ArtSources {
  * What a surface should draw for this id. `dev` defaults to the build mode so
  * tests can try both.
  *
- * To move the shipped game onto code-drawn art, later items change the
- * 'shipped' branch to prefer `sources.svg`. Callers do not change.
+ * The slice always prefers drawings. The shipped game prefers them only under
+ * the 'code' policy (`?art=code`); a missing drawing there falls back to the
+ * webp, then the emoji, and never to a placeholder or another id's drawing.
  */
 export function resolveArt(
   ref: ArtRef,
   surface: ArtSurface,
-  options: { dev?: boolean } = {},
+  options: { dev?: boolean; policy?: ShippedArtPolicy } = {},
 ): ResolvedArt {
   const sources = lookupArt(ref);
   const dev = options.dev ?? import.meta.env.DEV;
@@ -177,6 +228,10 @@ export function resolveArt(
   if (surface === 'slice') {
     if (sources.svg) return { source: 'svg', recipe: sources.svg };
     if (dev) return { source: 'placeholder', label: MISSING_ART_LABEL };
+  }
+  if (surface === 'shipped' && sources.svg) {
+    const policy = options.policy ?? getShippedArtPolicy();
+    if (policy === 'code') return { source: 'svg', recipe: sources.svg };
   }
   if (sources.image) return { source: 'image', asset: sources.image };
   if (sources.emoji) return { source: 'emoji', emoji: sources.emoji };

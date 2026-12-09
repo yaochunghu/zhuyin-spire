@@ -49,7 +49,9 @@ import { cardAriaLabel, cardFaceHtml } from './cards';
 import { openOptions } from './options';
 import { createConfettiLayer } from './outcome';
 import { appendCoach, render, run, session, showFlash } from './runtime';
+import { getShippedArtPolicy } from './artLookup';
 import { artImageHtml, potionEmoji, relicFaceHtml } from './artView';
+import { endingArtHtml, optionalCodeArt } from './codeArtMarkup';
 import { renderPotionBelt } from './potionBelt';
 import { relicBadgeButton } from './relicBadges';
 
@@ -69,7 +71,10 @@ export function renderTitle(): HTMLElement {
   if (hasPracticeBadge()) badges.push('<div class="badge practice" title="練習">📚</div>');
   const practiceN = getPracticeLifetimeCorrect();
   el.innerHTML = `
-    <div class="hero-preview">${artImageHtml('heroMartialArtist', 'title-hero-art')}</div>
+    <div class="hero-preview">${optionalCodeArt('title.mark', artImageHtml('heroMartialArtist', 'title-hero-art'), {
+      className: 'code-art-title',
+      value: canContinue ? '繼續爬塔' : '開始爬塔',
+    })}</div>
     <div class="title-zhuyin-row" aria-hidden="true">
       <span>ㄓ</span><span>ㄨ</span><span>ˋ</span>
       <span>ㄧ</span><span>ㄣ</span>
@@ -103,6 +108,13 @@ export function renderTitle(): HTMLElement {
     sfx.click();
     openOptions({ allowProfileSwitch: true, focusProfiles: true });
   });
+  if (getShippedArtPolicy() === 'code') {
+    // The code-drawn start plate is a pointer shortcut; the real buttons stay for keyboards and readers.
+    el.addEventListener('click', (event) => {
+      if (!(event.target as Element).closest('[data-title-start]')) return;
+      el.querySelector<HTMLButtonElement>('.title-actions .btn-primary')?.click();
+    });
+  }
   el.prepend(profileButton);
   appendCoach(el);
 
@@ -302,7 +314,10 @@ export function renderRest(): HTMLElement {
   const el = document.createElement('div');
   el.className = 'screen rest-screen';
   el.innerHTML = `
-    <div class="rest-fire">🔥</div>
+    <div class="rest-fire">${optionalCodeArt('campfire', '🔥', {
+      className: 'code-art-campfire',
+      value: `+${restHealAmount(run().heroMaxHp)}`,
+    })}</div>
     <div class="kid-prompt">選一個</div>
     <div class="kid-status"><span class="kid-stat">🥋❤️${run().heroHp}/${run().heroMaxHp}</span></div>
   `;
@@ -797,15 +812,26 @@ export function renderEnd(won: boolean): HTMLElement {
 
   const body = document.createElement('div');
   body.className = 'end-body';
+  const winEmoji = '<div class="end-emoji bounce-in">🏆✨</div>';
+  const winPrompt = '<div class="kid-prompt">好棒！</div>';
+  const loseEmoji = '<div class="end-emoji soft-sway">💫🥋</div>';
+  const losePrompt = '<div class="kid-prompt">再試一次！</div>';
+  // Flag on: one drawing holds the emoji and the message (they stay as its fallback). Flag off: ''.
+  const drawnEnding = endingArtHtml(
+    won,
+    won ? '好棒！' : '再試一次！',
+    won ? winEmoji + winPrompt : loseEmoji + losePrompt,
+    run().deck,
+  );
   body.innerHTML = won
     ? `
-      <div class="end-emoji bounce-in">🏆✨</div>
-      <div class="kid-prompt">好棒！</div>
+      ${drawnEnding || winEmoji}
+      ${drawnEnding ? '' : winPrompt}
       ${run().listenSuccesses > 0 ? `<div class="kid-prompt">👂×${run().listenSuccesses}</div>` : ''}
     `
     : `
-      <div class="end-emoji soft-sway">💫🥋</div>
-      <div class="kid-prompt">再試一次！</div>
+      ${drawnEnding || loseEmoji}
+      ${drawnEnding ? '' : losePrompt}
       <p class="adult-text center">小武者只是累了，休息後再挑戰</p>
     `;
   el.appendChild(body);

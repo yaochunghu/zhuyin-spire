@@ -102,7 +102,7 @@ export function slotRole(slot: CastSlot, state: string): string {
 /**
  * The picture frame shows exactly when the shipped panel shows the cue emoji
  * AND the word: mode 'recognize'. In 'listen' the shipped cue word is ？ and in
- * 'listenHard' the emoji is 👂 too (src/ui/castView.ts:315-334).
+ * 'listenHard' the emoji is 👂 too (src/ui/castView.ts:317-334).
  */
 export function showPicture(mode: CastMode): boolean {
   return mode === 'recognize';

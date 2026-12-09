@@ -1,6 +1,8 @@
-import { getCard, getCardCastBinding, type CardDef, type CardJob } from '../data/cards';
+import { getCard, getCardCastBinding, type CardDef, type CardJob, type CardType } from '../data/cards';
 import { getMathCastingPreferences } from '../game/profiles';
+import { resolveArt, type UiArtId } from './artLookup';
 import { cardArtHtml, cardEmoji } from './artView';
+import { codeArtSlotHtml } from './codeArtHost';
 
 const JOB_LABELS: Record<CardJob, { icon: string; label: string }> = {
   frontload: { icon: '⚔️', label: '立刻攻擊' },
@@ -79,6 +81,27 @@ function cardOperatorGlyph(def: CardDef): string {
 }
 
 /**
+ * Card type -> code-drawn frame. The slice has three frames, so power cards
+ * share the skill one.
+ */
+const CODE_FRAME_BY_TYPE: Record<CardType, UiArtId> = {
+  attack: 'frame.attack',
+  block: 'frame.block',
+  skill: 'frame.skill',
+  power: 'frame.skill',
+};
+
+/** The code-drawn frame behind a card face, or '' when the flag is off. */
+function codeFrameHtml(def: CardDef): string {
+  const frame = resolveArt({ kind: 'ui', id: CODE_FRAME_BY_TYPE[def.type] }, 'shipped');
+  if (frame.source !== 'svg') return '';
+  return codeArtSlotHtml(frame.recipe, '', {
+    className: 'code-art-frame',
+    parentClass: 'has-code-frame',
+  });
+}
+
+/**
  * StS-style card face: cost · type · 注音 art · name plate · description box.
  * Text/emoji, or a painted 4:3 window for cards in CARD_ART_BY_CARD_ID —
  * sized for 1080p combat hand readability.
@@ -110,7 +133,7 @@ export function cardFaceHtml(
       <div class="zhuyin">${cardOperatorGlyph(def)}</div>
       <div class="card-emoji" aria-hidden="true">${emoji}</div>
     </div>`;
-  return `
+  return `${codeFrameHtml(def)}
     ${'upgraded' in def && def.upgraded ? '<div class="card-upgrade-badge" aria-label="已升級">+</div>' : ''}
     <div class="card-top">
       <div class="cost" aria-hidden="true">${cost}</div>

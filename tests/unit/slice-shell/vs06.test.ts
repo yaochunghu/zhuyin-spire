@@ -37,11 +37,11 @@ describe('VS-06 strings', () => {
 
   it('composes the 💡 label and the recognize kid line exactly as castView.ts does', () => {
     const castView = readFileSync('src/ui/castView.ts', 'utf8').split('\n');
-    expect(castView[555]).toContain('家長協助（${hintNote}');
+    expect(castView[567]).toContain('家長協助（${hintNote}');
     expect(`${REUSED_VS06.hintLabel}（${REUSED_VS06.hintNote}${REUSED_VS06.hintOnce}）`).toBe('家長協助（顯示完整拼法，本場一次）');
-    expect(castView[319]).toContain('👉 ${kidLine}');
-    expect(castView[313]).toContain(`'${REUSED_VS05.spell}'`);
-    expect(castView[53]).toContain('請大人念：「${cast.prompt.cue.text}」');
+    expect(castView[321]).toContain('👉 ${kidLine}');
+    expect(castView[315]).toContain(`'${REUSED_VS05.spell}'`);
+    expect(castView[55]).toContain('請大人念：「${cast.prompt.cue.text}」');
   });
 
   it('removes the VS-05 cast stub', () => {

@@ -48,13 +48,13 @@ export const NEW_VS09_STRINGS = {
 
 /** VS-09 copy reused from the shipped screens. */
 export const REUSED_VS09 = {
-  // src/ui/screens.ts:669 (reward title)
+  // src/ui/screens.ts:684 (reward title)
   pick: '🎉 選一張',
-  // src/ui/screens.ts:776 (reward skip button)
+  // src/ui/screens.ts:791 (reward skip button)
   skip: '先不要',
-  // src/ui/screens.ts:321 (rest heal button)
+  // src/ui/screens.ts:336 (rest heal button)
   restHeal: '休息一下，把心補回來',
-  // src/ui/screens.ts:840 (end screen button aria-label)
+  // src/ui/screens.ts:866 (end screen button aria-label)
   playAgain: '再玩一次',
 } as const;
 
@@ -73,29 +73,29 @@ export const NEW_VS06_STRINGS = {} as const;
  * `${hintLabel}（${hintNote}${hintOnce}）`.
  */
 export const REUSED_VS06 = {
-  // src/ui/castView.ts:54 (syncSpeechFallbackNote: adult read-aloud line, then 「word」)
+  // src/ui/castView.ts:56 (syncSpeechFallbackNote: adult read-aloud line, then 「word」)
   readAloud: '請大人念：',
-  // src/ui/castView.ts:382 (🔊 replay button aria-label)
+  // src/ui/castView.ts:384 (🔊 replay button aria-label)
   replay: '再聽一次',
-  // src/ui/castView.ts:326 (listen-mode kid line)
+  // src/ui/castView.ts:328 (listen-mode kid line)
   listen: '👂 拼注音',
-  // src/ui/castView.ts:494 (⌫ button aria-label)
+  // src/ui/castView.ts:506 (⌫ button aria-label)
   back: '倒退',
-  // src/ui/castView.ts:556 (💡 button label)
+  // src/ui/castView.ts:568 (💡 button label)
   hintLabel: '家長協助',
-  // src/ui/castView.ts:552 (💡 note for 注音)
+  // src/ui/castView.ts:564 (💡 note for 注音)
   hintNote: '顯示完整拼法',
-  // src/ui/castView.ts:553 (💡 once per fight)
+  // src/ui/castView.ts:565 (💡 once per fight)
   hintOnce: '，本場一次',
-  // src/ui/castView.ts:555 (💡 after use)
+  // src/ui/castView.ts:567 (💡 after use)
   hintUsed: '家長協助已用完',
-  // src/ui/castView.ts:401 (💡 reveal prefix)
+  // src/ui/castView.ts:403 (💡 reveal prefix)
   hintAnswer: '答案：',
-  // src/ui/castView.ts:92 (spell reveal continue button)
+  // src/ui/castView.ts:94 (spell reveal continue button)
   continue: '繼續 ▶',
   // src/game/coach.ts:121 (再算一次 title; VS-A06 cast.again label)
   again: '再算一次',
-  // src/ui/screens.ts:724 (potion belt empty slot label; here an empty answer slot's aria-label)
+  // src/ui/screens.ts:739 (potion belt empty slot label; here an empty answer slot's aria-label)
   emptySlot: '空格',
 } as const;
 
@@ -117,35 +117,35 @@ export const NEW_VS05_STRINGS = {
  * CHARACTERS.echoMage.name (src/data/characters.ts:51).
  */
 export const REUSED_VS05 = {
-  // src/ui/combatView.ts:861 (end-turn button label)
+  // src/ui/combatView.ts:874 (end-turn button label)
   endTurn: '結束回合',
-  // src/ui/combatView.ts:789 (`能量 ${c.energy} / ${c.maxEnergy}`)
+  // src/ui/combatView.ts:802 (`能量 ${c.energy} / ${c.maxEnergy}`)
   energy: '能量',
-  // src/ui/combatView.ts:599 ('2 / 3　試試護盾')
+  // src/ui/combatView.ts:609 ('2 / 3　試試護盾')
   block: '護盾',
-  // src/ui/combatView.ts:635 (battlefield aria-label)
+  // src/ui/combatView.ts:645 (battlefield aria-label)
   battlefield: '戰鬥場地',
-  // src/ui/cards.ts:70 (cardAriaLabel: `注音 ${def.zhuyin}`)
+  // src/ui/cards.ts:72 (cardAriaLabel: `注音 ${def.zhuyin}`)
   zhuyin: '注音',
-  // src/ui/cards.ts:28 (typeLabel attack)
+  // src/ui/cards.ts:30 (typeLabel attack)
   typeAttack: '攻擊',
-  // src/ui/cards.ts:29 (typeLabel block)
+  // src/ui/cards.ts:31 (typeLabel block)
   typeBlock: '防守',
-  // src/ui/cards.ts:31 (typeLabel skill)
+  // src/ui/cards.ts:33 (typeLabel skill)
   typeSkill: '技能',
-  // src/ui/castView.ts:314 (cast kid line)
+  // src/ui/castView.ts:316 (cast kid line)
   spell: '拼注音',
-  // src/ui/castView.ts:429 (answer slots aria-label)
+  // src/ui/castView.ts:436 (answer slots aria-label)
   spellArea: '拼寫區',
-  // src/ui/castView.ts:454 (tone key aria-label prefix)
+  // src/ui/castView.ts:466 (tone key aria-label prefix)
   tone: '聲調',
-  // src/ui/castView.ts:508 (clear button aria-label; its face is 🗑️)
+  // src/ui/castView.ts:520 (clear button aria-label; its face is 🗑️)
   clear: '清空',
-  // src/ui/castView.ts:524 (submit button aria-label; its face is ✓)
+  // src/ui/castView.ts:536 (submit button aria-label; its face is ✓)
   submit: '送出',
-  // src/ui/castView.ts:91 (spell reveal, correct)
+  // src/ui/castView.ts:93 (spell reveal, correct)
   correct: '✨ 答對了！',
-  // src/ui/castView.ts:91 (spell reveal, the right answer)
+  // src/ui/castView.ts:93 (spell reveal, the right answer)
   answer: '💡 正確答案',
 } as const;
 

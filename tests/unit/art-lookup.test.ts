@@ -118,6 +118,23 @@ describe('art lookup', () => {
     }
   });
 
+  it('maps every UI id to an existing slice recipe', () => {
+    const paths = [
+      'node.fight', 'node.rest', 'node.boss', 'chip.attack', 'chip.block',
+      'chip.heavy', 'chip.multiHit', 'chip.summon', 'title.mark',
+      'a02/frame.attack', 'a02/frame.block', 'a02/frame.skill',
+      'a06/cast.token.initial', 'a06/cast.token.final', 'a06/cast.token.tone', 'a06/cast.choice',
+      'a08/campfire', 'a08/end.screen', 'a08/sticker.frame',
+    ];
+    for (const path of paths) {
+      const recipe = JSON.parse(readFileSync(`src/slice/render/recipes/${path}.json`, 'utf8')) as { id: string };
+      const id = path.split('/').at(-1) as import('../../src/ui/artLookup').UiArtId;
+      expect(recipe.id).toBe(id);
+      expect(lookupArt({ kind: 'ui', id })).toEqual({ svg: id });
+      expect(resolveArt({ kind: 'ui', id }, 'shipped', { policy: 'default' })).toEqual({ source: 'none' });
+    }
+  });
+
   it('is the only code that reads the art registry tables by id', () => {
     const registryRead = /\b(?:ART_ASSETS|RELIC_ART|CARD_ART|ENEMY_ART_BY_DEF_ID)\s*\[/;
     const allowed = new Set(['assets.ts', 'artLookup.ts']);
