@@ -6,7 +6,8 @@ import {
   getCurrentActNodes,
   selectMapNode,
 } from '../game/state';
-import { actTransitionArtKeyFor, artImageHtml } from './assets';
+import { actTransitionArtKeyFor } from './assets';
+import { artImageHtml } from './artView';
 import type { MapNode } from '../data/map';
 import { sfx } from '../game/audio';
 import { gameplayMs } from '../game/settings';

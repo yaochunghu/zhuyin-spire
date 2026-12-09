@@ -1,0 +1,184 @@
+/**
+ * One lookup for every picture in the game. Give it a content id (card, enemy,
+ * relic, potion, hero, or a registered asset key) and it says what can draw
+ * that id: a code-drawn SVG recipe, a painted webp, or an emoji.
+ *
+ * The file registry (webp paths, alt text, emoji fallbacks) stays in
+ * `assets.ts`; this module only reads it. The slice recipes themselves are
+ * JSON that `src/slice` imports, so this module names them by id and the
+ * shipped bundle does not carry them.
+ *
+ * Two surfaces ask the same question and may get different answers:
+ *  - `shipped` (src/main.ts): painted webp, then emoji. Code-drawn art is
+ *    deliberately ignored, which keeps the shipped game pixel-identical.
+ *  - `slice` (src/slice, behind ?slice=1): code-drawn SVG first. An id without
+ *    a drawing shows a visible "missing art" placeholder in dev builds and its
+ *    webp, then emoji, in production. It never borrows another id's drawing.
+ */
+import { CARDS, type CardDef } from '../data/cards';
+import { CHARACTERS } from '../data/characters';
+import { CURSES } from '../data/curses';
+import { ENEMIES } from '../data/enemies';
+import { POTIONS } from '../data/potions';
+import { RELICS } from '../data/relics';
+import {
+  ART_ASSETS,
+  CARD_ART,
+  CARD_ART_BY_CARD_ID,
+  ENEMY_ART_BY_DEF_ID,
+  RELIC_ART,
+  type ArtAsset,
+  type ArtAssetKey,
+  type CardArtKey,
+  type EnemyArtDefId,
+} from './assets';
+
+export type ArtRef =
+  | { kind: 'card'; id: string }
+  | { kind: 'enemy'; id: string }
+  | { kind: 'relic'; id: string }
+  | { kind: 'potion'; id: string }
+  | { kind: 'hero'; id: string }
+  /** Scene plates and backdrops, tokens, props, transitions, hero poses and boss stages. */
+  | { kind: 'asset'; key: ArtAssetKey };
+
+export type MonsterRecipeId = 'monster.slime' | 'monster.bat' | 'monster.rock' | 'monster.guardian';
+export type HeroRecipeId = 'hero.rurik';
+export type CodeDrawnRecipeId = MonsterRecipeId | HeroRecipeId;
+
+/**
+ * Enemy def id -> code-drawn recipe. To draw a new enemy, add its recipe JSON
+ * to the slice pack and one row here. tutorialSlime and slime share the
+ * slimeWeak webp, so they are slimes too.
+ */
+export const ENEMY_RECIPES: Readonly<Record<string, MonsterRecipeId>> = {
+  slimeWeak: 'monster.slime',
+  tutorialSlime: 'monster.slime',
+  slime: 'monster.slime',
+  bat: 'monster.bat',
+  rock: 'monster.rock',
+  boss1: 'monster.guardian',
+  boss: 'monster.guardian',
+};
+
+/** Character id -> code-drawn hero recipe. */
+export const HERO_RECIPES: Readonly<Record<string, HeroRecipeId>> = {
+  echoMage: 'hero.rurik',
+};
+
+/** Character id -> its fresh painted still. */
+const HERO_STILL_KEYS: Readonly<Record<string, ArtAssetKey>> = {
+  echoMage: 'heroMartialArtist',
+  abacusFist: 'heroBeadFighter',
+};
+
+/** Own-property read, so ids like 'constructor' never hit Object.prototype. */
+function own<T>(table: Readonly<Record<string, T>>, id: string): T | undefined {
+  return Object.hasOwn(table, id) ? table[id] : undefined;
+}
+
+/** Cards and curse cards, the same pool getCard reads, without its throw. */
+function findCard(cardId: string): CardDef | undefined {
+  return own(CARDS, cardId) ?? own(CURSES, cardId);
+}
+
+/** Everything that can draw one id. A source is absent when it does not exist. */
+export interface ArtSources {
+  svg?: CodeDrawnRecipeId;
+  image?: ArtAsset;
+  emoji?: string;
+}
+
+export type ArtSurface = 'shipped' | 'slice';
+
+export type ResolvedArt =
+  | { source: 'svg'; recipe: CodeDrawnRecipeId }
+  | { source: 'image'; asset: ArtAsset }
+  | { source: 'emoji'; emoji: string }
+  | { source: 'placeholder'; label: string }
+  | { source: 'none' };
+
+export const MISSING_ART_LABEL = 'missing art';
+
+/** Registry entry for an asset key (scene, token, prop, pose, stage still ...). */
+export function assetFor(key: ArtAssetKey): ArtAsset {
+  return ART_ASSETS[key];
+}
+
+/** Card id -> its painted card window key, or null when the card keeps its emoji face. */
+export function cardArtKeyFor(cardId: string): CardArtKey | null {
+  return own(CARD_ART_BY_CARD_ID, cardId) ?? null;
+}
+
+/** Enemy def id -> its painted still key, or null when it has none. */
+export function enemyArtKeyFor(enemyDefId: string): ArtAssetKey | null {
+  return Object.hasOwn(ENEMY_ART_BY_DEF_ID, enemyDefId)
+    ? ENEMY_ART_BY_DEF_ID[enemyDefId as EnemyArtDefId]
+    : null;
+}
+
+/** Every source that exists for this id, with no surface policy applied. */
+export function lookupArt(ref: ArtRef): ArtSources {
+  switch (ref.kind) {
+    case 'asset': {
+      const asset = assetFor(ref.key);
+      return { image: asset, emoji: asset.fallback };
+    }
+    case 'card': {
+      const card = findCard(ref.id);
+      const key = cardArtKeyFor(ref.id);
+      return {
+        image: key ? CARD_ART[key] : undefined,
+        emoji: card?.icon ?? card?.cues[0]?.emoji,
+      };
+    }
+    case 'enemy': {
+      const key = enemyArtKeyFor(ref.id);
+      return {
+        svg: own(ENEMY_RECIPES, ref.id),
+        image: key ? assetFor(key) : undefined,
+        emoji: own(ENEMIES, ref.id)?.emoji,
+      };
+    }
+    case 'relic': {
+      const image = Object.hasOwn(RELIC_ART, ref.id)
+        ? RELIC_ART[ref.id as keyof typeof RELIC_ART]
+        : undefined;
+      return { image, emoji: own(RELICS, ref.id)?.emoji };
+    }
+    case 'potion':
+      return { emoji: own(POTIONS, ref.id)?.emoji };
+    case 'hero': {
+      const stillKey = own(HERO_STILL_KEYS, ref.id);
+      return {
+        svg: own(HERO_RECIPES, ref.id),
+        image: stillKey ? assetFor(stillKey) : undefined,
+        emoji: own<{ emoji?: string }>(CHARACTERS, ref.id)?.emoji,
+      };
+    }
+  }
+}
+
+/**
+ * What a surface should draw for this id. `dev` defaults to the build mode so
+ * tests can try both.
+ *
+ * To move the shipped game onto code-drawn art, later items change the
+ * 'shipped' branch to prefer `sources.svg`. Callers do not change.
+ */
+export function resolveArt(
+  ref: ArtRef,
+  surface: ArtSurface,
+  options: { dev?: boolean } = {},
+): ResolvedArt {
+  const sources = lookupArt(ref);
+  const dev = options.dev ?? import.meta.env.DEV;
+
+  if (surface === 'slice') {
+    if (sources.svg) return { source: 'svg', recipe: sources.svg };
+    if (dev) return { source: 'placeholder', label: MISSING_ART_LABEL };
+  }
+  if (sources.image) return { source: 'image', asset: sources.image };
+  if (sources.emoji) return { source: 'emoji', emoji: sources.emoji };
+  return { source: 'none' };
+}

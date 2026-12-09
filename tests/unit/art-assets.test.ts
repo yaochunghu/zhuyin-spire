@@ -1,13 +1,13 @@
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { enemyArtKeyFor } from '../../src/ui/artLookup';
 import {
   ART_ASSETS,
   ENEMY_ART_BY_DEF_ID,
   RELIC_ART,
   REQUIRED_ART_ASSET_KEYS,
   actTransitionArtKeyFor,
-  enemyArtKeyFor,
   visualThemeFor,
 } from '../../src/ui/assets';
 import { ENEMIES } from '../../src/data/enemies';

@@ -1,7 +1,7 @@
 import { relicPlayerCopy, type RelicDef } from '../data/relics';
 import { getActiveCharacter } from '../game/state';
 import { sfx } from '../game/audio';
-import { hydrateArtImages, paintRelicFace } from './assets';
+import { hydrateArtImages, paintRelicFace } from './artView';
 import {
   createModalShell,
   dismissModalShell,

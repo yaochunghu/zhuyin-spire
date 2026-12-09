@@ -49,7 +49,7 @@ import { cardAriaLabel, cardFaceHtml } from './cards';
 import { openOptions } from './options';
 import { createConfettiLayer } from './outcome';
 import { appendCoach, render, run, session, showFlash } from './runtime';
-import { artImageHtml, relicFaceHtml } from './assets';
+import { artImageHtml, potionEmoji, relicFaceHtml } from './artView';
 import { renderPotionBelt } from './potionBelt';
 import { relicBadgeButton } from './relicBadges';
 
@@ -544,7 +544,7 @@ export function renderShop(): HTMLElement {
     button.type = 'button';
     button.className = 'btn-secondary shop-potion-button';
     button.disabled = offer.sold || beltFull || run().gold < offer.price;
-    button.textContent = offer.sold ? `${potion.emoji} ✅` : `${potion.emoji} ${potion.name} 🪙${offer.price}`;
+    button.textContent = offer.sold ? `${potionEmoji(potion.id)} ✅` : `${potionEmoji(potion.id)} ${potion.name} 🪙${offer.price}`;
     button.setAttribute(
       'aria-label',
       offer.sold
@@ -698,7 +698,7 @@ export function renderReward(): HTMLElement {
     const token = document.createElement('span');
     token.className = 'relic-badge potion-slot';
     token.setAttribute('aria-hidden', 'true');
-    token.textContent = potion.emoji;
+    token.textContent = potionEmoji(potion.id);
     const copy = document.createElement('div');
     const name = document.createElement('strong');
     name.className = 'potion-reward-name';

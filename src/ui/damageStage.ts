@@ -5,7 +5,8 @@
  * enemies keep their single still. See docs/ART_INVENTORY.md.
  */
 
-import { enemyArtKeyFor, type ArtAssetKey } from './assets';
+import type { ArtAssetKey } from './assets';
+import { enemyArtKeyFor } from './artLookup';
 
 export type DamageStage = 'fresh' | 'scuffed' | 'beaten';
 

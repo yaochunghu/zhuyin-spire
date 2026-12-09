@@ -13,7 +13,7 @@ import endScreen from '../render/recipes/a08/end.screen.json';
 import stickerFrame from '../render/recipes/a08/sticker.frame.json';
 import part2 from '../render/recipes/a08/parts.part2.json';
 import type { SliceRun } from '../run/run';
-import { defFace, HERO_RECIPE, PACKS } from './battleModel';
+import { defFace, heroRecipe, PACKS, SLICE_HERO_ID } from './battleModel';
 import { cardSvg } from './cardArt';
 import { endScreenModel, restHealText, rewardChoices } from './endModel';
 import { NEW_VS09_STRINGS, REUSED_VS09, STRINGS } from './strings';
@@ -241,7 +241,7 @@ export function endView(run: SliceRun): ScreenView {
   // scaled uniformly (meet) into the slot box by a nested svg.
   const stage = h('div', 'slice-end-art');
   const svg = art(renderArt(END, PARTS, { pose: model.artPose }), 'slice-end-screen');
-  const hero = art(renderArt(HERO_RECIPE, PACKS.hero, { pose: model.heroPose }), 'slice-end-hero');
+  const hero = art(renderArt(heroRecipe(SLICE_HERO_ID), PACKS.hero, { pose: model.heroPose }), 'slice-end-hero');
   const [x, y, w, hgt] = HERO_SLOT;
   for (const [k, v] of Object.entries({ x, y, width: w, height: hgt, preserveAspectRatio: 'xMidYMid meet' })) hero.setAttribute(k, String(v));
   svg.append(hero);
