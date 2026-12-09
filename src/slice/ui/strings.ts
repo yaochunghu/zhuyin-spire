@@ -48,13 +48,13 @@ export const NEW_VS09_STRINGS = {
 
 /** VS-09 copy reused from the shipped screens. */
 export const REUSED_VS09 = {
-  // src/ui/screens.ts:684 (reward title)
+  // src/ui/screens.ts:673 (reward title)
   pick: '🎉 選一張',
-  // src/ui/screens.ts:791 (reward skip button)
+  // src/ui/screens.ts:780 (reward skip button)
   skip: '先不要',
-  // src/ui/screens.ts:336 (rest heal button)
+  // src/ui/screens.ts:325 (rest heal button)
   restHeal: '休息一下，把心補回來',
-  // src/ui/screens.ts:866 (end screen button aria-label)
+  // src/ui/screens.ts:855 (end screen button aria-label)
   playAgain: '再玩一次',
 } as const;
 
@@ -95,7 +95,7 @@ export const REUSED_VS06 = {
   continue: '繼續 ▶',
   // src/game/coach.ts:121 (再算一次 title; VS-A06 cast.again label)
   again: '再算一次',
-  // src/ui/screens.ts:739 (potion belt empty slot label; here an empty answer slot's aria-label)
+  // src/ui/screens.ts:728 (potion belt empty slot label; here an empty answer slot's aria-label)
   emptySlot: '空格',
 } as const;
 

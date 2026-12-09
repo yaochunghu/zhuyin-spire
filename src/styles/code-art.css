@@ -56,29 +56,13 @@
   vertical-align: middle;
 }
 
-/* Title mark. The start plate is a pointer shortcut to the real start button. */
+/* Title wordmark: sits above the hero. At most about 20% of the viewport tall. */
 .code-art-title {
   display: block;
-  width: min(260px, 33vh);
+  width: min(190px, 50vw, calc(20vh * 284 / 88));
   height: auto;
   margin: 0 auto;
-  aspect-ratio: 360 / 400;
-}
-
-.code-art-title [data-title-start] {
-  cursor: pointer;
-  pointer-events: all;
-}
-
-/* The shipped preview box is a fixed square; the mark sets its own height. */
-.title-screen .hero-preview:has(> .code-art-title) {
-  width: auto;
-  height: auto;
-  margin-bottom: 0;
-}
-
-.title-screen:has(.code-art-title) .title-zhuyin-row {
-  display: none;
+  aspect-ratio: 284 / 88;
 }
 
 /* Cast keys: the token face is the key. */
@@ -98,7 +82,7 @@
   pointer-events: none;
 }
 
-/* Campfire, end screen and stickers. */
+/* Campfire, end screen and stickers. The end drawing and stickers are kept small so the coach, card and buttons fit in 1024x768. */
 .code-art-campfire {
   display: block;
   width: min(220px, 25vh);
@@ -109,7 +93,7 @@
 
 .code-art-ending {
   display: block;
-  width: min(260px, 28vh);
+  width: min(150px, 17vh);
   height: auto;
   margin: 0 auto;
   aspect-ratio: 360 / 440;
@@ -122,6 +106,33 @@
 }
 
 .code-art-sticker {
-  width: 38px;
-  height: 38px;
+  width: 30px;
+  height: 30px;
+}
+
+/* Map legend: the fight icon matches the code-drawn fight nodes. */
+.code-art-legend-icon {
+  width: 1.5em;
+  height: 1.5em;
+  vertical-align: -0.4em;
+}
+
+/*
+ * Dark roles: the code frames and key faces are dark card.paper, so the shipped
+ * 注音 (which keeps --toy-ink) switches to the dark ink role (#fff7e5).
+ */
+:root[data-code-art-theme='dark'] .card.has-code-frame .zhuyin,
+:root[data-code-art-theme='dark'] .spell-key.has-code-key,
+:root[data-code-art-theme='dark'] .cast-choice-key.has-code-key {
+  color: var(--r-ink);
+}
+
+:root[data-code-art-theme='dark'] .card.has-code-frame .zhuyin {
+  text-shadow: none;
+}
+
+/* The shipped end screen reserves 82px above and 40px below; trim it so the taller code card still fits. */
+.end-screen:has(.code-art-ending) {
+  padding-top: 8px;
+  padding-bottom: 8px;
 }

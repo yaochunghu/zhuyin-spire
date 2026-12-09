@@ -125,7 +125,10 @@ function watchColourRoles(): void {
   const store = createSettingsStore();
   const dark = matchMedia('(prefers-color-scheme: dark)');
   const apply = (): void => {
-    applyTheme(document.documentElement, effectiveTheme(store.get().theme, dark.matches));
+    const theme = effectiveTheme(store.get().theme, dark.matches);
+    applyTheme(document.documentElement, theme);
+    // Lets code-art.css recolour shipped glyphs (card and cast key 注音) for the dark roles.
+    document.documentElement.dataset.codeArtTheme = theme;
   };
   dark.addEventListener('change', apply);
   store.subscribe(apply);

@@ -12,7 +12,6 @@ import campfireRecipe from '../slice/render/recipes/a08/campfire.json';
 import endRecipe from '../slice/render/recipes/a08/end.screen.json';
 import partsPack from '../slice/render/recipes/a08/parts.part2.json';
 import stickerRecipe from '../slice/render/recipes/a08/sticker.frame.json';
-import titleLayout from '../slice/render/recipes/title.layout.json';
 import { HERO_RECIPES, PACKS } from '../slice/ui/battleModel';
 import { CAST_PACK, CAST_RECIPES, type Box } from '../slice/ui/castModel';
 import { createTitleMark } from '../slice/ui/slots';
@@ -92,17 +91,18 @@ function drawChip(kind: ChipKind, value: string | undefined): SVGSVGElement {
   return followPageColours(createIntentChip(kind, { value, pencil: 'off' }).svg);
 }
 
-/** The title mark with its start plate labelled, and a transparent hit area over the plate. */
-function drawTitleMark(label: string): SVGSVGElement {
+/**
+ * The title mark as a wordmark only: the name plate with 注音之塔. The recipe's
+ * tower, lantern, hill and start plate sit outside this viewBox, and the svg
+ * clips to it, so none of them shows.
+ */
+const WORDMARK_VIEWBOX = [38, 196, 284, 88] as const;
+
+function drawTitleMark(): SVGSVGElement {
   const rig = createTitleMark();
   rig.setPencil('off');
   const svg = followPageColours(rig.svg);
-  addSlotText(svg, titleLayout.slots.startLabel as unknown as TextSlot, label);
-  const [x, y, width, height] = titleLayout.affordance.start.box;
-  const hit = document.createElementNS(SVG_NS, 'rect');
-  const attributes = { x, y, width, height, fill: 'transparent', 'data-title-start': '' };
-  for (const [name, value] of Object.entries(attributes)) hit.setAttribute(name, String(value));
-  svg.append(hit);
+  svg.setAttribute('viewBox', WORDMARK_VIEWBOX.join(' '));
   return svg;
 }
 
@@ -156,7 +156,7 @@ export function drawChrome(
   if (isCastFace(id)) return drawCastFace(id, draw);
   switch (id) {
     case 'title.mark':
-      return drawTitleMark(options.value ?? '');
+      return drawTitleMark();
     case 'campfire':
       return drawCampfire(options.value, draw);
     case 'end.screen':
