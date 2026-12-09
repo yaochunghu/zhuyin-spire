@@ -5,7 +5,8 @@
 
 import { gameplayMs } from '../game/settings';
 import type { CardType } from '../data/cards';
-import { ART_ASSETS, type ArtAssetKey } from './assets';
+import type { ArtAssetKey } from './assets';
+import { assetFor } from './artLookup';
 import { heroPoseArtKey, HERO_POSE_MS, type TransientHeroPose } from './damageStage';
 
 const HERO_ART_SELECTOR = '.hero-actor [data-hero-art]';
@@ -50,7 +51,8 @@ export function flashHeroPose(pose: TransientHeroPose, root: ParentNode = docume
 
   window.clearTimeout(poseTimer);
   wrapper.dataset.heroPose = pose;
-  image.src = ART_ASSETS[heroPoseArtKey(pose, wrapper.dataset.baseKey as ArtAssetKey, wrapper.dataset.characterId)].src;
+  const poseKey = heroPoseArtKey(pose, wrapper.dataset.baseKey as ArtAssetKey, wrapper.dataset.characterId);
+  image.src = assetFor(poseKey).src;
   poseTimer = window.setTimeout(() => {
     if (wrapper.dataset.heroPose !== pose) return;
     delete wrapper.dataset.heroPose;
@@ -65,7 +67,7 @@ const preloaded = new Set<string>();
 export function preloadArt(keys: readonly ArtAssetKey[]): void {
   if (typeof Image === 'undefined') return;
   for (const key of keys) {
-    const src = ART_ASSETS[key].src;
+    const src = assetFor(key).src;
     if (preloaded.has(src)) continue;
     preloaded.add(src);
     const image = new Image();

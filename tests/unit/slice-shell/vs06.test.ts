@@ -173,7 +173,8 @@ describe('VS-06 imports', () => {
   function reach(entry: string, seen = new Set<string>()): Set<string> {
     if (seen.has(entry)) return seen;
     seen.add(entry);
-    const src = readFileSync(entry, 'utf8');
+    // `import type` is erased at build time, so it pulls nothing into the slice.
+    const src = readFileSync(entry, 'utf8').replace(/import type\s*\{[^}]*\}\s*from\s*['"][^'"]+['"];?/g, '');
     for (const m of src.matchAll(/(?:import|export)[^'"]*?from\s*['"](\.[^'"]+)['"]|import\s*\(\s*['"](\.[^'"]+)['"]\s*\)|import\s+['"](\.[^'"]+)['"]/g)) {
       const spec = m[1] ?? m[2] ?? m[3]!;
       const base = normalize(join(dirname(entry), spec));

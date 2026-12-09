@@ -11,13 +11,14 @@ import { getCard } from '../../data/cards';
 import { CHARACTERS } from '../../data/characters';
 import { ENEMIES } from '../../data/enemies';
 import { canPlay, cardTargetType, livingEnemies, type CombatState } from '../../game/combat';
+import { resolveArt, type ResolvedArt } from '../../ui/artLookup';
 import { endTurn, playCard, type SliceRun } from '../run/run';
 import { sliceEncounter } from '../run/map';
 import { renderArt, type ArtFigure, type ArtRecipe } from '../render/artTree';
 import { createIntentChip } from '../render/chips';
 import {
   bossPhase, cardFace, chipsForEnemy, defeatedBoss, enemyHpSnapshot, enemyName, enemyPose, figureBox,
-  HERO_RECIPE, hurtEnemyIds, MONSTER_RECIPES, monsterRecipeId, PACKS,
+  heroRecipe, hurtEnemyIds, MONSTER_RECIPES, monsterRecipeId, PACKS, SLICE_HERO_ID,
 } from './battleModel';
 import { cardSvg } from './cardArt';
 import { fxFrame, lerpXf, poseTransforms, xfString, type FxKeyframe, type NodeXf } from './castModel';
@@ -76,6 +77,31 @@ function figureEl(recipe: ArtRecipe, figure: ArtFigure, boxW: number): HTMLEleme
   figure.svg.setAttribute('focusable', 'false');
   figure.svg.classList.add('slice-fig-art');
   wrap.append(figure.svg);
+  return wrap;
+}
+
+/**
+ * Stand-in for an enemy with no code-drawn recipe: a visible "missing art" box
+ * in dev builds, the enemy's webp (then emoji) in production. It is sized like
+ * the smallest monster so the board still fits.
+ */
+function missingArtFigure(art: ResolvedArt, defId: string): HTMLElement {
+  const box = figureBox(MONSTER_RECIPES['monster.slime']);
+  const wrap = h('div', 'slice-fig slice-fallback-art');
+  wrap.style.setProperty('--body-h', String(box.bodyH));
+  wrap.style.setProperty('--box-w', String(box.bodyH * MONSTER_BOX_W));
+  if (art.source === 'placeholder') {
+    wrap.classList.add('slice-missing-art');
+    wrap.dataset.missingArt = defId;
+    wrap.textContent = `${art.label}: ${defId}`;
+  } else if (art.source === 'image') {
+    const img = document.createElement('img');
+    img.src = art.asset.src;
+    img.alt = art.asset.alt;
+    wrap.append(img);
+  } else if (art.source === 'emoji') {
+    wrap.textContent = art.emoji;
+  }
   return wrap;
 }
 
@@ -189,7 +215,9 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
   function measureDrop(board: HTMLElement): void {
     let drop = 0;
     for (const fig of board.querySelectorAll<HTMLElement>('.slice-fig')) {
-      const art = fig.querySelector('svg')!;
+      const art = fig.querySelector('svg');
+      // A stand-in figure (missing art, webp or emoji) has no drawing to measure.
+      if (!art) continue;
       const clip = art.getBoundingClientRect().bottom;
       let bottom = -Infinity;
       for (const part of art.children) bottom = Math.max(bottom, part.getBoundingClientRect().bottom);
@@ -327,9 +355,10 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
 
   function heroCol(c: CombatState): HTMLElement {
     const colEl = h('div', 'slice-board-col slice-hero');
-    const fig = renderArt(HERO_RECIPE, PACKS.hero, { pose: 'idle' });
+    const recipe = heroRecipe(SLICE_HERO_ID);
+    const fig = renderArt(recipe, PACKS.hero, { pose: 'idle' });
     figures.push(fig);
-    const box = figureEl(HERO_RECIPE, fig, HERO_BOX_W);
+    const box = figureEl(recipe, fig, HERO_BOX_W);
     box.setAttribute('role', 'img');
     box.setAttribute('aria-label', CHARACTERS.echoMage.name);
     const stats = h('p', 'slice-stats');
@@ -344,12 +373,13 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
 
   function enemyCol(c: CombatState, unitId: string, picked: string | null, multi: boolean): HTMLElement {
     const unit = c.enemies.find((e) => e.id === unitId)!;
-    const recipe = MONSTER_RECIPES[monsterRecipeId(unit.defId)];
+    const recipeId = monsterRecipeId(unit.defId);
+    const recipe = recipeId ? MONSTER_RECIPES[recipeId] : null;
     const dead = !unit.alive || unit.hp <= 0;
     const b = h('button', 'slice-board-col slice-enemy');
     b.type = 'button';
     b.dataset.enemy = unit.id;
-    b.dataset.recipe = recipe.id;
+    if (recipe) b.dataset.recipe = recipe.id;
     if (dead) {
       b.disabled = true;
       b.setAttribute('aria-disabled', 'true');
@@ -385,9 +415,15 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
       rig.svg.style.setProperty('--chip-ar', String(+(vb[2]! / vb[3]!).toFixed(4)));
       chipRow.append(rig.svg);
     }
-    const fig = renderArt(recipe, PACKS.monsters, { pose });
-    if (!dead) figures.push(fig);
-    enemyFigs.set(unit.id, { fig, recipe, col: b, hold: pose });
+    let figure: HTMLElement;
+    if (recipe) {
+      const fig = renderArt(recipe, PACKS.monsters, { pose });
+      if (!dead) figures.push(fig);
+      enemyFigs.set(unit.id, { fig, recipe, col: b, hold: pose });
+      figure = figureEl(recipe, fig, MONSTER_BOX_W);
+    } else {
+      figure = missingArtFigure(resolveArt({ kind: 'enemy', id: unit.defId }, 'slice'), unit.defId);
+    }
     const stats = h('span', 'slice-stats');
     const hp = h('span', undefined, `${STRINGS.hp} `);
     const hpValue = h('span', undefined, `${unit.hp} / ${unit.maxHp}`);
@@ -398,7 +434,7 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
     blockValue.dataset.enemyBlock = '';
     block.append(blockValue);
     stats.append(hp, block);
-    b.append(chipRow, figureEl(recipe, fig, MONSTER_BOX_W), stats);
+    b.append(chipRow, figure, stats);
     b.addEventListener('click', () => {
       if (dead || host.run().prompt) return;
       targetId = unit.id;

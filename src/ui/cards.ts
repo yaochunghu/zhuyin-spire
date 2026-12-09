@@ -1,6 +1,6 @@
 import { getCard, getCardCastBinding, type CardDef, type CardJob } from '../data/cards';
 import { getMathCastingPreferences } from '../game/profiles';
-import { cardArtHtml } from './assets';
+import { cardArtHtml, cardEmoji } from './artView';
 
 const JOB_LABELS: Record<CardJob, { icon: string; label: string }> = {
   frontload: { icon: '⚔️', label: '立刻攻擊' },
@@ -87,7 +87,7 @@ export function cardFaceHtml(
   def: CardDef | ReturnType<typeof getCard>,
   cost = def.cost,
 ): string {
-  const emoji = def.icon ?? def.cues[0]?.emoji ?? '';
+  const emoji = cardEmoji(def);
   const desc = formatCardDescription(def);
   const job = jobLabel(def.job);
   const art = cardArtHtml(def.id);

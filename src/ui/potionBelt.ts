@@ -13,6 +13,7 @@ import {
   previewPotionUse,
   usePotion,
 } from '../game/state';
+import { potionEmoji } from './artView';
 import {
   createModalShell,
   dismissModalShell,
@@ -135,7 +136,7 @@ function openPotionInspect(slot: number, opener?: HTMLElement): void {
   const emoji = document.createElement('p');
   emoji.className = 'relic-inspect-emoji';
   emoji.setAttribute('aria-hidden', 'true');
-  emoji.textContent = potion.emoji;
+  emoji.textContent = potionEmoji(potion.id);
   const name = document.createElement('h2');
   name.className = 'relic-inspect-name';
   name.textContent = potion.name;
@@ -239,7 +240,7 @@ export function renderPotionBelt(): HTMLElement {
     } else {
       const potion = getPotion(potionId);
       button.dataset.potionId = potion.id;
-      button.textContent = potion.emoji;
+      button.textContent = potionEmoji(potion.id);
       button.setAttribute('aria-label', `查看藥水：${potion.name}`);
       if (session.potionAimSlot === index) button.classList.add('is-aiming');
       button.addEventListener('click', (event) => {

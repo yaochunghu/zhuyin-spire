@@ -37,7 +37,7 @@ import {
   actAmbienceElement,
   hydrateArtImages,
   towerProgressElement,
-} from './ui/assets';
+} from './ui/artView';
 import {
   renderEnd,
   renderCharacterPick,

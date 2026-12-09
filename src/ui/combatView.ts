@@ -63,7 +63,7 @@ import {
   session,
   showFlash,
 } from './runtime';
-import { artImageHtml, preloadCardArt } from './assets';
+import { artImageHtml, preloadCardArt } from './artView';
 import {
   enemyArtKeyForHp,
   enemyStageArtKeys,

@@ -11,11 +11,11 @@ import {
 } from '../../src/data/map';
 import type { ActiveEvent, UnknownResolution } from '../../src/game/eventEngine';
 import type { Screen } from '../../src/game/state';
+import { sceneImageCss } from '../../src/ui/artView';
 import {
   ART_ASSETS,
   EVENT_SCENE_BY_ID,
   REQUIRED_ART_ASSET_KEYS,
-  sceneImageCss,
   sceneKeysFor,
   type ArtAssetKey,
   type SceneState,
