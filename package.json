@@ -22,7 +22,7 @@
     "playtest:slice": "node scripts/playtest-slice.mjs"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.5",
+    "@babel/core": "^8.1.7",
     "@babel/eslint-parser": "^8.1.5",
     "@babel/plugin-syntax-typescript": "^8.1.5",
     "@playwright/test": "^1.64.1",
