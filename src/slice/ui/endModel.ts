@@ -20,8 +20,8 @@ export function endScreenModel(run: SliceRun) {
   if (run.phase !== 'end' || !run.ending) throw Error('Invalid phase');
   const ending = run.ending;
   const pool = new Set(SLICE_CARD_POOL.map((id) => getCard(id).zhuyin));
-  const stickers = [...new Set(run.answeredSymbols.filter((symbol) => pool.has(symbol)))]
-    .sort((a, b) => BOPOMOFO_ORDER.indexOf(a) - BOPOMOFO_ORDER.indexOf(b));
+  const stickers = [...new Set(run.answeredSymbols.filter((symbol) => run.character ? /^\d+$/.test(symbol) : pool.has(symbol)))]
+    .sort((a, b) => run.character ? Number(a) - Number(b) : BOPOMOFO_ORDER.indexOf(a) - BOPOMOFO_ORDER.indexOf(b));
   const right = Object.values(run.history).reduce((sum, entry) => sum + entry.correct, 0);
   const wrong = Object.values(run.history).reduce((sum, entry) => sum + entry.attempts - entry.correct, 0);
   const known = stickers.length;

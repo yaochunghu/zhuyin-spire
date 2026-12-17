@@ -9,6 +9,7 @@ import { RELICS } from '../../data/relics';
 import {
   beginPlay,
   createCombat,
+  combatRulesForGate,
   endTurn as combatEndTurn,
   resolveCastFizzle,
   resolveCastSuccess,
@@ -21,6 +22,9 @@ import { defaultCastingPreferences, defaultLessonProgress } from '../../game/pro
 import { chooseZhuyinMode, zhuyinProvider } from '../../game/casting/zhuyinProvider';
 import type { CastingPreferences, CastingPrompt, LessonProgress } from '../../game/casting/types';
 import { buildConfusableBank } from './castBank';
+import { RYUU_CAST_CELLS, RYUU_STARTER_DECK } from './ryuuPool';
+import { createSliceMathPrompt } from './ryuuMath';
+import { mathProvider } from '../../game/casting/math/provider';
 import { SLICE_CONFIG } from './config';
 import { applyEnemyHp } from './enemyHp';
 import { SLICE_MAP, sliceEncounter } from './map';
@@ -31,6 +35,7 @@ export type SlicePhase = 'title' | 'map' | 'fight' | 'reward' | 'rest' | 'end';
 
 export interface SliceRun {
   version: 1;
+  character?: 'abacusFist';
   seed: number;
   phase: SlicePhase;
   step: number;
@@ -58,18 +63,19 @@ export interface SliceRun {
 }
 
 /** All mutators modify a plain JSON state and retain no process-global state. */
-export function createSliceRun(seed: number, opts: { preferences?: CastingPreferences } = {}): SliceRun {
+export function createSliceRun(seed: number, opts: { preferences?: CastingPreferences; ryuu?: boolean } = {}): SliceRun {
   // History starts empty each slice run. Until a screen passes active-profile
   // preferences read-only, use the shipped defaultCastingPreferences().
   return {
     version: 1,
+    ...(opts.ryuu ? { character: 'abacusFist' as const } : {}),
     seed: seed >>> 0,
     phase: 'title',
     step: 0,
     hp: SLICE_CONFIG.heroMaxHp,
     maxHp: SLICE_CONFIG.heroMaxHp,
-    deck: [...CHARACTERS.echoMage.starterDeckIds],
-    relics: [...SLICE_CONFIG.relics],
+    deck: [...(opts.ryuu ? RYUU_STARTER_DECK : CHARACTERS.echoMage.starterDeckIds)],
+    relics: opts.ryuu ? ['woodBeads'] : [...SLICE_CONFIG.relics],
     rng: createRunRng(seed),
     castStream: { castSeed: seed >>> 0, castCounter: 0 },
     preferences: structuredClone(opts.preferences ?? defaultCastingPreferences()),
@@ -144,7 +150,7 @@ function initiateFight(s: SliceRun, id: string): void {
     s.maxHp,
     s.relics.map((id) => RELICS[id]!),
     undefined,
-    undefined,
+    s.character ? combatRulesForGate('math') : undefined,
     () => runRandomFloat(s.rng.combat),
     factory,
     () => `e${++s.enemyCounter}`,
@@ -186,7 +192,7 @@ export function rest(s: SliceRun): void {
 export function playCard(s: SliceRun, uid: string, targets: string[] = []): CastingPrompt {
   if (s.phase !== 'fight' || s.prompt) throw Error('Invalid phase');
   const def = withRng(s, (c) => beginPlay(c, uid, targets));
-  const binding = getCardCastBinding(def, 'zhuyin');
+  const binding = getCardCastBinding(def, s.character ? 'math' : 'zhuyin');
   const rng = castStreamRng(s.castStream);
   const learner = {
     preferences: s.preferences,
@@ -199,8 +205,9 @@ export function playCard(s: SliceRun, uid: string, targets: string[] = []): Cast
     // Fixed for replay: listen modes without a phrase clip fall back to recognize.
     speechAvailable: false,
   };
-  const mode = chooseZhuyinMode(binding.lessonFamilyId, rng, learner);
-  const prompt = zhuyinProvider.createPrompt({ binding, mode, fallbackCues: def.cues, rng, learner });
+  const mode = s.character ? 'recognize' : chooseZhuyinMode(binding.lessonFamilyId, rng, learner);
+  const context = { binding, mode, fallbackCues: def.cues, rng, learner } as const;
+  const prompt = s.character ? createSliceMathPrompt(def.id as keyof typeof RYUU_CAST_CELLS, context) : zhuyinProvider.createPrompt(context);
   if (prompt.gateId === 'zhuyin') {
     // G1: distractors from the confusable table (castBank.ts), drawn from the
     // same cast stream after the shipped provider's draws, so replay holds.
@@ -222,7 +229,7 @@ function finishCombat(s: SliceRun): void {
     s.fightStart = null;
   } else if (c.status === 'won') {
     s.phase = 'reward';
-    s.rewards = offerSliceRewards(s.deck, s.rng.reward);
+    s.rewards = offerSliceRewards(s.deck, s.rng.reward, !!s.character);
     s.fightStart = null;
   }
 }
@@ -249,7 +256,7 @@ export type CastOutcome = 'success' | 'fizzle' | 'retry';
 export function answerCastOutcome(s: SliceRun, attempt: string[]): CastOutcome {
   if (!s.prompt || !s.combat?.pending) throw Error('No cast');
   const prompt = s.prompt;
-  const correct = zhuyinProvider.validate(prompt, attempt);
+  const correct = (prompt.gateId === 'math' ? mathProvider : zhuyinProvider).validate(prompt, attempt);
   if (
     prompt.gateId === 'math' && !correct && !prompt.retry &&
     !s.combat.mathRetryUsed && !prompt.hintRevealedAnswer
@@ -263,7 +270,7 @@ export function answerCastOutcome(s: SliceRun, attempt: string[]): CastOutcome {
     if (correct) resolveCastSuccess(c, def);
     else resolveCastFizzle(c, def);
   });
-  const key = `zhuyin:${prompt.lessonFamilyId}`;
+  const key = `${prompt.gateId}:${prompt.lessonFamilyId}`;
   const p = s.history[key] ?? defaultLessonProgress();
   p.attempts++;
   p.correct += Number(correct);

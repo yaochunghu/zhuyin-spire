@@ -12,6 +12,8 @@
  * answer slots, the bank, ⌫ 🗑️ ✓, 💡 once per fight, 🔊 replay, the answer
  * reveal with 繼續 ▶ after a miss. There is no close, skip or Escape.
  */
+import { speakCue } from '../../game/speech';
+import { speakableMathQuestion } from '../../game/casting/math/speech';
 import type { CastingPrompt } from '../../game/casting/types';
 import { renderArt, type ArtFigure } from '../render/artTree';
 import { col } from '../render/theme';
@@ -163,8 +165,8 @@ export function createCastPanel(host: CastPanelHost, opts: { voice: boolean }) {
     button.dataset.cast = 'speaker';
     button.setAttribute('aria-label', REUSED_VS06.replay);
     button.addEventListener('click', () => {
-      if (prompt.gateId !== 'zhuyin') return;
-      voiceReplayCue(prompt, speakingUntil());
+      if (prompt.gateId === 'math') sayCueWord(prompt, false, speakingUntil());
+      else voiceReplayCue(prompt, speakingUntil());
     });
     // Adult read-aloud line in the speaker's readAloud slot (VS-A06), shown when speech fails.
     const slot = recipe.slots.readAloud!;
@@ -213,6 +215,9 @@ export function createCastPanel(host: CastPanelHost, opts: { voice: boolean }) {
     if (phase === 'wrong') {
       p.textContent = REUSED_VS05.answer;
       p.dataset.cast = 'answer-label';
+    } else if (prompt.gateId === 'math') {
+      p.textContent = prompt.retry ? `${prompt.cue.text} 再數數看` : prompt.cue.text;
+      p.dataset.glyph = '';
     } else if (prompt.gateId === 'zhuyin') {
       // castView.ts:320 (👉 拼注音) for recognize, :326 (👂 拼注音) for the listen modes.
       p.textContent = prompt.mode === 'recognize' ? `👉 ${REUSED_VS05.spell}` : REUSED_VS06.listen;
@@ -224,8 +229,9 @@ export function createCastPanel(host: CastPanelHost, opts: { voice: boolean }) {
     const row = h('div', 'slice-cast-slots');
     row.setAttribute('aria-label', REUSED_VS05.spellArea);
     row.dataset.battle = 'slots';
-    const shown = phase === 'wrong' ? prompt.answerTokens : tapped.map((t) => t.token);
-    if (phase === 'wrong') {
+    const reveal = phase === 'wrong';
+    const shown = reveal ? prompt.answerTokens : tapped.map((t) => t.token);
+    if (reveal) {
       row.dataset.cast = 'reveal';
       row.setAttribute('aria-label', `${REUSED_VS05.answer} ${prompt.correctSpell}`);
     }
@@ -258,7 +264,7 @@ export function createCastPanel(host: CastPanelHost, opts: { voice: boolean }) {
     const kind = single() ? null : tokenKind(token);
     const used = tapped.some((t) => t.index === index);
     const full = tapped.length >= needed();
-    const state = used ? 'selected' : index === lit ? 'hint' : 'idle';
+    const state = used && !single() ? 'selected' : index === lit ? 'hint' : 'idle';
     const key: RecipeKey = kind ? TOKEN_RECIPE[kind] : 'choice';
     const { box, fig, recipe } = faceBox(key, state);
     box.append(slotText(recipe, kind ? 'glyph' : 'option', token, state, kind === 'tone' ? 'slice-cast-tone-glyph' : ''));
@@ -421,6 +427,7 @@ export function createCastPanel(host: CastPanelHost, opts: { voice: boolean }) {
     figs.clear();
     const showPic = prompt.gateId === 'zhuyin' && showPicture(prompt.mode);
     panel.dataset.mode = prompt.mode;
+    panel.dataset.gate = prompt.gateId;
     panel.dataset.picture = String(showPic);
     if (phase === 'ask' || phase === 'retry') delete panel.dataset.fx;
     else panel.dataset.fx = fxDone ? 'done' : phase;
@@ -461,6 +468,7 @@ export function createCastPanel(host: CastPanelHost, opts: { voice: boolean }) {
       phase = 'retry';
       tapped = [];
       draw('again');
+      if (opts.voice) speakCue('再數數看', { onEnd: speakingUntil() });
       return;
     }
     phase = outcome === 'success' ? 'right' : 'wrong';
@@ -468,6 +476,7 @@ export function createCastPanel(host: CastPanelHost, opts: { voice: boolean }) {
     if (phase === 'wrong') {
       // Show and speak the right answer: the word again, by its clip or Web Speech.
       if (prompt.gateId === 'zhuyin') sayCueWord(prompt, false, speakingUntil());
+      else if (opts.voice) speakCue(speakableMathQuestion(prompt.correctionText), { onEnd: speakingUntil() });
       playFx('wrong', () => {
         fxDone = true;
         draw('continue');
@@ -553,9 +562,10 @@ export function createCastPanel(host: CastPanelHost, opts: { voice: boolean }) {
   /* ---------- open ---------- */
 
   draw(null);
-  if (opts.voice && prompt.gateId === 'zhuyin') {
+  if (opts.voice) {
     const end = speakingUntil();
-    stopOpen = voiceCastOpen(prompt, end);
+    if (prompt.gateId === 'math') sayCueWord(prompt, false, end);
+    else stopOpen = voiceCastOpen(prompt, end);
   }
 
   return {

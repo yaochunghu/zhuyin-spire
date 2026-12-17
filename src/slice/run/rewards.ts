@@ -1,13 +1,15 @@
 import { runRandomInt, type RunRngStream } from '../../game/runRng';
+import { RYUU_CARD_POOL } from './ryuuPool';
 import { SLICE_CONFIG } from './config';
 
 export const SLICE_CARD_POOL = SLICE_CONFIG.rewards.cardPool;
 
 /** Draw distinct designs, respecting the slice's limit on unseen symbols. */
-export function offerSliceRewards(deck: readonly string[], rng: RunRngStream): string[] {
+export function offerSliceRewards(deck: readonly string[], rng: RunRngStream, ryuu = false): string[] {
   const { offerSize, maxUnseen } = SLICE_CONFIG.rewards;
-  const owned = SLICE_CARD_POOL.filter((id) => deck.includes(id));
-  const unseen = SLICE_CARD_POOL.filter((id) => !deck.includes(id));
+  const pool: readonly string[] = ryuu ? RYUU_CARD_POOL : SLICE_CARD_POOL;
+  const owned = pool.filter((id) => deck.includes(id));
+  const unseen = pool.filter((id) => !deck.includes(id));
   const newCount = Math.min(maxUnseen, unseen.length, offerSize);
   if (owned.length < offerSize - newCount) {
     throw new Error('Slice reward requires enough owned designs');

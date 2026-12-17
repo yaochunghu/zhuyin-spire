@@ -171,7 +171,7 @@ export const CARD_FRAME: Readonly<Record<string, FrameKind>> = {
 };
 
 export function frameFor(defId: string): FrameKind {
-  return CARD_FRAME[defId] ?? (getCard(defId).type === 'attack' ? 'attack' : 'skill');
+  return (defId === 'ab_m002' ? 'block' : CARD_FRAME[defId]) ?? (getCard(defId).type === 'attack' ? 'attack' : 'skill');
 }
 
 export const FRAME_LAYOUT = frameLayout as unknown as {
@@ -233,6 +233,6 @@ function faceFor(defId: string, cost: number): CardFace {
     // Shipped card text (src/data/cards.ts RESONANCE_LIVE_PRESENTATION).
     effect: effectLines(def.description),
     // `注音 ㄅ` is the shipped cardAriaLabel (src/ui/cards.ts:70), plus name and cost.
-    label: `${REUSED_VS05.zhuyin} ${def.zhuyin}，${def.name}，${REUSED_VS05.energy} ${cost}`,
+    label: `${def.cast?.gateId === 'math' ? '' : REUSED_VS05.zhuyin + ' '}${def.zhuyin}，${def.name}，${REUSED_VS05.energy} ${cost}`,
   };
 }

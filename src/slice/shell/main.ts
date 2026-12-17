@@ -1,3 +1,4 @@
+import { isRyuuSliceEnabled } from '../flag';
 import { createRig, type PencilMode } from '../render';
 import { createFrameMonitor, SLOW_BOIL_INTERVAL_S, type PencilRuntime } from '../render/frameBudget';
 import hero from '../render/recipes/hero.json';
@@ -30,7 +31,7 @@ const newSeed = () => seedParam && /^\d{1,9}$/.test(seedParam)
 const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)');
 let reduced = reducedQuery.matches;
 const screens = createSliceScreens(app, {
-  heroFigure: rig.svg, titleMark: titleRig.svg, syncSettings: () => syncControls(store.get()), newSeed,
+  ryuu: isRyuuSliceEnabled(), heroFigure: rig.svg, titleMark: titleRig.svg, syncSettings: () => syncControls(store.get()), newSeed,
   // Idle loops freeze under reduced motion from the device, whatever the pencil setting.
   reducedMotion: () => reduced || reducedQuery.matches,
 });

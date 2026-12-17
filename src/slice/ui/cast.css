@@ -166,3 +166,8 @@
   }
   .slice-cast-speaker, .slice-cast-hint-row { justify-self: center; }
 }
+
+/* Math answer buttons retain a full primary touch target. */
+.slice-cast[data-gate="math"] .slice-cast-choice { min-width: 64px; min-height: 64px; }
+.slice-cast[data-gate="math"] .slice-cast-choice .slice-cast-slottext { white-space: pre; }
+.slice-cast[data-gate="math"] .slice-cast-kid { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
