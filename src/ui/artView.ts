@@ -11,7 +11,8 @@ import {
   type SceneState,
   type VisualTheme,
 } from './assets';
-import { assetFor, cardArtKeyFor, lookupArt } from './artLookup';
+import { codeArtSlotHtml } from './codeArtHost';
+import { assetFor, cardArtKeyFor, lookupArt, resolveArt } from './artLookup';
 
 /** Emoji face for a card (including curse cards) that has no painted window. */
 export function cardEmoji(card: CardDef): string {
@@ -104,11 +105,19 @@ export function artImageHtml(
   );
 }
 
+/** Potion face with the shipped emoji as its fallback. */
+export function potionFaceHtml(potionId: string): string {
+  const fallback = potionEmoji(potionId);
+  const art = resolveArt({ kind: 'potion', id: potionId }, 'shipped');
+  return art.source === 'svg' ? codeArtSlotHtml(art.recipe, fallback, { className: 'code-art-item' }) : fallback;
+}
+
 /** Painted relic face, or the emoji when this relic has no icon. */
 export function relicFaceHtml(relicId: string, emoji: string): string {
   const asset = lookupArt({ kind: 'relic', id: relicId }).image;
-  if (!asset) return emoji;
-  return artMarkup(`relic:${relicId}`, asset, 'relic-art', true);
+  const fallback = asset ? artMarkup(`relic:${relicId}`, asset, 'relic-art', true) : emoji;
+  const art = resolveArt({ kind: 'relic', id: relicId }, 'shipped');
+  return art.source === 'svg' ? codeArtSlotHtml(art.recipe, fallback, { className: 'code-art-item' }) : fallback;
 }
 
 /** Painted card window, or null when this card keeps its emoji face. */

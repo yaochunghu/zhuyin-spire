@@ -13,7 +13,8 @@ import {
   previewPotionUse,
   usePotion,
 } from '../game/state';
-import { potionEmoji } from './artView';
+import { potionFaceHtml } from './artView';
+import { hydrateCodeArt } from './codeArtHost';
 import {
   createModalShell,
   dismissModalShell,
@@ -136,7 +137,7 @@ function openPotionInspect(slot: number, opener?: HTMLElement): void {
   const emoji = document.createElement('p');
   emoji.className = 'relic-inspect-emoji';
   emoji.setAttribute('aria-hidden', 'true');
-  emoji.textContent = potionEmoji(potion.id);
+  emoji.innerHTML = potionFaceHtml(potion.id);
   const name = document.createElement('h2');
   name.className = 'relic-inspect-name';
   name.textContent = potion.name;
@@ -210,6 +211,7 @@ function openPotionInspect(slot: number, opener?: HTMLElement): void {
   dialog.addEventListener('keydown', (event) => trapModalFocus(dialog, event));
   inspectDialog = dialog;
   showModalShell(dialog, closePotionInspect);
+  hydrateCodeArt(dialog);
   (use.disabled ? close : use).focus();
 }
 
@@ -240,7 +242,7 @@ export function renderPotionBelt(): HTMLElement {
     } else {
       const potion = getPotion(potionId);
       button.dataset.potionId = potion.id;
-      button.textContent = potionEmoji(potion.id);
+      button.innerHTML = potionFaceHtml(potion.id);
       button.setAttribute('aria-label', `查看藥水：${potion.name}`);
       if (session.potionAimSlot === index) button.classList.add('is-aiming');
       button.addEventListener('click', (event) => {

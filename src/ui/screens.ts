@@ -49,7 +49,7 @@ import { cardAriaLabel, cardFaceHtml } from './cards';
 import { openOptions } from './options';
 import { createConfettiLayer } from './outcome';
 import { appendCoach, render, run, session, showFlash } from './runtime';
-import { artImageHtml, potionEmoji, relicFaceHtml } from './artView';
+import { artImageHtml, potionEmoji, potionFaceHtml, relicFaceHtml } from './artView';
 import { endingArtHtml, optionalCodeArt } from './codeArtMarkup';
 import { renderPotionBelt } from './potionBelt';
 import { relicBadgeButton } from './relicBadges';
@@ -548,7 +548,7 @@ export function renderShop(): HTMLElement {
     button.type = 'button';
     button.className = 'btn-secondary shop-potion-button';
     button.disabled = offer.sold || beltFull || run().gold < offer.price;
-    button.textContent = offer.sold ? `${potionEmoji(potion.id)} ✅` : `${potionEmoji(potion.id)} ${potion.name} 🪙${offer.price}`;
+    setPotionOfferFace(button, potion.id, potion.name, offer.price, offer.sold);
     button.setAttribute(
       'aria-label',
       offer.sold
@@ -702,7 +702,7 @@ export function renderReward(): HTMLElement {
     const token = document.createElement('span');
     token.className = 'relic-badge potion-slot';
     token.setAttribute('aria-hidden', 'true');
-    token.textContent = potionEmoji(potion.id);
+    token.innerHTML = potionFaceHtml(potion.id);
     const copy = document.createElement('div');
     const name = document.createElement('strong');
     name.className = 'potion-reward-name';
@@ -872,4 +872,14 @@ export function renderEnd(won: boolean): HTMLElement {
   el.appendChild(again);
   el.appendChild(home);
   return el;
+}
+
+function setPotionOfferFace(button: HTMLElement, id: string, name: string, price: number, sold: boolean): void {
+  const face = potionFaceHtml(id);
+  if (face === potionEmoji(id)) {
+    button.textContent = sold ? `${face} ✅` : `${face} ${name} 🪙${price}`;
+  } else {
+    button.innerHTML = face;
+    button.append(document.createTextNode(sold ? ' ✅' : ` ${name} 🪙${price}`));
+  }
 }

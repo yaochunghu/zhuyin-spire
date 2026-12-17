@@ -9,6 +9,7 @@ import {
   showModalShell,
   trapModalFocus,
 } from './modal';
+import { hydrateCodeArt } from './codeArtHost';
 import { run } from './runtime';
 
 let inspectDialog: HTMLDialogElement | null = null;
@@ -103,5 +104,6 @@ export function openRelicInspect(relic: RelicDef, opener?: HTMLElement): void {
   inspectDialog = dialog;
   showModalShell(dialog, closeRelicInspect);
   hydrateArtImages(dialog);
+  hydrateCodeArt(dialog);
   close.focus();
 }

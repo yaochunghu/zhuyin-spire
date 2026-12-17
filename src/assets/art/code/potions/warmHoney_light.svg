@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" data-theme="light" data-surface="ground" data-budget="9" data-item="warmHoney" data-kind-item="potion">
+<title>warmHoney (light)</title>
+<g id="warmHoney" data-budget="9">
+  <path d="M48 30 Q58 30 58 38 Q58 46 48 46" data-kind="object-outline" data-fill-role="figure.eyeWhite" fill="#ffffff" data-stroke-role="line" stroke="#3b2644" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 24 H39 C43.97 24 48 28.03 48 33 V48 C48 52.97 43.97 57 39 57 H21 C16.03 57 12 52.97 12 48 V33 C12 28.03 16.03 24 21 24 Z" data-kind="object-outline" data-fill-role="figure.eyeWhite" fill="#ffffff" data-stroke-role="line" stroke="#3b2644" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13 18 H47 C48.66 18 50 19.34 50 21 V22 C50 23.66 48.66 25 47 25 H13 C11.34 25 10 23.66 10 22 V21 C10 19.34 11.34 18 13 18 Z" data-kind="object-outline" data-fill-role="figure.cloth" fill="#fbf3e2" data-stroke-role="line" stroke="#3b2644" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 31 H34 V40 Q34 46 30 46 Q26 46 26 40 Z" data-kind="object-outline" data-fill-role="button.primary.face" fill="#ffe494" data-stroke-role="line" stroke="#3b2644" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 14 Q19 10 22 6 M38 14 Q35 10 38 6" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" data-over="figure.eyeWhite"/>
+</g>
+</svg>

@@ -53,6 +53,10 @@ export const ACT1_ENEMY_IDS: readonly Act1EnemyId[] = [
   'ember', 'fang', 'fangSoft', 'slime', 'tutorialSlime', 'slimeWeak', 'rock', 'boss1',
 ];
 
+export const PARTB_RELIC_IDS = ['tuningFork', 'gapThumb', 'trainingWrap', 'tempoWood', 'listeningHeart', 'trainingStance', 'pocketMetronome', 'moonMusicBox', 'rainSoundTube', 'choirRibbon', 'woodBeads', 'beadPouch', 'rulerCharm', 'tenBell', 'eraser'] as const;
+export const PARTB_POTION_IDS = ['guardBubble', 'soundPebble', 'warmHoney', 'sparkSoda', 'pageJuice', 'chorusBurst'] as const;
+export type PartBRecipeId = `relic.${typeof PARTB_RELIC_IDS[number]}` | `potion.${typeof PARTB_POTION_IDS[number]}`;
+
 /**
  * Code-drawn screen chrome (not content): map node icons, intent chips, card
  * frames and the title, cast, campfire and end-screen pieces. They have no
@@ -78,7 +82,7 @@ export type UiArtId =
   | 'campfire'
   | 'end.screen'
   | 'sticker.frame';
-export type CodeDrawnRecipeId = MonsterRecipeId | HeroRecipeId | UiArtId | Act1EnemyRecipeId;
+export type CodeDrawnRecipeId = MonsterRecipeId | HeroRecipeId | UiArtId | Act1EnemyRecipeId | PartBRecipeId;
 
 /**
  * 'default' is today's shipped game (webp, then emoji). 'code' is the
@@ -233,6 +237,12 @@ export function resolveArt(
   if (surface === 'shipped' && (options.policy ?? getShippedArtPolicy()) === 'code' &&
       ref.kind === 'enemy' && ACT1_ENEMY_IDS.includes(ref.id as Act1EnemyId)) {
     return { source: 'svg', recipe: `enemy.act1.${ref.id as Act1EnemyId}` };
+  }
+  if (surface === 'shipped' && (options.policy ?? getShippedArtPolicy()) === 'code') {
+    if (ref.kind === 'relic' && (PARTB_RELIC_IDS as readonly string[]).includes(ref.id))
+      return { source: 'svg', recipe: `relic.${ref.id}` as PartBRecipeId };
+    if (ref.kind === 'potion' && (PARTB_POTION_IDS as readonly string[]).includes(ref.id))
+      return { source: 'svg', recipe: `potion.${ref.id}` as PartBRecipeId };
   }
   const dev = options.dev ?? import.meta.env.DEV;
 

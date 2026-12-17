@@ -101,7 +101,7 @@ export function hydrateCodeArt(root: ParentNode): void {
 /** Redraw themed SVG slots after the effective colour theme changes. */
 export function refreshCodeArtEnemies(root: ParentNode): void {
   if (!host) return;
-  for (const slot of root.querySelectorAll<HTMLElement>('[data-code-art^="enemy.act1."], [data-code-art="campfire"]')) hydrateSlot(slot, host);
+  for (const slot of root.querySelectorAll<HTMLElement>('[data-code-art^="enemy.act1."], [data-code-art="campfire"], [data-code-art^="relic."], [data-code-art^="potion."]')) hydrateSlot(slot, host);
 }
 
 /** Change a combat pose in place without remounting the battlefield. */

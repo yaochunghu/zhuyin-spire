@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" data-theme="dark" data-surface="ground" data-budget="10" data-item="pocketMetronome" data-kind-item="relic">
+<title>pocketMetronome (dark)</title>
+<g id="pocketMetronome" data-budget="10">
+  <path d="M24 8 H40 L50 54 Q50 57 47 57 H17 Q14 57 14 54 Z" data-kind="object-outline" data-fill-role="figure.cloth" fill="#eadbbf" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25 14 H39 L45 50 H19 Z" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" data-over="figure.cloth"/>
+  <g transform="rotate(15 32 48)">
+  <path d="M33.6 48 L33.6 16 A1.6 1.6 0 0 0 30.4 16 L30.4 48 A1.6 1.6 0 0 0 33.6 48 Z" data-kind="object-outline" data-fill-role="button.primary.face" fill="#e4b84c" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="26" r="3.6" data-kind="object-outline" data-fill-role="button.primary.face" fill="#e4b84c" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  <circle cx="32" cy="48" r="2" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.cloth"/>
+</g>
+</svg>
