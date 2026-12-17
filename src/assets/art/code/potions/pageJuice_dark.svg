@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" data-theme="dark" data-surface="ground" data-budget="9" data-item="pageJuice" data-kind-item="potion">
+<title>pageJuice (dark)</title>
+<g id="pageJuice" data-budget="9">
+  <path d="M27 20 V28 C18 32 12 40 14 48 C16 56 48 56 50 48 C52 40 46 32 37 28 V20 Z" data-kind="object-outline" data-fill-role="figure.eyeWhite" fill="#f7f1e6" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30 21 L36 4 L41 6" data-kind="object-outline" data-fill-role="figure.cloth" fill="#eadbbf" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 50 Q24 48 21 40 Q27 40 32 44 Q37 40 43 40 Q40 48 32 50 Z" data-kind="object-outline" data-fill-role="figure.face" fill="#f1e3cf" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 44 V50" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" data-over="figure.face"/>
+</g>
+</svg>

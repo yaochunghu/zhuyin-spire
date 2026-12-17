@@ -136,3 +136,17 @@
   padding-top: 8px;
   padding-bottom: 8px;
 }
+
+/* Item drawings occupy the same space as the painted relics. */
+.code-art-item { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; vertical-align: middle; }
+.code-art-item svg { display: block; width: 100%; height: 100%; }
+.relic-inspect-emoji .code-art-item { width: 96px; height: 96px; }
+.starting-relic-emoji .code-art-item { width: 2.6rem; height: 2.6rem; }
+
+/* Match the painted relic sizes on the compact combat HUD and landscape character cards. */
+@media (max-width: 600px), (max-height: 500px) and (orientation: landscape) {
+  .combat-hud-relics .relic-badge .code-art-item { width: 32px; height: 32px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .character-screen .character-card .starting-relic-emoji .code-art-item { width: 1.6rem; height: 1.6rem; }
+}
