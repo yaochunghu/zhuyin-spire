@@ -60,7 +60,7 @@ function isCastFace(id: CodeDrawnRecipeId): id is CastFaceId {
 }
 
 /** Live text centred in a slot, in the recipe's own units. Never pencilled. */
-function addSlotText(svg: SVGSVGElement, slot: TextSlot, text: string): void {
+export function addSlotText(svg: SVGSVGElement, slot: TextSlot, text: string): void {
   const [x, y, width, height] = slot.box;
   const label = document.createElementNS(SVG_NS, 'text');
   const attributes: Record<string, string | number> = {
@@ -120,10 +120,8 @@ function drawCastFace(id: CastFaceId, draw: DrawFigure): SVGSVGElement {
   return svg;
 }
 
-function drawCampfire(heal: string | undefined, draw: DrawFigure): SVGSVGElement {
-  const svg = draw(CAMPFIRE, SCREEN_PARTS);
+export function addCampfireHeal(svg: SVGSVGElement, heal: string | undefined): void {
   if (heal) addSlotText(svg, CAMPFIRE.slots.heal!, heal);
-  return svg;
 }
 
 /** End screen art with the 共鳴武者 in its hero slot (same placement as the slice's end view). */
@@ -157,8 +155,6 @@ export function drawChrome(
   switch (id) {
     case 'title.mark':
       return drawTitleMark();
-    case 'campfire':
-      return drawCampfire(options.value, draw);
     case 'end.screen':
       return drawEndScreen(options.variant, options.value);
     case 'sticker.frame':

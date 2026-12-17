@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import hashes from './act1-enemy-hashes.json';
-import { ACT1_ENEMY_IDS, resolveArt } from '../../src/ui/artLookup';
+import partAHashes from './parta-art-hashes.json';
+import { resolveArt } from '../../src/ui/artLookup';
 import { act1EnemySvg } from '../../src/ui/codeArt';
 
 const dir = 'src/assets/art/code/enemies/act1';
@@ -11,7 +12,9 @@ const themes = ['light', 'dark'] as const;
 
 describe('Act 1 enemy code art', () => {
   it('ships the exact manifest files with semantic roles and no scripts', () => {
-    expect(readdirSync(dir).sort()).toEqual(Object.keys(hashes).sort());
+    const prefix = dir + '/';
+    const partAFiles = Object.keys(partAHashes).filter((path) => path.startsWith(prefix)).map((path) => path.slice(prefix.length));
+    expect(readdirSync(dir).sort()).toEqual([...Object.keys(hashes), ...partAFiles].sort());
     expect(Object.keys(hashes)).toHaveLength(66);
     for (const [file, hash] of Object.entries(hashes)) {
       const bytes = readFileSync(`${dir}/${file}`);
@@ -22,7 +25,9 @@ describe('Act 1 enemy code art', () => {
   });
 
   it('selects each enemy, pose and theme and keeps the default fallback', () => {
-    for (const id of ACT1_ENEMY_IDS) {
+    const ids = [...new Set(Object.keys(hashes).map((file) => file.split('_')[0]!))];
+    expect(ids).toHaveLength(11);
+    for (const id of ids) {
       const ref = { kind: 'enemy', id } as const;
       expect(resolveArt(ref, 'shipped', { policy: 'code' })).toEqual({ source: 'svg', recipe: `enemy.act1.${id}` });
       expect(resolveArt(ref, 'shipped', { policy: 'default' }).source).not.toBe('svg');

@@ -393,7 +393,7 @@ async function playPlayerStrike(
       if (impact.hpDamage >= 5) sfx.enemyHitHeavy();
       else sfx.enemyHit();
       if (target.emoji) {
-        setEnemyCodeArtPose(target.emoji, 'hurt');
+        setEnemyCodeArtPose(target.emoji, impact.hpDamage >= 5 && target.emoji.querySelector('[data-code-art="enemy.act1.boss1"]') ? 'bigHit' : 'hurt');
         target.emoji.classList.remove('enemy-flinch', 'enemy-impact');
         void target.emoji.offsetWidth;
         target.emoji.classList.add('enemy-impact', 'enemy-flinch');
