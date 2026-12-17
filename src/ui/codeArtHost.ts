@@ -18,7 +18,7 @@ export type CodeArtState = 'next' | 'current' | 'done' | 'locked';
 /** What a drawing needs besides its recipe id. */
 export interface CodeArtBuildOptions {
   /** Combat enemy pose. */
-  pose?: 'idle' | 'hurt' | 'bigHit' | 'defeated';
+  pose?: 'idle' | 'hurt' | 'bigHit' | 'defeated' | 'attack' | 'defend' | 'cast' | 'scuffed' | 'beaten' | 'faint';
   /** Map node state. */
   state?: CodeArtState;
   /** End-screen pose. */
@@ -101,13 +101,20 @@ export function hydrateCodeArt(root: ParentNode): void {
 /** Redraw themed SVG slots after the effective colour theme changes. */
 export function refreshCodeArtEnemies(root: ParentNode): void {
   if (!host) return;
-  for (const slot of root.querySelectorAll<HTMLElement>('[data-code-art^="enemy.act1."], [data-code-art="campfire"], [data-code-art^="relic."], [data-code-art^="potion."]')) hydrateSlot(slot, host);
+  for (const slot of root.querySelectorAll<HTMLElement>('[data-code-art^="enemy.act1."], [data-code-art="campfire"], [data-code-art^="relic."], [data-code-art^="potion."], [data-code-art="hero.rurik"]')) hydrateSlot(slot, host);
 }
 
 /** Change a combat pose in place without remounting the battlefield. */
 export function setEnemyCodeArtPose(root: ParentNode | null, pose: NonNullable<CodeArtBuildOptions['pose']>): void {
   const slot = root?.querySelector<HTMLElement>('[data-code-art^="enemy.act1."]');
   if (!slot || !host) return;
+  slot.dataset.codeArtPose = pose;
+  hydrateSlot(slot, host);
+}
+
+/** Change the shipped hero drawing without remounting combat. */
+export function setHeroCodeArtPose(slot: HTMLElement, pose: NonNullable<CodeArtBuildOptions['pose']>): void {
+  if (slot.dataset.codeArt !== 'hero.rurik' || !host) return;
   slot.dataset.codeArtPose = pose;
   hydrateSlot(slot, host);
 }

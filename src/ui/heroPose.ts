@@ -3,6 +3,7 @@
  * remounts combat mid-FX), then returns to the HP still in `data-base-src`.
  */
 
+import { setHeroCodeArtPose, type CodeArtBuildOptions } from './codeArtHost';
 import { gameplayMs } from '../game/settings';
 import type { CardType } from '../data/cards';
 import type { ArtAssetKey } from './assets';
@@ -47,7 +48,19 @@ export function flashHeroPose(pose: TransientHeroPose, root: ParentNode = docume
   if (prefersReducedMotion()) return;
   const wrapper = root.querySelector<HTMLElement>(HERO_ART_SELECTOR);
   const image = wrapper?.querySelector<HTMLImageElement>('img');
-  if (!wrapper || !image || wrapper.dataset.heroBase === 'faint') return;
+  if (!wrapper || wrapper.dataset.heroBase === 'faint') return;
+  if (!image) {
+    if (wrapper.dataset.codeArt !== 'hero.rurik') return;
+    window.clearTimeout(poseTimer);
+    wrapper.dataset.heroPose = pose;
+    setHeroCodeArtPose(wrapper, pose);
+    poseTimer = window.setTimeout(() => {
+      if (wrapper.dataset.heroPose !== pose) return;
+      delete wrapper.dataset.heroPose;
+      setHeroCodeArtPose(wrapper, (wrapper.dataset.heroBasePose ?? 'idle') as NonNullable<CodeArtBuildOptions['pose']>);
+    }, gameplayMs(HERO_POSE_MS));
+    return;
+  }
 
   window.clearTimeout(poseTimer);
   wrapper.dataset.heroPose = pose;

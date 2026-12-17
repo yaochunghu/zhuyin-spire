@@ -5,13 +5,14 @@
  * recipes; nothing here is new art.
  */
 import '../styles/code-art.css';
-import { renderArt, type ArtFigure, type ArtRecipe, type PartTable } from '../slice/render/artTree';
+import heroRurik from '../assets/art/code/hero/portc/hero.rurik.json';
+import heroParts from '../assets/art/code/hero/portc/parts.json';
+import { renderArt, partTable, type ArtFigure, type ArtRecipe, type PartTable } from '../slice/render/artTree';
 import { applyTheme } from '../slice/render/theme';
 import { createSettingsStore } from '../slice/shell/settings';
 import { effectiveTheme } from '../slice/shell/theme';
 import {
   FRAME_RECIPES,
-  HERO_RECIPES,
   MONSTER_RECIPES,
   PACKS,
   type FrameKind,
@@ -79,8 +80,8 @@ function tickAnimated(time: number): void {
 }
 
 /** Draw a recipe. Idle loops run unless the device asks for reduced motion. */
-function drawFigure(recipe: ArtRecipe, parts: PartTable): SVGSVGElement {
-  const figure = renderArt(recipe, parts);
+function drawFigure(recipe: ArtRecipe, parts: PartTable, pose?: string): SVGSVGElement {
+  const figure = renderArt(recipe, parts, { pose });
   figure.svg.setAttribute('aria-hidden', 'true');
   figure.svg.setAttribute('focusable', 'false');
   if (!recipe.idle?.length) return figure.svg;
@@ -139,7 +140,7 @@ export function buildCodeArt(id: CodeDrawnRecipeId, options: CodeArtBuildOptions
     return result;
   }
   if (isIn(MONSTER_RECIPES, id)) return drawFigure(MONSTER_RECIPES[id], PACKS.monsters);
-  if (isIn(HERO_RECIPES, id)) return drawFigure(HERO_RECIPES[id], PACKS.hero);
+  if (id === 'hero.rurik') return drawFigure(heroRurik as unknown as ArtRecipe, partTable(heroParts), options.pose ?? 'idle');
   const frame = FRAME_BY_ID[id as UiArtId];
   if (frame) return drawCardFrame(frame);
   const node = NODE_BY_ID[id as UiArtId];
