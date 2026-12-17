@@ -324,3 +324,7 @@ register the recipe in `src/slice/ui/battleModel.ts`. The unit test
 `tests/unit/art-lookup.test.ts` fails if any id in `src/data` has no SVG, webp
 or emoji, or if a recipe id has no recipe. To move the shipped game onto SVG
 later, change the `shipped` branch of `resolveArt`; no caller changes.
+
+### Act I enemy code art
+
+The opt-in `?art=code` host loads 66 original SVGs from `src/assets/art/code/enemies/act1/`: idle, hurt, and defeated poses in light and dark for drumlet, echoBug, eliteArmor, eliteBee, eliteBoom, eliteChorus, ember, fang, fangSoft, slime, and tutorialSlime. The default game retains its painted fallbacks.

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" width="240" height="220" data-theme="dark" data-surface="ground" data-budget="30" data-enemy="eliteArmor" data-pose="idle">
+<title>eliteArmor idle (dark)</title>
+<g id="eliteArmor" data-budget="30" transform="translate(120 210)">
+  <ellipse cx="6" cy="0" rx="100" ry="6" data-kind="deco" data-fill-role="shadow" fill="#000000" opacity="0.5"/>
+  <g id="eliteArmor-pose">
+  <path d="M-40 -30 L-40 -10 A10 10 0 0 0 -20 -10 L-20 -30 A10 10 0 0 0 -40 -30 Z" data-kind="figure-outline" data-fill-role="figure.garden" fill="#b2dbc3" data-stroke-role="line.figureOutline" stroke="#7a6290" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 -30 L34 -10 A10 10 0 0 0 54 -10 L54 -30 A10 10 0 0 0 34 -30 Z" data-kind="figure-outline" data-fill-role="figure.garden" fill="#b2dbc3" data-stroke-role="line.figureOutline" stroke="#7a6290" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="6" cy="-78" rx="88" ry="68" data-kind="figure-outline" data-fill-role="figure.garden" fill="#b2dbc3" data-stroke-role="line.figureOutline" stroke="#7a6290" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-54 -48 Q6 -32 68 -50 M46 -98 Q60 -74 52 -48" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" data-over="figure.garden"/>
+  <circle cx="-34" cy="-184" r="10" data-kind="figure-outline" data-fill-role="button.primary.face" fill="#e4b84c" data-stroke-role="line.figureOutline" stroke="#7a6290" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40" cy="-184" r="10" data-kind="figure-outline" data-fill-role="button.primary.face" fill="#e4b84c" data-stroke-role="line.figureOutline" stroke="#7a6290" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-66 -128 C-66 -170 -34 -192 4 -192 C42 -192 74 -170 74 -128 Z" data-kind="figure-outline" data-fill-role="figure.garden" fill="#b2dbc3" data-stroke-role="line.figureOutline" stroke="#7a6290" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4 -190 Q10 -160 4 -134" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" data-over="figure.garden"/>
+  <path d="M-66 -136 H74 C78.42 -136 82 -132.42 82 -128 V-128 C82 -123.58 78.42 -120 74 -120 H-66 C-70.42 -120 -74 -123.58 -74 -128 V-128 C-74 -132.42 -70.42 -136 -66 -136 Z" data-kind="figure-outline" data-fill-role="button.primary.face" fill="#e4b84c" data-stroke-role="line.figureOutline" stroke="#7a6290" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 -168 C50.33 -171 61.33 -177.67 66 -178 C70.67 -178.33 78.33 -173 78 -170 C77.67 -167 68.67 -160.33 64 -160 C59.33 -159.67 49.67 -165 50 -168 Z" data-kind="detail" data-fill-role="figure.leaf" fill="#88c8a2" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.leaf"/>
+  <path d="M44 -186 C46 -188.67 49.33 -194 52 -194 C54.67 -194 58 -189 60 -186 C62 -183 64.67 -179 64 -176 C63.33 -173 59 -169 56 -168 C53 -167 48.67 -168.33 46 -170 C43.33 -171.67 40.33 -175.33 40 -178 C39.67 -180.67 42 -183.33 44 -186 Z" data-kind="figure-outline" data-fill-role="figure.blush" fill="#e8b3a7" data-stroke-role="line.figureOutline" stroke="#7a6290" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="-180" r="3.2" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.blush"/>
+  <ellipse cx="-44" cy="-100" rx="12.15" ry="13.5" data-kind="detail" data-fill-role="figure.eyeWhite" fill="#f7f1e6" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" data-over="figure.garden"/>
+  <circle cx="-46.97" cy="-98.65" r="6.21" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.eyeWhite"/>
+  <circle cx="-48.99" cy="-100.81" r="2.29" data-kind="fill" data-fill-role="figure.eyeWhite" fill="#f7f1e6"/>
+  <ellipse cx="-12" cy="-102" rx="12.15" ry="13.5" data-kind="detail" data-fill-role="figure.eyeWhite" fill="#f7f1e6" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" data-over="figure.garden"/>
+  <circle cx="-14.97" cy="-100.65" r="6.21" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.eyeWhite"/>
+  <circle cx="-17" cy="-102.81" r="2.29" data-kind="fill" data-fill-role="figure.eyeWhite" fill="#f7f1e6"/>
+  <path d="M-53.6 -116.8 Q-44 -119.8 -34.4 -112.6 M-21.6 -118.8 Q-12 -121.8 -2.4 -114.6" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" data-over="figure.garden"/>
+  <path d="M-37.5 -75.5 Q-30 -79.5 -22.5 -75.5" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.garden"/>
+  <ellipse cx="-62" cy="-82" rx="7" ry="4" data-kind="fill" data-fill-role="figure.blush" fill="#e8b3a7"/>
+  <circle cx="-56" cy="-50" r="46" data-kind="figure-outline" data-fill-role="button.primary.face" fill="#e4b84c" data-stroke-role="line.figureOutline" stroke="#7a6290" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="-56" cy="-50" r="38" data-kind="detail" fill="none" data-stroke-role="ink.onPrimary" stroke="#22112e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" data-over="button.primary.face"/>
+  <path d="M-65 -67 A9 9 0 1 1 -47 -67 A9 9 0 1 1 -65 -67 Z M-48.83 -55.25 A9 9 0 1 1 -30.83 -55.25 A9 9 0 1 1 -48.83 -55.25 Z M-55.01 -36.25 A9 9 0 1 1 -37.01 -36.25 A9 9 0 1 1 -55.01 -36.25 Z M-74.99 -36.25 A9 9 0 1 1 -56.99 -36.25 A9 9 0 1 1 -74.99 -36.25 Z M-81.17 -55.25 A9 9 0 1 1 -63.17 -55.25 A9 9 0 1 1 -81.17 -55.25 Z" data-kind="detail" fill="none" data-stroke-role="ink.onPrimary" stroke="#22112e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" data-over="button.primary.face"/>
+  <circle cx="-56" cy="-50" r="7.5" data-kind="detail" data-fill-role="figure.blush" fill="#e8b3a7" data-stroke-role="ink.onPrimary" stroke="#22112e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" data-over="button.primary.face"/>
+</g>
+</g>
+</svg>

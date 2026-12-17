@@ -45,6 +45,13 @@ export type ArtRef =
 
 export type MonsterRecipeId = 'monster.slime' | 'monster.bat' | 'monster.rock' | 'monster.guardian';
 export type HeroRecipeId = 'hero.rurik';
+export type Act1EnemyId = 'drumlet' | 'echoBug' | 'eliteArmor' | 'eliteBee' | 'eliteBoom' | 'eliteChorus' | 'ember' | 'fang' | 'fangSoft' | 'slime' | 'tutorialSlime';
+export type Act1EnemyRecipeId = `enemy.act1.${Act1EnemyId}`;
+
+export const ACT1_ENEMY_IDS: readonly Act1EnemyId[] = [
+  'drumlet', 'echoBug', 'eliteArmor', 'eliteBee', 'eliteBoom', 'eliteChorus',
+  'ember', 'fang', 'fangSoft', 'slime', 'tutorialSlime',
+];
 
 /**
  * Code-drawn screen chrome (not content): map node icons, intent chips, card
@@ -71,7 +78,7 @@ export type UiArtId =
   | 'campfire'
   | 'end.screen'
   | 'sticker.frame';
-export type CodeDrawnRecipeId = MonsterRecipeId | HeroRecipeId | UiArtId;
+export type CodeDrawnRecipeId = MonsterRecipeId | HeroRecipeId | UiArtId | Act1EnemyRecipeId;
 
 /**
  * 'default' is today's shipped game (webp, then emoji). 'code' is the
@@ -223,6 +230,10 @@ export function resolveArt(
   options: { dev?: boolean; policy?: ShippedArtPolicy } = {},
 ): ResolvedArt {
   const sources = lookupArt(ref);
+  if (surface === 'shipped' && (options.policy ?? getShippedArtPolicy()) === 'code' &&
+      ref.kind === 'enemy' && ACT1_ENEMY_IDS.includes(ref.id as Act1EnemyId)) {
+    return { source: 'svg', recipe: `enemy.act1.${ref.id as Act1EnemyId}` };
+  }
   const dev = options.dev ?? import.meta.env.DEV;
 
   if (surface === 'slice') {

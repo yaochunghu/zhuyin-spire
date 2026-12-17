@@ -58,7 +58,7 @@ describe('shipped code art', () => {
       const { source } = resolveArt({ kind: 'asset', key }, 'shipped', { policy: 'code' });
       expect(source).toBe('image');
     }
-    expect(resolveArt({ kind: 'enemy', id: 'ember' }, 'shipped', { policy: 'code' }).source).toBe('image');
+    expect(resolveArt({ kind: 'enemy', id: 'ember' }, 'shipped', { policy: 'code' }).source).toBe('svg');
     expect(resolveArt({ kind: 'enemy', id: 'unknown' }, 'shipped', { policy: 'code' })).toEqual({ source: 'none' });
   });
 

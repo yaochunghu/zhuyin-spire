@@ -18,9 +18,9 @@ import {
 } from '../slice/ui/battleModel';
 import { renderNodeIcon } from '../slice/ui/slots';
 import type { NodeKind } from '../slice/ui/nodeState';
-import type { CodeDrawnRecipeId, UiArtId } from './artLookup';
+import { ACT1_ENEMY_IDS, type CodeDrawnRecipeId, type UiArtId } from './artLookup';
 import { drawChrome } from './codeArtChrome';
-import { setCodeArtHost, type CodeArtBuildOptions } from './codeArtHost';
+import { refreshCodeArtEnemies, setCodeArtHost, type CodeArtBuildOptions } from './codeArtHost';
 
 const FRAME_BY_ID: Partial<Record<UiArtId, FrameKind>> = {
   'frame.attack': 'attack',
@@ -36,6 +36,7 @@ const NODE_BY_ID: Partial<Record<UiArtId, NodeKind>> = {
 
 /** Every recipe id the host can draw. A test checks it against the lookup's ids. */
 export const CODE_ART_RECIPES: readonly CodeDrawnRecipeId[] = [
+  ...ACT1_ENEMY_IDS.map((id) => `enemy.act1.${id}` as const),
   'monster.slime',
   'monster.bat',
   'monster.rock',
@@ -104,8 +105,26 @@ function isIn<T extends object>(table: T, key: string): key is Extract<keyof T, 
   return Object.hasOwn(table, key);
 }
 
+const enemySvgs = import.meta.glob<string>('../assets/art/code/enemies/act1/*.svg', { eager: true, query: '?raw', import: 'default' });
+
+/** Select an enemy SVG, falling back to its idle pose when necessary. */
+export function act1EnemySvg(id: string, pose: NonNullable<CodeArtBuildOptions['pose']>, theme: 'light' | 'dark', files = enemySvgs): string | undefined {
+  const path = (name: string): string => `../assets/art/code/enemies/act1/${id}_${name}_${theme}.svg`;
+  return files[path(pose)] ?? files[path('idle')];
+}
+
 /** A fresh drawing for a recipe id, or null when there is none. */
 export function buildCodeArt(id: CodeDrawnRecipeId, options: CodeArtBuildOptions): SVGSVGElement | null {
+  if (id.startsWith('enemy.act1.')) {
+    const theme = document.documentElement.dataset.codeArtTheme === 'dark' ? 'dark' : 'light';
+    const markup = act1EnemySvg(id.slice('enemy.act1.'.length), options.pose ?? 'idle', theme);
+    if (!markup) return null;
+    const svg = new DOMParser().parseFromString(markup, 'image/svg+xml').documentElement;
+    if (svg.localName !== 'svg') return null;
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    return document.importNode(svg, true) as unknown as SVGSVGElement;
+  }
   if (isIn(MONSTER_RECIPES, id)) return drawFigure(MONSTER_RECIPES[id], PACKS.monsters);
   if (isIn(HERO_RECIPES, id)) return drawFigure(HERO_RECIPES[id], PACKS.hero);
   const frame = FRAME_BY_ID[id as UiArtId];
@@ -129,6 +148,7 @@ function watchColourRoles(): void {
     applyTheme(document.documentElement, theme);
     // Lets code-art.css recolour shipped glyphs (card and cast key 注音) for the dark roles.
     document.documentElement.dataset.codeArtTheme = theme;
+    refreshCodeArtEnemies(document);
   };
   dark.addEventListener('change', apply);
   store.subscribe(apply);

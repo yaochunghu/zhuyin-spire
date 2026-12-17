@@ -17,6 +17,8 @@ export type CodeArtState = 'next' | 'current' | 'done' | 'locked';
 
 /** What a drawing needs besides its recipe id. */
 export interface CodeArtBuildOptions {
+  /** Combat enemy pose. */
+  pose?: 'idle' | 'hurt' | 'defeated';
   /** Map node state. */
   state?: CodeArtState;
   /** End-screen pose. */
@@ -65,6 +67,7 @@ export function codeArtSlotHtml(
   const attributes = [
     `class="${classes}"`,
     `data-code-art="${recipe}"`,
+    options.pose ? `data-code-art-pose="${options.pose}"` : '',
     options.state ? `data-code-art-state="${options.state}"` : '',
     options.variant ? `data-code-art-variant="${options.variant}"` : '',
     options.value ? `data-code-art-value="${escapeAttribute(options.value)}"` : '',
@@ -76,6 +79,7 @@ export function codeArtSlotHtml(
 function hydrateSlot(slot: HTMLElement, codeArtHost: CodeArtHost): void {
   const recipe = slot.dataset.codeArt as CodeDrawnRecipeId;
   const svg = codeArtHost.build(recipe, {
+    pose: slot.dataset.codeArtPose as CodeArtBuildOptions['pose'],
     state: slot.dataset.codeArtState as CodeArtState | undefined,
     variant: slot.dataset.codeArtVariant as CodeArtBuildOptions['variant'],
     value: slot.dataset.codeArtValue,
@@ -92,4 +96,18 @@ export function hydrateCodeArt(root: ParentNode): void {
   if (!host) return;
   const pending = root.querySelectorAll<HTMLElement>('[data-code-art]:not([data-code-art-ready])');
   for (const slot of pending) hydrateSlot(slot, host);
+}
+
+/** Redraw installed enemy slots after the effective colour theme changes. */
+export function refreshCodeArtEnemies(root: ParentNode): void {
+  if (!host) return;
+  for (const slot of root.querySelectorAll<HTMLElement>('[data-code-art^="enemy.act1."]')) hydrateSlot(slot, host);
+}
+
+/** Change a combat pose in place without remounting the battlefield. */
+export function setEnemyCodeArtPose(root: ParentNode | null, pose: NonNullable<CodeArtBuildOptions['pose']>): void {
+  const slot = root?.querySelector<HTMLElement>('[data-code-art^="enemy.act1."]');
+  if (!slot || !host) return;
+  slot.dataset.codeArtPose = pose;
+  hydrateSlot(slot, host);
 }

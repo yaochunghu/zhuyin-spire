@@ -11,6 +11,7 @@ import { sfx } from '../game/audio';
 import { getRelic } from '../data/relics';
 import type { TransientHeroPose } from './damageStage';
 import { flashHeroPose } from './heroPose';
+import { setEnemyCodeArtPose } from './codeArtHost';
 import {
   gameplayMs,
   loadGameSettings,
@@ -392,6 +393,7 @@ async function playPlayerStrike(
       if (impact.hpDamage >= 5) sfx.enemyHitHeavy();
       else sfx.enemyHit();
       if (target.emoji) {
+        setEnemyCodeArtPose(target.emoji, 'hurt');
         target.emoji.classList.remove('enemy-flinch', 'enemy-impact');
         void target.emoji.offsetWidth;
         target.emoji.classList.add('enemy-impact', 'enemy-flinch');
@@ -403,6 +405,7 @@ async function playPlayerStrike(
       }
       spawnFloat(target.emoji, `-${impact.hpDamage}`, 'strike-float-hurt');
       await sleep(impact.killed ? 260 : 180);
+      setEnemyCodeArtPose(target.emoji, impact.killed ? 'defeated' : 'idle');
     }
   }
 }
