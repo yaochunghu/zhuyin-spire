@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" data-theme="light" data-surface="card.paper" data-budget="10" data-item="pict_19" data-kind-item="picture">
+<title>pict_19 (light)</title>
+<g id="pict_19" data-budget="10">
+  <path d="M46 66 C26 66 20 48 25 32 C29 18 44 14 50 22 C54 27 50 35 43 34 C37 33 37 42 44 48 C49 52 50 60 46 66 Z" data-kind="object-outline" data-fill-role="figure.cloth" fill="#fbf3e2" data-stroke-role="line" stroke="#3b2644" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 68 C45 54 50 44 56 40 C55 31 58 24 65 23 L68 15 L73 24 C79 26 83 32 82 39 C81 44 76 47 73 48 C77 54 78 64 74 71 C70 75 50 75 46 68 Z" data-kind="object-outline" data-fill-role="figure.cloth" fill="#fbf3e2" data-stroke-role="line" stroke="#3b2644" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M73 30 A2.2 2.4 0 1 0 73 34.8 A2.2 2.4 0 1 0 73 30 Z M81 36 A1.6 1.6 0 1 0 81 39.2 A1.6 1.6 0 1 0 81 36 Z" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.cloth"/>
+  <ellipse cx="87" cy="55" rx="6" ry="7" data-kind="object-outline" data-fill-role="button.primary.face" fill="#ffe494" data-stroke-role="line" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M81 51 C81 45 93 45 93 51 Z" data-kind="accent" data-fill-role="figure.hair" fill="#3b2644"/>
+  <path d="M72 52 Q78 55 81 54" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.cloth"/>
+</g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" data-theme="light" data-surface="card.paper" data-budget="10" data-item="pict_11" data-kind-item="picture">
+<title>pict_11 (light)</title>
+<g id="pict_11" data-budget="10">
+  <path d="M41 30 L50 16 H70 L79 30 V76 H41 Z" data-kind="object-outline" data-fill-role="figure.eyeWhite" fill="#ffffff" data-stroke-role="line" stroke="#3b2644" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M41 30 H79 M50 16 V11 H70 V16 M60 16 V30" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.eyeWhite"/>
+  <path d="M42 36 H78 V48 H42 Z" data-kind="accent" data-fill-role="hud.block" fill="#5e8fa8"/>
+  <path d="M48 56 C49 54.17 53 52.67 55 53 C57 53.33 59.67 56 60 58 C60.33 60 58.83 64 57 65 C55.17 66 50.5 65.5 49 64 C47.5 62.5 47 57.83 48 56 Z" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.eyeWhite"/>
+  <path d="M66 61 C67.17 59.83 70.67 58.33 72 59 C73.33 59.67 74.5 63.33 74 65 C73.5 66.67 70.5 68.83 69 69 C67.5 69.17 65.5 67.33 65 66 C64.5 64.67 64.83 62.17 66 61 Z" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.eyeWhite"/>
+</g>
+</svg>

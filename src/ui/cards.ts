@@ -114,9 +114,13 @@ export function cardFaceHtml(
   const desc = formatCardDescription(def);
   const job = jobLabel(def.job);
   const art = cardArtHtml(def.id);
+  const picture = resolveArt({ kind: 'card', id: def.id }, 'shipped');
+  const pictureSlot = picture.source === 'svg' && picture.recipe.startsWith('card.')
+    ? codeArtSlotHtml(picture.recipe, emoji, { className: 'code-art-card-picture' })
+    : null;
   // The hidden spacer keeps the art box the same size as the emoji face, so
   // hand, reward and shop layouts do not move when a card gains art.
-  const artSlot = art
+  const artSlot = art || pictureSlot
     ? `<div class="card-art has-art">
       <div class="card-art-spacer" aria-hidden="true">
         <div class="zhuyin">${cardOperatorGlyph(def)}</div>
@@ -124,7 +128,7 @@ export function cardFaceHtml(
       </div>
       <div class="card-art-window">
         <div class="card-art-frame">
-          ${art}
+          ${art ?? pictureSlot}
           <div class="card-art-badge">${cardOperatorGlyph(def)}</div>
         </div>
       </div>

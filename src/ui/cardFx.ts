@@ -11,7 +11,7 @@ import { sfx } from '../game/audio';
 import { getRelic } from '../data/relics';
 import type { TransientHeroPose } from './damageStage';
 import { flashHeroPose } from './heroPose';
-import { setEnemyCodeArtPose } from './codeArtHost';
+import { hydrateCodeArt, setEnemyCodeArtPose } from './codeArtHost';
 import {
   gameplayMs,
   loadGameSettings,
@@ -89,6 +89,7 @@ function flyOne(
     el.style.top = '0';
     el.style.opacity = '1';
     document.body.appendChild(el);
+    hydrateCodeArt(el);
 
     const x0 = from.x - CARD_W / 2;
     const y0 = from.y - CARD_H / 2;

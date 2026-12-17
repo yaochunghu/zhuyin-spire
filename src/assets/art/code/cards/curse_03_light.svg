@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" data-theme="light" data-surface="card.paper" data-budget="10" data-item="curse_03" data-kind-item="curse">
+<title>curse_03 (light)</title>
+<g id="curse_03" data-budget="10">
+  <circle cx="58" cy="46" r="24" data-kind="object-outline" data-fill-role="figure.face" fill="#fffaf0" data-stroke-role="line" stroke="#3b2644" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 37 L52 33 M72 37 L64 33" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-over="figure.face"/>
+  <path d="M49 42 A2.3 2.5 0 1 0 49 47 A2.3 2.5 0 1 0 49 42 Z M67 42 A2.3 2.5 0 1 0 67 47 A2.3 2.5 0 1 0 67 42 Z" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.face"/>
+  <ellipse cx="58" cy="56" rx="4.2" ry="4.8" data-kind="detail" data-fill-role="figure.blush" fill="#f0c1bb" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.face"/>
+  <path d="M42 50 A3.5 2.2 0 1 0 42 54.4 A3.5 2.2 0 1 0 42 50 Z M74 50 A3.5 2.2 0 1 0 74 54.4 A3.5 2.2 0 1 0 74 50 Z" data-kind="fill" data-fill-role="figure.blush" fill="#f0c1bb"/>
+  <path d="M86 24 C86 24 80 34 80 38 A6 6 0 0 0 92 38 C92 34 86 24 86 24 Z" data-kind="accent" data-fill-role="figure.star.blue" fill="#5b8aa2"/>
+</g>
+</svg>

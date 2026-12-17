@@ -13,6 +13,7 @@ import { lockPageScroll, trapModalFocus, createModalShell, showModalShell, dismi
 import { FIRST_CHARACTER_ID, getPlayableCharacter } from '../data/characters';
 import { getActiveCharacter } from '../game/state';
 import { run } from './runtime';
+import { hydrateCodeArt } from './codeArtHost';
 
 let bodyRoot: HTMLDialogElement | null = null;
 
@@ -387,6 +388,7 @@ export function renderDeckViewer(onClose: () => void): HTMLElement {
       onClose();
     });
     overlay.appendChild(close);
+    hydrateCodeArt(overlay);
   };
 
   rebuild();
@@ -421,5 +423,6 @@ export function openDeckViewer(): void {
     trapModalFocus(bodyRoot!, event);
   });
   showModalShell(bodyRoot, close);
+  hydrateCodeArt(bodyRoot);
   bodyRoot.querySelector<HTMLButtonElement>('.designer-tabs button')?.focus();
 }

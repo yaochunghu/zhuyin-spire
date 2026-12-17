@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" data-theme="dark" data-surface="card.paper" data-budget="10" data-item="pict_25" data-kind-item="picture">
+<title>pict_25 (dark)</title>
+<g id="pict_25" data-budget="10">
+  <path d="M71 21 H88 C91 21 91 27 87 28 L71 28 Z" data-kind="object-outline" data-fill-role="button.primary.face" fill="#e4b84c" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66 15 C59 15 55 21 56 29 C57 39 63 45 55 51 C44 51 31 53 24 61 C22 65 27 73 44 74 H66 C78 74 84 67 82 59 C80 52 72 50 67 48 C70 40 67 32 68 27 C72 26 73 20 71 17 C70 16 68 15 66 15 Z" data-kind="object-outline" data-fill-role="figure.eyeWhite" fill="#f7f1e6" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="66" cy="22" r="2.2" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.eyeWhite"/>
+  <path d="M38 61 C47 68 63 68 71 60" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.eyeWhite"/>
+</g>
+</svg>

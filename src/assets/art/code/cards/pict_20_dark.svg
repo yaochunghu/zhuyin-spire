@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" data-theme="dark" data-surface="card.paper" data-budget="10" data-item="pict_20" data-kind-item="picture">
+<title>pict_20 (dark)</title>
+<g id="pict_20" data-budget="10">
+  <path d="M32 54 C24 54 20 48 21 41 C22 34 28 30 35 31 C38 20 48 15 59 16 C69 17 76 23 78 31 C86 30 94 35 95 43 C96 50 90 54 82 54 Z" data-kind="accent" data-fill-role="figure.hair" fill="#8f739f"/>
+  <path d="M41 29 C45 23 53 21 60 22 C54 24 47 26 43 31 Z" data-kind="fill" data-fill-role="figure.face" fill="#f1e3cf"/>
+  <path d="M42 60 C42 60 37 68 37 72 A5 5 0 0 0 47 72 C47 68 42 60 42 60 Z" data-kind="accent" data-fill-role="hud.block" fill="#75b9d4"/>
+  <path d="M60 63 C60 63 55 71 55 75 A5 5 0 0 0 65 75 C65 71 60 63 60 63 Z" data-kind="accent" data-fill-role="hud.block" fill="#75b9d4"/>
+  <path d="M78 60 C78 60 73 68 73 72 A5 5 0 0 0 83 72 C83 68 78 60 78 60 Z" data-kind="accent" data-fill-role="hud.block" fill="#75b9d4"/>
+</g>
+</svg>

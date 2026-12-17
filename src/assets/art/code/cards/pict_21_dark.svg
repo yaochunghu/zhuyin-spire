@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" data-theme="dark" data-surface="card.paper" data-budget="10" data-item="pict_21" data-kind-item="picture">
+<title>pict_21 (dark)</title>
+<g id="pict_21" data-budget="10">
+  <path d="M22 29 L38 43 C46 28 65 23 81 31 C90 36 95 42 96 46 C95 50 90 56 81 61 C65 69 46 64 38 49 L22 63 C26 52 26 40 22 29 Z" data-kind="object-outline" data-fill-role="figure.blush" fill="#e8b3a7" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="42" r="2.8" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.blush"/>
+  <path d="M87 50 Q91 52 94 49" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.blush"/>
+  <path d="M72 34 C68 42 68 50 72 57 M58 38 C55 43 55 49 58 54 M49 41 C47 45 47 49 49 52" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.blush"/>
+  <circle cx="104" cy="30" r="5" data-kind="object-outline" data-fill-role="figure.eyeWhite" fill="#f7f1e6" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

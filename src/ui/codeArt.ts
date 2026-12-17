@@ -19,7 +19,7 @@ import {
 } from '../slice/ui/battleModel';
 import { renderNodeIcon } from '../slice/ui/slots';
 import type { NodeKind } from '../slice/ui/nodeState';
-import { ACT1_ENEMY_IDS, PARTB_RELIC_IDS, PARTB_POTION_IDS, type CodeDrawnRecipeId, type UiArtId } from './artLookup';
+import { ACT1_ENEMY_IDS, PARTD_PICTURE_IDS, PARTB_RELIC_IDS, PARTB_POTION_IDS, type CodeDrawnRecipeId, type UiArtId } from './artLookup';
 import { addCampfireHeal, drawChrome } from './codeArtChrome';
 import { refreshCodeArtEnemies, setCodeArtHost, type CodeArtBuildOptions } from './codeArtHost';
 
@@ -37,6 +37,7 @@ const NODE_BY_ID: Partial<Record<UiArtId, NodeKind>> = {
 
 /** Every recipe id the host can draw. A test checks it against the lookup's ids. */
 export const CODE_ART_RECIPES: readonly CodeDrawnRecipeId[] = [
+  ...PARTD_PICTURE_IDS.map((id) => `card.${id}` as const),
   ...PARTB_RELIC_IDS.map((id) => `relic.${id}` as const),
   ...PARTB_POTION_IDS.map((id) => `potion.${id}` as const),
   ...ACT1_ENEMY_IDS.map((id) => `enemy.act1.${id}` as const),
@@ -108,6 +109,8 @@ function isIn<T extends object>(table: T, key: string): key is Extract<keyof T, 
   return Object.hasOwn(table, key);
 }
 
+const cardSvgs = import.meta.glob<string>('../assets/art/code/cards/*.svg', { eager: true, query: '?raw', import: 'default' });
+
 const enemySvgs = import.meta.glob<string>('../assets/art/code/enemies/act1/*.svg', { eager: true, query: '?raw', import: 'default' });
 
 const relicSvgs = import.meta.glob<string>('../assets/art/code/relics/*.svg', { eager: true, query: '?raw', import: 'default' });
@@ -123,9 +126,10 @@ export function act1EnemySvg(id: string, pose: NonNullable<CodeArtBuildOptions['
 
 /** A fresh drawing for a recipe id, or null when there is none. */
 export function buildCodeArt(id: CodeDrawnRecipeId, options: CodeArtBuildOptions): SVGSVGElement | null {
-  if (id.startsWith('enemy.act1.') || id === 'campfire' || id.startsWith('relic.') || id.startsWith('potion.')) {
+  if (id.startsWith('card.') || id.startsWith('enemy.act1.') || id === 'campfire' || id.startsWith('relic.') || id.startsWith('potion.')) {
     const theme = document.documentElement.dataset.codeArtTheme === 'dark' ? 'dark' : 'light';
-    const markup = id === 'campfire'
+    const markup = id.startsWith('card.') ? cardSvgs[`../assets/art/code/cards/${id.slice(5)}_${theme}.svg`]
+      : id === 'campfire'
       ? campfireSvgs[`../assets/art/code/rest/campfire_${theme}.svg`]
       : id.startsWith('relic.') ? relicSvgs[`../assets/art/code/relics/${id.slice(6)}_${theme}.svg`]
       : id.startsWith('potion.') ? potionSvgs[`../assets/art/code/potions/${id.slice(7)}_${theme}.svg`]

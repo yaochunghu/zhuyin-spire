@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" data-theme="dark" data-surface="card.paper" data-budget="10" data-item="pict_02" data-kind-item="picture">
+<title>pict_02 (dark)</title>
+<g id="pict_02" data-budget="10">
+  <path d="M37 40 L33 14 L53 26 C57 25 63 25 67 26 L87 14 L83 40 C86 45 86 52 84 58 C80 70 71 75 60 75 C49 75 40 70 36 58 C34 52 34 45 37 40 Z" data-kind="object-outline" data-fill-role="figure.face" fill="#f1e3cf" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39 33 L37 21 L48 28 Z M81 33 L83 21 L72 28 Z" data-kind="fill" data-fill-role="figure.blush" fill="#e8b3a7"/>
+  <path d="M49 45 A2.6 2.8 0 1 0 49 50.6 A2.6 2.8 0 1 0 49 45 Z M71 45 A2.6 2.8 0 1 0 71 50.6 A2.6 2.8 0 1 0 71 45 Z" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.face"/>
+  <path d="M57 53 H63 L60 57 Z" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.face"/>
+  <path d="M53 60 Q56.5 64 60 60 Q63.5 64 67 60" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.face"/>
+  <path d="M22 48 L39 51 M21 55 L38 55 M23 62 L39 59" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.face"/>
+  <path d="M98 48 L81 51 M99 55 L82 55 M97 62 L81 59" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.face"/>
+</g>
+</svg>

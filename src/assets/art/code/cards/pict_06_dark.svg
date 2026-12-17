@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" data-theme="dark" data-surface="card.paper" data-budget="10" data-item="pict_06" data-kind-item="picture">
+<title>pict_06 (dark)</title>
+<g id="pict_06" data-budget="10">
+  <path d="M83 45 Q103.19 62.89 76.26 61.26 Q77.89 88.19 60 68 Q42.11 88.19 43.74 61.26 Q16.81 62.89 37 45 Q16.81 27.11 43.74 28.74 Q42.11 1.81 60 22 Q77.89 1.81 76.26 28.74 Q103.19 27.11 83 45 Z" data-kind="object-outline" data-fill-role="button.primary.face" fill="#e4b84c" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 39 A2.5 2.7 0 1 0 52 44.4 A2.5 2.7 0 1 0 52 39 Z M68 39 A2.5 2.7 0 1 0 68 44.4 A2.5 2.7 0 1 0 68 39 Z" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="button.primary.face"/>
+  <path d="M52 51 Q60 58 68 51" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" data-over="button.primary.face"/>
+  <path d="M45 47 A3.2 2.2 0 1 0 45 51.4 A3.2 2.2 0 1 0 45 47 Z M75 47 A3.2 2.2 0 1 0 75 51.4 A3.2 2.2 0 1 0 75 47 Z" data-kind="fill" data-fill-role="figure.blush" fill="#e8b3a7"/>
+</g>
+</svg>
