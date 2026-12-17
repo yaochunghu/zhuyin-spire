@@ -15,12 +15,12 @@ export function sliceMathItems(cell: Cell): SliceMathItem[] {
     for (let n = lo; n <= hi; n++) for (const icon of ['⭐', '🍎'])
       items.push({ question: `${icon.repeat(n)} 有幾個？`, answer: n, operands: [n], op: 'count' });
   } else if (cell.family === 'make10' && cell.tier === 1) {
-    for (let n = 0; n <= 10; n++) {
+    for (let n = 1; n <= 9; n++) {
       items.push({ question: `10 可以分成 ${n} 和幾？`, answer: 10 - n, operands: [10, n], op: 'make10' });
       items.push({ question: `${n} 和幾合起來是 10？`, answer: 10 - n, operands: [10, n], op: 'make10' });
     }
   } else if (cell.family === 'make10') {
-    for (let n = 0; n <= 10; n++) for (const icon of ['⭐', '🍎'])
+    for (let n = 1; n <= 9; n++) for (const icon of ['⭐', '🍎'])
       items.push({ question: `${icon.repeat(n)} 有 ${n} 顆，還要幾顆才有 10 顆？`, answer: 10 - n, operands: [10, n], op: 'make10' });
   } else if (cell.family === 'add10') {
     for (let a = 0; a <= 10; a++) for (let b = 0; b + a <= 10; b++) {

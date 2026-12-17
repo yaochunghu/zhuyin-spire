@@ -229,7 +229,7 @@ export function createCastPanel(host: CastPanelHost, opts: { voice: boolean }) {
     const row = h('div', 'slice-cast-slots');
     row.setAttribute('aria-label', REUSED_VS05.spellArea);
     row.dataset.battle = 'slots';
-    const reveal = phase === 'wrong' || (single() && phase === 'retry');
+    const reveal = phase === 'wrong';
     const shown = reveal ? prompt.answerTokens : tapped.map((t) => t.token);
     if (reveal) {
       row.dataset.cast = 'reveal';
@@ -468,7 +468,7 @@ export function createCastPanel(host: CastPanelHost, opts: { voice: boolean }) {
       phase = 'retry';
       tapped = [];
       draw('again');
-      if (opts.voice) speakCue(speakableMathQuestion(prompt.correctionText), { onEnd: speakingUntil() });
+      if (opts.voice) speakCue('再數數看', { onEnd: speakingUntil() });
       return;
     }
     phase = outcome === 'success' ? 'right' : 'wrong';

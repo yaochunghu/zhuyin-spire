@@ -39,7 +39,7 @@ describe('VS-14 math panel DOM', () => {
     expect(panel.el.querySelector('[data-battle="skip"], timer, [role="timer"]')).toBeNull();
     const wrong = choices.find(x => x.dataset.token !== prompt.correctSpell)!;
     wrong.click();
-    expect(panel.el.querySelector('[data-cast="reveal"]')?.textContent).toContain(prompt.correctSpell);
+    expect(panel.el.querySelector('[data-cast="reveal"]')).toBeNull();
     expect(run.combat!.energy).toBe(before - 1);
     expect(run.combat!.hand.some(x => x.uid === card.uid)).toBe(false);
     const again = panel.el.querySelector<HTMLButtonElement>('[data-battle="again"]');

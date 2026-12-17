@@ -20,9 +20,12 @@ function check(id: keyof typeof RYUU_CAST_CELLS, p: ReturnType<typeof draw>) {
   expect(item).toBeDefined();
   expect([...item.operands, item.answer].every(n => n >= 0 && n <= 20)).toBe(true);
   if (cell.tier === 1) expect([...item.operands, item.answer].every(n => n <= 10)).toBe(true);
-  if (item.op === 'add') expect(item.operands[0]! % 10 + item.operands[1]! % 10 <= 10 && item.answer === item.operands[0]! + item.operands[1]!).toBe(true);
+  if (item.op === 'add') expect((cell.family === 'add20' ? item.operands[0]! % 10 + item.operands[1]! % 10 < 10 : item.operands[0]! % 10 + item.operands[1]! % 10 <= 10) && item.answer === item.operands[0]! + item.operands[1]!).toBe(true);
   if (item.op === 'sub') expect(item.operands[0]! % 10 >= item.operands[1]! % 10 && item.answer === item.operands[0]! - item.operands[1]!).toBe(true);
-  if (item.op === 'make10') expect(item.answer + item.operands[1]!).toBe(10);
+  if (item.op === 'make10') {
+    expect(item.answer + item.operands[1]!).toBe(10);
+    expect(item.operands[1]! >= 1 && item.operands[1]! <= 9 && item.answer >= 1 && item.answer <= 9).toBe(true);
+  }
   if (item.op === 'count') expect(item.answer).toBe(item.operands[0]);
   expect(`${p.cue.text} ${p.choiceTokens.join(' ')}`).not.toMatch(/□|除|公分|併式|because|因為/i);
   expect(p.choiceTokens).toHaveLength(3);
