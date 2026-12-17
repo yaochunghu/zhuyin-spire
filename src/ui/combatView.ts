@@ -72,7 +72,7 @@ import {
   enemyStageArtKeys,
   freshArtKeyFor,
   heroBaseArtKey,
-  heroCombatArtKeys,
+  heroCombatArtKeys, heroRestingCodePose,
 } from './damageStage';
 import { flashHeroPose, preloadArt, takeQueuedHeroPose } from './heroPose';
 import { combatVoiceSnapshot, voiceButton, voiceEnemyTurnResolved } from './voiceDirector';
@@ -733,7 +733,7 @@ export function renderCombat(): HTMLElement {
     : '🧒';
   const heroDrawing = resolveArt({ kind: 'hero', id: characterId ?? '' }, 'shipped');
   const heroPortrait = heroDrawing.source === 'svg'
-    ? codeArtSlotHtml(heroDrawing.recipe, heroFallback, { className: 'combat-hero-art' })
+    ? codeArtSlotHtml(heroDrawing.recipe, heroFallback, { className: 'combat-hero-art', pose: heroRestingCodePose(c.heroHp, c.heroMaxHp) })
     : heroFallback;
   heroZone.innerHTML = `
     <div class="hero-actor" aria-hidden="true">${heroPortrait}</div>
@@ -758,9 +758,9 @@ export function renderCombat(): HTMLElement {
       </div>
     </div>
   `;
-
   const heroArt = heroZone.querySelector<HTMLElement>('.combat-hero-art');
   if (heroArt) {
+    if (heroDrawing.source === 'svg') heroArt.dataset.heroBasePose = heroRestingCodePose(c.heroHp, c.heroMaxHp);
     heroArt.dataset.heroArt = '';
     heroArt.dataset.characterId = characterId ?? '';
     heroArt.dataset.baseKey = heroArtKey;

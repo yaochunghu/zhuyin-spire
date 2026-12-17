@@ -117,3 +117,10 @@ export function enemyStageArtKeys(enemyDefId: string): ArtAssetKey[] {
     .filter((key): key is ArtAssetKey => key !== null);
   return [...new Set(keys)];
 }
+
+/** Resting pose for the code-drawn combat hero. */
+export function heroRestingCodePose(hp: number, maxHp: number): 'idle' | 'scuffed' | 'beaten' | 'faint' {
+  if (!(hp > 0)) return 'faint';
+  const stage = damageStageFor(hp, maxHp);
+  return stage === 'fresh' ? 'idle' : stage;
+}
