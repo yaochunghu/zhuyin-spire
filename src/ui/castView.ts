@@ -16,10 +16,7 @@ import {
   nextPracticePrompt,
   useParentHint,
 } from '../game/state';
-import type { CardDef } from '../data/cards';
-import { resolveArt } from './artLookup';
 import { castTokenKind } from './castTokenKind';
-import { codeArtSlotHtml } from './codeArtHost';
 import { optionalCodeArt } from './codeArtMarkup';
 import { playPendingCombatFx, presentBattleEnding } from './combatView';
 import { heroPoseForCardType, queueHeroPose } from './heroPose';
@@ -605,6 +602,11 @@ export function renderCastCheck(isPractice = false): HTMLElement {
 
   return el;
 }
+
+// Kept below the view so shipped-string line citations (VS-05/VS-06 tests) stay stable.
+import { resolveArt } from './artLookup';
+import { codeArtSlotHtml } from './codeArtHost';
+import type { CardDef } from '../data/cards';
 
 /** Use a card's picture only for the word it actually illustrates. */
 export function castCuePictureHtml(card: CardDef, cue: { text: string; emoji: string }): string {
