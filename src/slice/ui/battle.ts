@@ -23,6 +23,7 @@ import { cardSvg } from './cardArt';
 import { fxFrame, lerpXf, poseTransforms, xfString, type FxKeyframe, type NodeXf } from './castModel';
 import { createCastPanel } from './castPanel';
 import { NEW_VS05_STRINGS, REUSED_VS05, REUSED_VS06, STRINGS } from './strings';
+import { createTenFrameCounter } from './tenFrame';
 import './battle.css';
 
 /** Hero box is narrower than its body is tall; monsters are squat or winged. */
@@ -339,6 +340,8 @@ export function createBattleScreen(container: HTMLElement, host: BattleHost) {
     block.append(value);
     stats.append(block);
     colEl.append(box, stats);
+    // VS-15: 琉 only, the 湊十 ten-frame (星星) and banked 星座 under the stats.
+    if (host.run().character === 'abacusFist') colEl.append(createTenFrameCounter(c.beads, c.tens));
     return colEl;
   }
 

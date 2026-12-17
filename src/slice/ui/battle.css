@@ -60,6 +60,28 @@
 .slice-chip { display: block; height: var(--chip-h); width: calc(var(--chip-h) * var(--chip-ar)); }
 .slice-chip text { font-family: inherit; }
 
+/* VS-15 琉 only: the 湊十 ten-frame (星星) and banked 星座, under the hero stats.
+   Filled = solid bead disc with a ★, empty = an outlined ring (shape, not colour
+   alone); the top row takes the first five beads, the bottom row the next five. */
+.slice-ten {
+  --ten-cell: 1rem;
+  position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: .125rem;
+  color: var(--r-ink);
+}
+.slice-ten-grid {
+  display: grid; grid-template-columns: repeat(5, var(--ten-cell)); grid-auto-rows: var(--ten-cell);
+  gap: .1875rem; padding: .1875rem; border: 2px solid var(--r-line); border-radius: .375rem; background: var(--r-panel-raised);
+}
+.slice-ten-cell {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--r-line-faint); border-radius: 50%; background: transparent;
+  font-size: calc(var(--ten-cell) * .7); line-height: 1;
+}
+.slice-ten-cell[data-filled="true"] { border-color: var(--r-line); color: var(--r-figure-eyeWhite); }
+.slice-ten-cell[data-filled="true"][data-row="1"] { background: var(--r-ryuu-beadBlue); }
+.slice-ten-cell[data-filled="true"][data-row="2"] { background: var(--r-ryuu-beadOrange); }
+.slice-ten-labels { display: flex; gap: .5rem; font-size: .875rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+
 /* Bottom: the hand (scrolls inside its own box) and energy + end turn. */
 .slice-bottom {
   flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; align-items: center;
@@ -97,6 +119,10 @@
   .slice-hand { padding: .25rem; }
   .slice-end-turn { min-height: 3rem; padding: .25rem .75rem; }
   .slice-energy { font-size: 1rem; }
+  /* 琉 counter: frame beside its labels, smaller cells, so the hero column stays short. */
+  .slice-ten { --ten-cell: .875rem; flex-direction: row; gap: .375rem; }
+  .slice-ten-grid { gap: .125rem; padding: .125rem; }
+  .slice-ten-labels { flex-direction: column; gap: 0; font-size: .8125rem; line-height: 1.1; }
 }
 
 /* Narrow portrait: one row of cards that scrolls sideways (a part of the next

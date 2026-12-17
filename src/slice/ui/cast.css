@@ -171,3 +171,21 @@
 .slice-cast[data-gate="math"] .slice-cast-choice { min-width: 64px; min-height: 64px; }
 .slice-cast[data-gate="math"] .slice-cast-choice .slice-cast-slottext { white-space: pre; }
 .slice-cast[data-gate="math"] .slice-cast-kid { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+
+/* VS-15 count@2: 11..20 icons in rows of five, a wider gap after the first ten
+   so they read as one ten block, then the question beside (or under) them. */
+.slice-cast-kid[data-count-rows] {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .25rem .75rem;
+  color: var(--r-ink);
+}
+.slice-cast-count { display: flex; flex-direction: column; align-items: flex-start; gap: .125rem; line-height: 1.1; }
+.slice-cast-count-row { display: flex; gap: .125rem; white-space: nowrap; }
+.slice-cast-count-row:nth-child(2) { margin-bottom: .375rem; }
+.slice-cast-count-row:last-child { margin-bottom: 0; }
+.slice-cast-count-icon { display: inline-block; width: 1.25em; text-align: center; }
+.slice-cast-count-text { white-space: nowrap; }
+@media (max-height: 500px) {
+  .slice-cast-count { gap: 0; line-height: 1; }
+  .slice-cast-count-row:nth-child(2) { margin-bottom: .25rem; }
+  .slice-cast-count-icon { width: 1.125em; }
+}

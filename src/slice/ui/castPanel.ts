@@ -90,6 +90,20 @@ function slotText(recipe: CastRecipe, slotName: string, text: string, state: str
   return span;
 }
 
+/** VS-15: a count question that opens with 11..20 of one icon, split into rows of five; else null. */
+export function countRows(question: string): { rows: string[][]; rest: string } | null {
+  const chars = [...question];
+  const icon = chars[0];
+  if (!icon || !/\p{Extended_Pictographic}/u.test(icon)) return null;
+  let n = 0;
+  while (chars[n] === icon) n++;
+  if (n < 11 || n > 20) return null;
+  const rows: string[][] = [];
+  for (let i = 0; i < n; i += 5) rows.push(chars.slice(i, Math.min(n, i + 5)));
+  // The rest keeps its leading space, so the paragraph's textContent is still the whole question.
+  return { rows, rest: chars.slice(n).join('') };
+}
+
 export function createCastPanel(host: CastPanelHost, opts: { voice: boolean }) {
   let prompt = structuredClone(host.run().prompt!);
   let phase: Phase = 'ask';
@@ -216,7 +230,31 @@ export function createCastPanel(host: CastPanelHost, opts: { voice: boolean }) {
       p.textContent = REUSED_VS05.answer;
       p.dataset.cast = 'answer-label';
     } else if (prompt.gateId === 'math') {
-      p.textContent = prompt.retry ? `${prompt.cue.text} 再數數看` : prompt.cue.text;
+      const text = prompt.retry ? `${prompt.cue.text} 再數數看` : prompt.cue.text;
+      const groups = countRows(prompt.cue.text);
+      if (groups) {
+        // VS-15: 11..20 icons in rows of five (the first ten as one block), then the question.
+        p.setAttribute('role', 'img');
+        p.setAttribute('aria-label', text);
+        p.dataset.countRows = String(groups.rows.length);
+        const block = h('span', 'slice-cast-count');
+        block.setAttribute('aria-hidden', 'true');
+        for (const icons of groups.rows) {
+          const row = h('span', 'slice-cast-count-row');
+          row.dataset.countRow = String(icons.length);
+          for (const icon of icons) {
+            const span = h('span', 'slice-cast-count-icon', icon);
+            span.setAttribute('aria-hidden', 'true');
+            row.append(span);
+          }
+          block.append(row);
+        }
+        const rest = h('span', 'slice-cast-count-text', prompt.retry ? `${groups.rest} 再數數看` : groups.rest);
+        rest.setAttribute('aria-hidden', 'true');
+        p.append(block, rest);
+      } else {
+        p.textContent = text;
+      }
       p.dataset.glyph = '';
     } else if (prompt.gateId === 'zhuyin') {
       // castView.ts:320 (👉 拼注音) for recognize, :326 (👂 拼注音) for the listen modes.
