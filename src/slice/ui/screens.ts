@@ -26,6 +26,7 @@ const SETTINGS_HTML = `<div class="slice-settings">
  * only thing the map reads; every persisted change goes through saveSliceRun.
  */
 export function createSliceScreens(app: HTMLElement, opts: {
+  ryuu?: boolean;
   heroFigure: SVGSVGElement;
   titleMark: SVGSVGElement;
   syncSettings: () => void;
@@ -70,7 +71,8 @@ export function createSliceScreens(app: HTMLElement, opts: {
   }
 
   function renderTitle(): void {
-    const saved = loadSliceRun();
+    const candidate = loadSliceRun(undefined, !!opts.ryuu);
+    const saved = candidate && !!candidate.character === !!opts.ryuu ? candidate : null;
     app.innerHTML = `<main class="slice-shell" data-screen="title"><header><div class="slice-title-block"><h1 tabindex="-1" data-screen-heading></h1></div><p>垂直切片 (試作)</p></header>
   <div class="slice-actions"></div>
   <div class="slice-content">${SETTINGS_HTML}<figure aria-label="角色示意"></figure></div></main>`;
@@ -193,12 +195,13 @@ export function createSliceScreens(app: HTMLElement, opts: {
   }
 
   function begin(fresh: boolean): void {
-    const saved = fresh ? null : loadSliceRun();
+    const candidate = fresh ? null : loadSliceRun(undefined, !!opts.ryuu);
+    const saved = candidate && !!candidate.character === !!opts.ryuu ? candidate : null;
     if (saved && canContinue(saved)) {
       run = saved;
       if (run.phase === 'title') startRun(run);
     } else {
-      run = createSliceRun(opts.newSeed());
+      run = createSliceRun(opts.newSeed(), { ryuu: opts.ryuu });
       startRun(run);
     }
     persist();

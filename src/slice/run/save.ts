@@ -1,10 +1,12 @@
 import { SLICE_KEY_PREFIX } from '../shell/settings';
+import { RYUU_CARD_POOL } from './ryuuPool';
 import { SLICE_CONFIG } from './config';
 import { SLICE_MAP } from './map';
 import { SLICE_CARD_POOL } from './rewards';
 import { availableChoices, restartFight, type SliceRun } from './run';
 
 export const SLICE_RUN_KEY = `${SLICE_KEY_PREFIX}run-v1`;
+export const SLICE_RYUU_RUN_KEY = `${SLICE_KEY_PREFIX}ryuu-run-v1`;
 export const MAX_SLICE_SAVE_SIZE = 256_000;
 type StorageLike = Pick<Storage, 'getItem' | 'setItem'>;
 
@@ -31,12 +33,15 @@ function validBasics(s: SliceRun): boolean {
     !integer(s.hp) || !integer(s.maxHp) || s.maxHp < 1 || s.hp > s.maxHp
   ) return false;
   if (!['title', 'map', 'fight', 'reward', 'rest', 'end'].includes(s.phase)) return false;
+  if (s.character !== undefined && s.character !== 'abacusFist') return false;
+  const pool: readonly string[] = s.character ? RYUU_CARD_POOL : SLICE_CARD_POOL;
   if (
     !Array.isArray(s.deck) || s.deck.length < 10 || s.deck.length > 20 ||
-    !s.deck.every((id) => (SLICE_CARD_POOL as readonly string[]).includes(id))
+    !s.deck.every((id) => pool.includes(id))
   ) return false;
-  return Array.isArray(s.relics) && s.relics.length === SLICE_CONFIG.relics.length &&
-    s.relics.every((id, index) => id === SLICE_CONFIG.relics[index]);
+  const relics = s.character ? ['woodBeads'] : SLICE_CONFIG.relics;
+  return Array.isArray(s.relics) && s.relics.length === relics.length &&
+    s.relics.every((id, index) => id === relics[index]);
 }
 
 function validRng(s: SliceRun): boolean {
@@ -75,14 +80,15 @@ function validLearner(s: SliceRun): boolean {
 }
 
 function validProgress(s: SliceRun): boolean {
+  const pool: readonly string[] = s.character ? RYUU_CARD_POOL : SLICE_CARD_POOL;
   if (!integer(s.enemyCounter)) return false;
   if (
     !Array.isArray(s.rewards) ||
-    !s.rewards.every((id) => (SLICE_CARD_POOL as readonly string[]).includes(id)) ||
+    !s.rewards.every((id) => pool.includes(id)) ||
     !Array.isArray(s.answeredSymbols) || !s.answeredSymbols.every((x) => typeof x === 'string') ||
     typeof s.restartedFight !== 'boolean'
   ) return false;
-  if (s.keepsake !== null && !(SLICE_CARD_POOL as readonly string[]).includes(s.keepsake)) return false;
+  if (s.keepsake !== null && !pool.includes(s.keepsake)) return false;
   if (s.ending !== null && s.ending !== 'win' && s.ending !== 'faint') return false;
   if ((s.phase === 'end' && !s.ending) || (s.phase !== 'end' && s.ending)) return false;
   if (
@@ -136,19 +142,19 @@ export function saveSliceRun(state: SliceRun, storage?: StorageLike): boolean {
     if (raw.length > MAX_SLICE_SAVE_SIZE || !valid(JSON.parse(raw))) return false;
     const target = storageOrDefault(storage);
     if (!target) return false;
-    target.setItem(SLICE_RUN_KEY, raw);
+    target.setItem(state.character ? SLICE_RYUU_RUN_KEY : SLICE_RUN_KEY, raw);
     return true;
   } catch {
     return false;
   }
 }
 
-export function loadSliceRun(storage?: StorageLike): SliceRun | null {
+export function loadSliceRun(storage?: StorageLike, ryuu = false): SliceRun | null {
   try {
-    const raw = storageOrDefault(storage)?.getItem(SLICE_RUN_KEY);
+    const raw = storageOrDefault(storage)?.getItem(ryuu ? SLICE_RYUU_RUN_KEY : SLICE_RUN_KEY);
     if (!raw || raw.length > MAX_SLICE_SAVE_SIZE) return null;
     const parsed: unknown = JSON.parse(raw);
-    if (!valid(parsed)) return null;
+    if (!valid(parsed) || !!parsed.character !== ryuu) return null;
     const state = normalizeBranch(parsed);
     return state.phase === 'fight' ? restartFight(state) : state;
   } catch {

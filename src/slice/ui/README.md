@@ -358,3 +358,14 @@ the engine sets `unit.phase` when that step resolves. There is no 下回合 next
 preview and no hero attack/hurt animation. A downed enemy (a disabled button) is
 still faded by the shipped `button:disabled` style, as in VS-05.
 
+
+### VS-14 琉 math (flagged)
+
+`?slice=1&slice.ryuu=1` starts the 琉 pool without a hero picker. The stage
+flag is off by default and has a separate `zhuyin-spire-slice-ryuu-run-v1`
+save. The pool, audited grade-one math cells, and constrained generator live
+under `src/slice/run/`. The generator reuses the shipped math families while
+restricting content to the slice's T1–T2 ranges. 看準一指 is held out: its
+three comparison answers cannot meet G2's eight-answer-key requirement.
+The cast uses the VS-A06 choice and 再算一次 faces; the existing combat retry
+is once per fight. VS-15/16 own the star counter, hero art, and hero picker.
