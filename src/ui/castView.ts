@@ -16,7 +16,10 @@ import {
   nextPracticePrompt,
   useParentHint,
 } from '../game/state';
+import type { CardDef } from '../data/cards';
+import { resolveArt } from './artLookup';
 import { castTokenKind } from './castTokenKind';
+import { codeArtSlotHtml } from './codeArtHost';
 import { optionalCodeArt } from './codeArtMarkup';
 import { playPendingCombatFx, presentBattleEnding } from './combatView';
 import { heroPoseForCardType, queueHeroPose } from './heroPose';
@@ -307,7 +310,7 @@ export function renderCastCheck(isPractice = false): HTMLElement {
   }`;
 
   const cueWord = cast.prompt.cue.text;
-  const cueEmoji = cast.prompt.cue.emoji;
+  const cueEmoji = castCuePictureHtml(cast.cardDef, cast.prompt.cue);
   const parts = cast.prompt.answerTokens;
   const maxLen = parts.length;
 
@@ -601,4 +604,13 @@ export function renderCastCheck(isPractice = false): HTMLElement {
   }
 
   return el;
+}
+
+/** Use a card's picture only for the word it actually illustrates. */
+export function castCuePictureHtml(card: CardDef, cue: { text: string; emoji: string }): string {
+  if (!card.cues?.some((item) => item.word === cue.text)) return cue.emoji;
+  const picture = resolveArt({ kind: 'card', id: card.id }, 'shipped');
+  return picture.source === 'svg' && picture.recipe.startsWith('card.pict_')
+    ? codeArtSlotHtml(picture.recipe, cue.emoji, { className: 'code-art-cue-picture' })
+    : cue.emoji;
 }

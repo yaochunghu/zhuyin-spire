@@ -8,6 +8,7 @@ import { cardPictureFor, PARTD_PICTURE_IDS, resolveArt, setShippedArtPolicy, typ
 import { buildCodeArt } from '../../src/ui/codeArt';
 import { refreshCodeArtEnemies, setCodeArtHost } from '../../src/ui/codeArtHost';
 import { cardFaceHtml } from '../../src/ui/cards';
+import { castCuePictureHtml } from '../../src/ui/castView';
 
 vi.mock('../../src/game/profiles', () => ({ getMathCastingPreferences: () => ({}) }));
 
@@ -65,6 +66,22 @@ describe('Part D card art', () => {
       expect(cardFaceHtml(getCard(id)).replace(/^.*?<div class="card-art has-art">/s, '<div class="card-art has-art">')).toBe(face.replace(/^.*?<div class="card-art has-art">/s, '<div class="card-art has-art">'));
     }
     for (const id of ['constructor', 'unknown']) expect(cardPictureFor(id)).toBeNull();
+  });
+  it('uses picture slots for matching cast cues and preserves emoji fallbacks', () => {
+    const card = getCard(RESONANCE_CARD_IDS[0]);
+    const cue = { text: card.cues![0].word, emoji: card.cues![0].emoji };
+    setShippedArtPolicy('default');
+    expect(castCuePictureHtml(card, cue)).toBe(cue.emoji);
+    setShippedArtPolicy('code');
+    const html = castCuePictureHtml(card, cue);
+    expect(html).toContain(`data-code-art="card.${cardPictureFor(card.id)}"`);
+    expect(castCuePictureHtml(card, { text: 'unmapped', emoji: '🌟' })).toBe('🌟');
+    expect(castCuePictureHtml(getCard('ab_m001'), cue)).toBe(cue.emoji);
+    // Both picture modes place the same cue in the existing frame; listenHard stays an ear.
+    const source = readFileSync('src/ui/castView.ts', 'utf8');
+    const branches = source.slice(source.indexOf("if (mode === 'recognize')"), source.indexOf('const practiceHud'));
+    expect(branches.match(/<div class="cue-emoji">\$\{cueEmoji\}<\/div>/g)).toHaveLength(2);
+    expect(branches).toContain('<div class="cue-emoji">👂</div>');
   });
   it('draws every picture in both themes and refreshes card slots', () => {
     const doc = mockDocument();

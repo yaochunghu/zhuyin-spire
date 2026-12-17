@@ -161,3 +161,10 @@
   width: 100%;
   height: 100%;
 }
+
+/* Keep the cue's existing em-sized footprint while fitting the picture. */
+.cue-emoji > .code-art-cue-picture {
+  width: 1em;
+  height: 1em;
+  vertical-align: top;
+}
