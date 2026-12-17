@@ -18,7 +18,7 @@ export type CodeArtState = 'next' | 'current' | 'done' | 'locked';
 /** What a drawing needs besides its recipe id. */
 export interface CodeArtBuildOptions {
   /** Combat enemy pose. */
-  pose?: 'idle' | 'hurt' | 'defeated';
+  pose?: 'idle' | 'hurt' | 'bigHit' | 'defeated';
   /** Map node state. */
   state?: CodeArtState;
   /** End-screen pose. */
@@ -98,10 +98,10 @@ export function hydrateCodeArt(root: ParentNode): void {
   for (const slot of pending) hydrateSlot(slot, host);
 }
 
-/** Redraw installed enemy slots after the effective colour theme changes. */
+/** Redraw themed SVG slots after the effective colour theme changes. */
 export function refreshCodeArtEnemies(root: ParentNode): void {
   if (!host) return;
-  for (const slot of root.querySelectorAll<HTMLElement>('[data-code-art^="enemy.act1."]')) hydrateSlot(slot, host);
+  for (const slot of root.querySelectorAll<HTMLElement>('[data-code-art^="enemy.act1."], [data-code-art="campfire"]')) hydrateSlot(slot, host);
 }
 
 /** Change a combat pose in place without remounting the battlefield. */

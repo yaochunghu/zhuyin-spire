@@ -19,7 +19,7 @@ import {
 import { renderNodeIcon } from '../slice/ui/slots';
 import type { NodeKind } from '../slice/ui/nodeState';
 import { ACT1_ENEMY_IDS, type CodeDrawnRecipeId, type UiArtId } from './artLookup';
-import { drawChrome } from './codeArtChrome';
+import { addCampfireHeal, drawChrome } from './codeArtChrome';
 import { refreshCodeArtEnemies, setCodeArtHost, type CodeArtBuildOptions } from './codeArtHost';
 
 const FRAME_BY_ID: Partial<Record<UiArtId, FrameKind>> = {
@@ -107,6 +107,8 @@ function isIn<T extends object>(table: T, key: string): key is Extract<keyof T, 
 
 const enemySvgs = import.meta.glob<string>('../assets/art/code/enemies/act1/*.svg', { eager: true, query: '?raw', import: 'default' });
 
+const campfireSvgs = import.meta.glob<string>('../assets/art/code/rest/*.svg', { eager: true, query: '?raw', import: 'default' });
+
 /** Select an enemy SVG, falling back to its idle pose when necessary. */
 export function act1EnemySvg(id: string, pose: NonNullable<CodeArtBuildOptions['pose']>, theme: 'light' | 'dark', files = enemySvgs): string | undefined {
   const path = (name: string): string => `../assets/art/code/enemies/act1/${id}_${name}_${theme}.svg`;
@@ -115,15 +117,19 @@ export function act1EnemySvg(id: string, pose: NonNullable<CodeArtBuildOptions['
 
 /** A fresh drawing for a recipe id, or null when there is none. */
 export function buildCodeArt(id: CodeDrawnRecipeId, options: CodeArtBuildOptions): SVGSVGElement | null {
-  if (id.startsWith('enemy.act1.')) {
+  if (id.startsWith('enemy.act1.') || id === 'campfire') {
     const theme = document.documentElement.dataset.codeArtTheme === 'dark' ? 'dark' : 'light';
-    const markup = act1EnemySvg(id.slice('enemy.act1.'.length), options.pose ?? 'idle', theme);
+    const markup = id === 'campfire'
+      ? campfireSvgs[`../assets/art/code/rest/campfire_${theme}.svg`]
+      : act1EnemySvg(id.slice('enemy.act1.'.length), options.pose ?? 'idle', theme);
     if (!markup) return null;
     const svg = new DOMParser().parseFromString(markup, 'image/svg+xml').documentElement;
     if (svg.localName !== 'svg') return null;
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
-    return document.importNode(svg, true) as unknown as SVGSVGElement;
+    const result = document.importNode(svg, true) as unknown as SVGSVGElement;
+    if (id === 'campfire') addCampfireHeal(result, options.value);
+    return result;
   }
   if (isIn(MONSTER_RECIPES, id)) return drawFigure(MONSTER_RECIPES[id], PACKS.monsters);
   if (isIn(HERO_RECIPES, id)) return drawFigure(HERO_RECIPES[id], PACKS.hero);

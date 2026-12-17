@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" width="220" height="200" data-theme="dark" data-surface="ground" data-budget="20" data-enemy="slimeWeak" data-pose="defeated">
+<title>slimeWeak defeated (dark)</title>
+<g id="slimeWeak" data-budget="20" transform="translate(110 190)">
+  <ellipse cx="0" cy="0" rx="57.6" ry="4.32" data-kind="deco" data-fill-role="shadow" fill="#000000" opacity="0.5"/>
+  <g id="slimeWeak-pose" transform="translate(-2 -10) rotate(-10 0 -80) scale(0.9)">
+  <g transform="rotate(-18 5.58 -93.93)">
+  <path d="M7.99 -88.15 L9.85 -110.47 A2.42 2.42 0 0 0 5.03 -110.87 L3.17 -88.55 A2.42 2.42 0 0 0 7.99 -88.15 Z" data-kind="figure-outline" data-fill-role="figure.leaf" fill="#88c8a2" data-stroke-role="line.figureOutline" stroke="#7a6290" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6.51 -110.67 C7.44 -112.37 1.08 -117.64 -2.79 -119.04 C-6.67 -120.43 -15.81 -120.74 -16.74 -119.04 C-17.67 -117.33 -12.25 -110.2 -8.37 -108.81 C-4.5 -107.41 5.58 -108.96 6.51 -110.67 Z" data-kind="detail" data-fill-role="figure.leaf" fill="#88c8a2" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.leaf"/>
+  <path d="M7.44 -109.74 C7.29 -111.13 11.31 -115.63 13.02 -116.25 C14.72 -116.87 17.52 -114.85 17.67 -113.46 C17.83 -112.06 15.66 -108.5 13.95 -107.88 C12.25 -107.26 7.6 -108.34 7.44 -109.74 Z" data-kind="detail" data-fill-role="figure.leaf" fill="#88c8a2" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.leaf"/>
+</g>
+  <path d="M-81.84 -1.86 C-87.42 -40.62 -54.01 -96.72 0 -96.72 C54.01 -96.72 87.42 -40.62 81.84 -1.86 Q63.84 7.44 42.56 1.86 Q21.28 9.3 0 2.79 Q-21.28 9.3 -42.56 1.86 Q-63.84 7.44 -81.84 -1.86 Z" data-kind="figure-outline" data-fill-role="figure.garden" fill="#b2dbc3" data-stroke-role="line.figureOutline" stroke="#7a6290" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="35.34" cy="-67.7" rx="9.3" ry="5.58" data-kind="fill" data-fill-role="figure.eyeWhite" fill="#f7f1e6"/>
+  <circle cx="48.36" cy="-50.29" r="3.91" data-kind="fill" data-fill-role="figure.eyeWhite" fill="#f7f1e6"/>
+  <circle cx="-57.66" cy="-29.02" r="3.16" data-kind="fill" data-fill-role="figure.eyeWhite" fill="#f7f1e6"/>
+  <path d="M-53.13 -48.94 C-46.15 -57.66 -35.69 -57.66 -28.71 -48.94" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-over="figure.garden"/>
+  <path d="M-25.23 -51.73 C-18.25 -60.45 -7.79 -60.45 -0.81 -51.73" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-over="figure.garden"/>
+  <ellipse cx="-57.66" cy="-35.34" rx="6.51" ry="3.72" data-kind="fill" data-fill-role="figure.blush" fill="#e8b3a7"/>
+  <path d="M-37.2 -34.64 Q-27.9 -23.02 -18.6 -34.64" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-over="figure.garden"/>
+</g>
+  <path d="M-77.5 0 A11.25 11.25 0 0 1 -62.5 -15 A13.75 13.75 0 0 1 -37.5 -20 A12.5 12.5 0 0 1 -17.5 -8.75 A8.75 8.75 0 0 1 -12.5 0 Z" data-kind="figure-outline" data-fill-role="figure.cloth" fill="#eadbbf" data-stroke-role="line.figureOutline" stroke="#7a6290" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-70 -117 L-68.15 -112.55 L-63.34 -112.16 L-67 -109.03 L-65.89 -104.34 L-70 -106.85 L-74.11 -104.34 L-73 -109.03 L-76.66 -112.16 L-71.85 -112.55 Z" data-kind="deco" data-fill-role="fx.glow" fill="#ffe494" opacity="0.55" stroke-linejoin="round"/>
+  <path d="M60 -156 L61.59 -152.18 L65.71 -151.85 L62.57 -149.17 L63.53 -145.15 L60 -147.3 L56.47 -145.15 L57.43 -149.17 L54.29 -151.85 L58.41 -152.18 Z" data-kind="deco" data-fill-role="fx.glow" fill="#ffe494" opacity="0.55" stroke-linejoin="round"/>
+  <path d="M40 -45 L41.32 -41.82 L44.76 -41.55 L42.14 -39.3 L42.94 -35.95 L40 -37.75 L37.06 -35.95 L37.86 -39.3 L35.24 -41.55 L38.68 -41.82 Z" data-kind="deco" data-fill-role="fx.glow" fill="#ffe494" opacity="0.55" stroke-linejoin="round"/>
+</g>
+</svg>

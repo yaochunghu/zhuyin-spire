@@ -45,12 +45,12 @@ export type ArtRef =
 
 export type MonsterRecipeId = 'monster.slime' | 'monster.bat' | 'monster.rock' | 'monster.guardian';
 export type HeroRecipeId = 'hero.rurik';
-export type Act1EnemyId = 'drumlet' | 'echoBug' | 'eliteArmor' | 'eliteBee' | 'eliteBoom' | 'eliteChorus' | 'ember' | 'fang' | 'fangSoft' | 'slime' | 'tutorialSlime';
+export type Act1EnemyId = 'drumlet' | 'echoBug' | 'eliteArmor' | 'eliteBee' | 'eliteBoom' | 'eliteChorus' | 'ember' | 'fang' | 'fangSoft' | 'slime' | 'tutorialSlime' | 'slimeWeak' | 'rock' | 'boss1';
 export type Act1EnemyRecipeId = `enemy.act1.${Act1EnemyId}`;
 
 export const ACT1_ENEMY_IDS: readonly Act1EnemyId[] = [
   'drumlet', 'echoBug', 'eliteArmor', 'eliteBee', 'eliteBoom', 'eliteChorus',
-  'ember', 'fang', 'fangSoft', 'slime', 'tutorialSlime',
+  'ember', 'fang', 'fangSoft', 'slime', 'tutorialSlime', 'slimeWeak', 'rock', 'boss1',
 ];
 
 /**
