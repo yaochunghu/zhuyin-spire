@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" width="220" height="200" data-theme="dark" data-surface="ground" data-budget="20" data-enemy="slime" data-pose="hurt">
+<title>slime hurt (dark)</title>
+<g id="slime" data-budget="20" transform="translate(110 190)">
+  <ellipse cx="0" cy="0" rx="82" ry="6" data-kind="deco" data-fill-role="shadow" fill="#000000" opacity="0.5"/>
+  <g id="slime-pose" transform="translate(4 0) rotate(6 0 -80) scale(1.03 0.96)">
+  <g transform="rotate(14 8 -115)">
+  <path d="M10.6 -108.91 L11.6 -136.91 A2.6 2.6 0 0 0 6.4 -137.09 L5.4 -109.09 A2.6 2.6 0 0 0 10.6 -108.91 Z" data-kind="figure-outline" data-fill-role="figure.leaf" fill="#88c8a2" data-stroke-role="line.figureOutline" stroke="#7a6290" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8 -137 C8.83 -138.83 2 -144.67 -2 -146 C-6 -147.33 -15.17 -146.83 -16 -145 C-16.83 -143.17 -11 -136.33 -7 -135 C-3 -133.67 7.17 -135.17 8 -137 Z" data-kind="detail" data-fill-role="figure.leaf" fill="#88c8a2" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.leaf"/>
+  <path d="M9 -137 C7.83 -138.83 14 -145.33 18 -147 C22 -148.67 31.83 -148.83 33 -147 C34.17 -145.17 29 -137.67 25 -136 C21 -134.33 10.17 -135.17 9 -137 Z" data-kind="detail" data-fill-role="figure.leaf" fill="#88c8a2" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.leaf"/>
+</g>
+  <path d="M-80 -2 C-84 -53.1 -49.6 -118 0 -118 C49.6 -118 84 -53.1 80 -2 Q60 7 40 1 Q20 8 0 2 Q-20 8 -40 1 Q-60 7 -80 -2 Z" data-kind="figure-outline" data-fill-role="figure.garden" fill="#b2dbc3" data-stroke-role="line.figureOutline" stroke="#7a6290" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="36" cy="-84.96" rx="9" ry="6" data-kind="fill" data-fill-role="figure.eyeWhite" fill="#f7f1e6"/>
+  <circle cx="50" cy="-66.08" r="4" data-kind="fill" data-fill-role="figure.eyeWhite" fill="#f7f1e6"/>
+  <path d="M-55.95 -60.84 C-47.81 -55.41 -36.19 -55.41 -28.05 -60.84 M-52.08 -67.04 C-45.1 -63.55 -38.9 -63.55 -31.92 -67.04" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" data-over="figure.garden"/>
+  <path d="M-25.95 -64.84 C-17.81 -59.41 -6.19 -59.41 1.95 -64.84 M-22.08 -71.04 C-15.1 -67.55 -8.9 -67.55 -1.92 -71.04" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" data-over="figure.garden"/>
+  <ellipse cx="-58" cy="-42" rx="7" ry="4" data-kind="fill" data-fill-role="figure.blush" fill="#e8b3a7"/>
+  <ellipse cx="-28" cy="-38.7" rx="4.42" ry="5.07" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.garden"/>
+</g>
+</g>
+</svg>

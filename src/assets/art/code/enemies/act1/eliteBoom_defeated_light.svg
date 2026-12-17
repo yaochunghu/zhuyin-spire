@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" width="240" height="220" data-theme="light" data-surface="ground" data-budget="30" data-enemy="eliteBoom" data-pose="defeated">
+<title>eliteBoom defeated (light)</title>
+<g id="eliteBoom" data-budget="30" transform="translate(120 210)">
+  <ellipse cx="2" cy="0" rx="60.48" ry="4.32" data-kind="deco" data-fill-role="shadow" fill="#3b2644" opacity="0.18"/>
+  <g id="eliteBoom-pose" transform="translate(-2 -10) rotate(-10 0 -80) scale(0.9)">
+  <path d="M-40 -30 L-40 -10 A10 10 0 0 0 -20 -10 L-20 -30 A10 10 0 0 0 -40 -30 Z" data-kind="figure-outline" data-fill-role="figure.blush" fill="#f0c1bb" data-stroke-role="line.figureOutline" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 -30 L24 -10 A10 10 0 0 0 44 -10 L44 -30 A10 10 0 0 0 24 -30 Z" data-kind="figure-outline" data-fill-role="figure.blush" fill="#f0c1bb" data-stroke-role="line.figureOutline" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-62.65 -102.78 L-86.65 -128.78 A10 10 0 0 0 -101.35 -115.22 L-77.35 -89.22 A10 10 0 0 0 -62.65 -102.78 Z" data-kind="figure-outline" data-fill-role="figure.blush" fill="#f0c1bb" data-stroke-role="line.figureOutline" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M81.86 -89.82 L103.86 -117.82 A10 10 0 0 0 88.14 -130.18 L66.14 -102.18 A10 10 0 0 0 81.86 -89.82 Z" data-kind="figure-outline" data-fill-role="figure.blush" fill="#f0c1bb" data-stroke-role="line.figureOutline" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-2 -186 H4 C6.21 -186 8 -184.21 8 -182 V-160 C8 -157.79 6.21 -156 4 -156 H-2 C-4.21 -156 -6 -157.79 -6 -160 V-182 C-6 -184.21 -4.21 -186 -2 -186 Z" data-kind="figure-outline" data-fill-role="button.primary.face" fill="#ffe494" data-stroke-role="line.figureOutline" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-31 -196 A15 11 0 1 1 -1 -196 A15 11 0 1 1 -31 -196 Z M3 -196 A15 11 0 1 1 33 -196 A15 11 0 1 1 3 -196 Z" data-kind="figure-outline" data-fill-role="button.primary.face" fill="#ffe494" data-stroke-role="line.figureOutline" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-16 -196 L-4 -196 M10 -196 L22 -196" data-kind="detail" fill="none" data-stroke-role="ink.onPrimary" stroke="#3b2644" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" data-over="button.primary.face"/>
+  <circle cx="2" cy="-94" r="76" data-kind="figure-outline" data-fill-role="figure.blush" fill="#f0c1bb" data-stroke-role="line.figureOutline" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-63.82 -56 L67.82 -56 A76 76 0 0 1 57.43 -42 L-53.43 -42 A76 76 0 0 1 -63.82 -56 Z" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.blush"/>
+  <circle cx="-50" cy="-68" r="3.2" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.blush"/>
+  <circle cx="-24" cy="-64" r="3.2" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.blush"/>
+  <circle cx="28" cy="-64" r="3.2" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.blush"/>
+  <circle cx="54" cy="-68" r="3.2" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.blush"/>
+  <circle cx="-38" cy="-112" r="19" data-kind="figure-outline" data-fill-role="button.primary.face" fill="#ffe494" data-stroke-role="line.figureOutline" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="0" cy="-116" r="19" data-kind="figure-outline" data-fill-role="button.primary.face" fill="#ffe494" data-stroke-role="line.figureOutline" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-49.38 -109.08 C-42.88 -117.2 -33.12 -117.2 -26.62 -109.08" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-over="button.primary.face"/>
+  <path d="M-11.38 -113.08 C-4.88 -121.2 4.88 -121.2 11.38 -113.08" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-over="button.primary.face"/>
+  <path d="M-30 -83.25 Q-20 -70.75 -10 -83.25" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-over="figure.blush"/>
+</g>
+  <path d="M-68.5 0 A11.25 11.25 0 0 1 -53.5 -15 A13.75 13.75 0 0 1 -28.5 -20 A12.5 12.5 0 0 1 -8.5 -8.75 A8.75 8.75 0 0 1 -3.5 0 Z" data-kind="figure-outline" data-fill-role="figure.cloth" fill="#fbf3e2" data-stroke-role="line.figureOutline" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-80 -138 L-77.88 -132.91 L-72.39 -132.47 L-76.58 -128.89 L-75.3 -123.53 L-80 -126.4 L-84.7 -123.53 L-83.42 -128.89 L-87.61 -132.47 L-82.12 -132.91 Z" data-kind="deco" data-fill-role="fx.glow" fill="#a4823d" opacity="0.55" stroke-linejoin="round"/>
+  <path d="M70 -177 L71.85 -172.55 L76.66 -172.16 L73 -169.03 L74.11 -164.34 L70 -166.85 L65.89 -164.34 L67 -169.03 L63.34 -172.16 L68.15 -172.55 Z" data-kind="deco" data-fill-role="fx.glow" fill="#a4823d" opacity="0.55" stroke-linejoin="round"/>
+  <path d="M60 -56 L61.59 -52.18 L65.71 -51.85 L62.57 -49.17 L63.53 -45.15 L60 -47.3 L56.47 -45.15 L57.43 -49.17 L54.29 -51.85 L58.41 -52.18 Z" data-kind="deco" data-fill-role="fx.glow" fill="#a4823d" opacity="0.55" stroke-linejoin="round"/>
+</g>
+</svg>

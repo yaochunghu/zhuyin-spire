@@ -478,7 +478,7 @@ function renderEnemySlot(
     : def.emoji;
   const enemyDrawing = resolveArt({ kind: 'enemy', id: unit.defId }, 'shipped');
   const portrait = enemyDrawing.source === 'svg'
-    ? codeArtSlotHtml(enemyDrawing.recipe, portraitFallback, { className: 'enemy-miniature-art' })
+    ? codeArtSlotHtml(enemyDrawing.recipe, portraitFallback, { className: 'enemy-miniature-art', pose: dead && !holdPortrait ? 'defeated' : opts.damaged ? 'hurt' : 'idle' })
     : portraitFallback;
   // Small corner badges stay visible on phones, where the 下回合 pill is hidden.
   const leftBadges = [

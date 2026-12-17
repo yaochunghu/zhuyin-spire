@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" width="220" height="200" data-theme="light" data-surface="ground" data-budget="20" data-enemy="slime" data-pose="idle">
+<title>slime idle (light)</title>
+<g id="slime" data-budget="20" transform="translate(110 190)">
+  <ellipse cx="0" cy="0" rx="82" ry="6" data-kind="deco" data-fill-role="shadow" fill="#3b2644" opacity="0.18"/>
+  <g id="slime-pose">
+  <g transform="rotate(0 8 -115)">
+  <path d="M10.6 -108.91 L11.6 -136.91 A2.6 2.6 0 0 0 6.4 -137.09 L5.4 -109.09 A2.6 2.6 0 0 0 10.6 -108.91 Z" data-kind="figure-outline" data-fill-role="figure.leaf" fill="#88c8a2" data-stroke-role="line.figureOutline" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8 -137 C8.83 -138.83 2 -144.67 -2 -146 C-6 -147.33 -15.17 -146.83 -16 -145 C-16.83 -143.17 -11 -136.33 -7 -135 C-3 -133.67 7.17 -135.17 8 -137 Z" data-kind="detail" data-fill-role="figure.leaf" fill="#88c8a2" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.leaf"/>
+  <path d="M9 -137 C7.83 -138.83 14 -145.33 18 -147 C22 -148.67 31.83 -148.83 33 -147 C34.17 -145.17 29 -137.67 25 -136 C21 -134.33 10.17 -135.17 9 -137 Z" data-kind="detail" data-fill-role="figure.leaf" fill="#88c8a2" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.leaf"/>
+</g>
+  <path d="M-80 -2 C-84 -53.1 -49.6 -118 0 -118 C49.6 -118 84 -53.1 80 -2 Q60 7 40 1 Q20 8 0 2 Q-20 8 -40 1 Q-60 7 -80 -2 Z" data-kind="figure-outline" data-fill-role="figure.garden" fill="#cae6d6" data-stroke-role="line.figureOutline" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="36" cy="-84.96" rx="9" ry="6" data-kind="fill" data-fill-role="figure.eyeWhite" fill="#ffffff"/>
+  <circle cx="50" cy="-66.08" r="4" data-kind="fill" data-fill-role="figure.eyeWhite" fill="#ffffff"/>
+  <ellipse cx="-42" cy="-62" rx="13.95" ry="15.5" data-kind="detail" data-fill-role="figure.eyeWhite" fill="#ffffff" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" data-over="figure.garden"/>
+  <circle cx="-45.41" cy="-60.45" r="7.13" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.eyeWhite"/>
+  <circle cx="-47.74" cy="-62.93" r="2.63" data-kind="fill" data-fill-role="figure.eyeWhite" fill="#ffffff"/>
+  <ellipse cx="-12" cy="-66" rx="13.95" ry="15.5" data-kind="detail" data-fill-role="figure.eyeWhite" fill="#ffffff" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" data-over="figure.garden"/>
+  <circle cx="-15.41" cy="-64.45" r="7.13" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.eyeWhite"/>
+  <circle cx="-17.73" cy="-66.93" r="2.63" data-kind="fill" data-fill-role="figure.eyeWhite" fill="#ffffff"/>
+  <path d="M-54.4 -90.67 Q-42 -94.55 -29.6 -85.25 M-24.4 -94.67 Q-12 -98.55 0.4 -89.25" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" data-over="figure.garden"/>
+  <ellipse cx="-58" cy="-42" rx="7" ry="4" data-kind="fill" data-fill-role="figure.blush" fill="#f0c1bb"/>
+  <path d="M-35.8 -37.4 Q-28 -41.56 -20.2 -37.4" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.garden"/>
+</g>
+</g>
+</svg>
