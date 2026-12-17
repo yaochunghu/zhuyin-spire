@@ -18,6 +18,7 @@
 import { CARDS, type CardDef } from '../data/cards';
 import { CHARACTERS } from '../data/characters';
 import { CURSES } from '../data/curses';
+import { RESONANCE_CARDS } from '../data/resonanceCards';
 import { ENEMIES } from '../data/enemies';
 import { POTIONS } from '../data/potions';
 import { RELICS } from '../data/relics';
@@ -55,6 +56,9 @@ export const ACT1_ENEMY_IDS: readonly Act1EnemyId[] = [
 
 export const PARTB_RELIC_IDS = ['tuningFork', 'gapThumb', 'trainingWrap', 'tempoWood', 'listeningHeart', 'trainingStance', 'pocketMetronome', 'moonMusicBox', 'rainSoundTube', 'choirRibbon', 'woodBeads', 'beadPouch', 'rulerCharm', 'tenBell', 'eraser'] as const;
 export const PARTB_POTION_IDS = ['guardBubble', 'soundPebble', 'warmHoney', 'sparkSoda', 'pageJuice', 'chorusBurst'] as const;
+export const PARTD_PICTURE_IDS = ['pict_01', 'pict_02', 'pict_03', 'pict_04', 'pict_05', 'pict_06', 'pict_07', 'pict_08', 'pict_09', 'pict_10', 'pict_11', 'pict_12', 'pict_13', 'pict_14', 'pict_15', 'pict_16', 'pict_17', 'pict_18', 'pict_19', 'pict_20', 'pict_21', 'pict_22', 'pict_23', 'pict_24', 'pict_25', 'pict_26', 'pict_27', 'curse_01', 'curse_02', 'curse_03'] as const;
+export type PartDPictureId = typeof PARTD_PICTURE_IDS[number];
+export type PartDRecipeId = `card.${PartDPictureId}`;
 export type PartBRecipeId = `relic.${typeof PARTB_RELIC_IDS[number]}` | `potion.${typeof PARTB_POTION_IDS[number]}`;
 
 /**
@@ -82,7 +86,7 @@ export type UiArtId =
   | 'campfire'
   | 'end.screen'
   | 'sticker.frame';
-export type CodeDrawnRecipeId = MonsterRecipeId | HeroRecipeId | UiArtId | Act1EnemyRecipeId | PartBRecipeId;
+export type CodeDrawnRecipeId = MonsterRecipeId | HeroRecipeId | UiArtId | Act1EnemyRecipeId | PartBRecipeId | PartDRecipeId;
 
 /**
  * 'default' is today's shipped game (webp, then emoji). 'code' is the
@@ -139,6 +143,18 @@ function own<T>(table: Readonly<Record<string, T>>, id: string): T | undefined {
 /** Cards and curse cards, the same pool getCard reads, without its throw. */
 function findCard(cardId: string): CardDef | undefined {
   return own(CARDS, cardId) ?? own(CURSES, cardId);
+}
+
+const PICTURE_BY_ZHUYIN: Readonly<Record<string, PartDPictureId>> = {
+  'ㄅ': 'pict_01', 'ㄇ': 'pict_02', 'ㄆ': 'pict_03', 'ㄏ': 'pict_04', 'ㄍ': 'pict_05', 'ㄖ': 'pict_06', 'ㄎ': 'pict_07', 'ㄊ': 'pict_08', 'ㄌ': 'pict_09', 'ㄉ': 'pict_10', 'ㄋ': 'pict_11', 'ㄐ': 'pict_12', 'ㄑ': 'pict_13', 'ㄒ': 'pict_14', 'ㄓ': 'pict_15', 'ㄔ': 'pict_16', 'ㄗ': 'pict_17', 'ㄘ': 'pict_18', 'ㄙ': 'pict_19', 'ㄨ': 'pict_20', 'ㄩ': 'pict_21', 'ㄧ': 'pict_22', 'ㄚ': 'pict_23', 'ㄛ': 'pict_24', 'ㄜ': 'pict_25', 'ㄕ': 'pict_26', 'ㄈ': 'pict_27',
+};
+const CURSE_PICTURES: Readonly<Record<string, PartDPictureId>> = { cu_silence: 'curse_01', cu_heavy_beat: 'curse_02', cu_stage_fright: 'curse_03' };
+
+export function cardPictureFor(cardId: string): PartDPictureId | null {
+  const curse = own(CURSE_PICTURES, cardId);
+  if (curse) return curse;
+  const card = own(RESONANCE_CARDS, cardId);
+  return card ? own(PICTURE_BY_ZHUYIN, card.zhuyin) ?? null : null;
 }
 
 /** Everything that can draw one id. A source is absent when it does not exist. */
@@ -239,6 +255,10 @@ export function resolveArt(
     return { source: 'svg', recipe: `enemy.act1.${ref.id as Act1EnemyId}` };
   }
   if (surface === 'shipped' && (options.policy ?? getShippedArtPolicy()) === 'code') {
+    if (ref.kind === 'card') {
+      const picture = cardPictureFor(ref.id);
+      if (picture) return { source: 'svg', recipe: `card.${picture}` };
+    }
     if (ref.kind === 'relic' && (PARTB_RELIC_IDS as readonly string[]).includes(ref.id))
       return { source: 'svg', recipe: `relic.${ref.id}` as PartBRecipeId };
     if (ref.kind === 'potion' && (PARTB_POTION_IDS as readonly string[]).includes(ref.id))

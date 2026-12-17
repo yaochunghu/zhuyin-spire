@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" data-theme="dark" data-surface="card.paper" data-budget="10" data-item="pict_14" data-kind-item="picture">
+<title>pict_14 (dark)</title>
+<g id="pict_14" data-budget="10">
+  <path d="M22 30 H98 A38 38 0 0 1 22 30 Z" data-kind="object-outline" data-fill-role="figure.leaf" fill="#88c8a2" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M29 31 H91 A31 31 0 0 1 29 31 Z" data-kind="fill" data-fill-role="figure.blush" fill="#e8b3a7"/>
+  <path d="M29 31 A31 31 0 0 0 91 31" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" data-over="figure.leaf"/>
+  <path d="M44 40 A2.2 3.2 0 1 0 44 46.4 A2.2 3.2 0 1 0 44 40 Z M55 47 A2.2 3.2 0 1 0 55 53.4 A2.2 3.2 0 1 0 55 47 Z M67 47 A2.2 3.2 0 1 0 67 53.4 A2.2 3.2 0 1 0 67 47 Z M76 40 A2.2 3.2 0 1 0 76 46.4 A2.2 3.2 0 1 0 76 40 Z" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.blush"/>
+</g>
+</svg>

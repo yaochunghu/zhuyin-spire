@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" data-theme="dark" data-surface="card.paper" data-budget="10" data-item="pict_07" data-kind-item="picture">
+<title>pict_07 (dark)</title>
+<g id="pict_07" data-budget="10">
+  <path d="M40 16 H80 L84 76 H66 L60 44 L54 76 H36 Z" data-kind="accent" data-fill-role="hud.block" fill="#75b9d4"/>
+  <path d="M42 14 H78 C79.66 14 81 15.34 81 17 V21 C81 22.66 79.66 24 78 24 H42 C40.34 24 39 22.66 39 21 V17 C39 15.34 40.34 14 42 14 Z" data-kind="object-outline" data-fill-role="figure.cloth" fill="#eadbbf" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48 15 V23 M72 15 V23" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.cloth"/>
+  <circle cx="60" cy="19" r="1.8" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.cloth"/>
+  <path d="M37 70 H53 C54.1 70 55 70.9 55 72 V75 C55 76.1 54.1 77 53 77 H37 C35.9 77 35 76.1 35 75 V72 C35 70.9 35.9 70 37 70 Z" data-kind="object-outline" data-fill-role="figure.cloth" fill="#eadbbf" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M67 70 H83 C84.1 70 85 70.9 85 72 V75 C85 76.1 84.1 77 83 77 H67 C65.9 77 65 76.1 65 75 V72 C65 70.9 65.9 70 67 70 Z" data-kind="object-outline" data-fill-role="figure.cloth" fill="#eadbbf" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

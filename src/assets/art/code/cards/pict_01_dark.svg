@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" data-theme="dark" data-surface="card.paper" data-budget="10" data-item="pict_01" data-kind-item="picture">
+<title>pict_01 (dark)</title>
+<g id="pict_01" data-budget="10">
+  <path d="M34 80 C36 67 47 63 60 63 C73 63 84 67 86 80 Z" data-kind="object-outline" data-fill-role="figure.cloth" fill="#eadbbf" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48 64 L60 74 L72 64" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.cloth"/>
+  <ellipse cx="60" cy="40" rx="21" ry="22" data-kind="object-outline" data-fill-role="figure.face" fill="#f1e3cf" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39 36 C39 20 48 15 60 15 C72 15 81 20 81 36 C77 28 70 25 60 25 C50 25 43 28 39 36 Z" data-kind="accent" data-fill-role="figure.hair" fill="#8f739f"/>
+  <path d="M45 40 A6 6 0 1 0 57 40 A6 6 0 1 0 45 40 Z M63 40 A6 6 0 1 0 75 40 A6 6 0 1 0 63 40 Z M57 40 H63" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-over="figure.face"/>
+  <path d="M51 38.2 A1.8 1.8 0 1 0 51 41.8 A1.8 1.8 0 1 0 51 38.2 Z M69 38.2 A1.8 1.8 0 1 0 69 41.8 A1.8 1.8 0 1 0 69 38.2 Z" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.face"/>
+  <path d="M53 52 Q60 57 67 52" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-over="figure.face"/>
+</g>
+</svg>

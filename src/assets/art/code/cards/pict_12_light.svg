@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" data-theme="light" data-surface="card.paper" data-budget="10" data-item="pict_12" data-kind-item="picture">
+<title>pict_12 (light)</title>
+<g id="pict_12" data-budget="10">
+  <path d="M53 26 C50 16 58 14 60 21 C62 12 71 13 70 22 C74 16 80 21 75 28 Z" data-kind="object-outline" data-fill-role="figure.blush" fill="#f0c1bb" data-stroke-role="line" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 36 L90 41 L78 46 Z" data-kind="object-outline" data-fill-role="button.primary.face" fill="#ffe494" data-stroke-role="line" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 42 C32 35 40 38 45 43 C48 31 56 24 65 24 C75 24 81 31 81 42 C81 58 72 68 57 68 C42 68 32 58 28 42 Z" data-kind="object-outline" data-fill-role="figure.face" fill="#fffaf0" data-stroke-role="line" stroke="#3b2644" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="79" cy="50" rx="3.5" ry="4.5" data-kind="object-outline" data-fill-role="figure.blush" fill="#f0c1bb" data-stroke-role="line" stroke="#3b2644" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="71" cy="36" r="2.5" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.face"/>
+  <path d="M45 49 C51 58 63 58 66 49" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-over="figure.face"/>
+  <path d="M51 68 V76 M47 76 H55 M63 68 V76 M59 76 H67" data-kind="object-outline" fill="none" data-stroke-role="line" stroke="#3b2644" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

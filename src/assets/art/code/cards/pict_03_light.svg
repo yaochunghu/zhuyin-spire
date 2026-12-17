@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" data-theme="light" data-surface="card.paper" data-budget="10" data-item="pict_03" data-kind-item="picture">
+<title>pict_03 (light)</title>
+<g id="pict_03" data-budget="10">
+  <g transform="rotate(-10 66 48)">
+  <path d="M38 56 L42 32 C46 30 52 32 56 38 C63 42 74 44 88 46 C96 47 100 52 98 58 C97 62 92 64 85 64 L44 64 C39 64 37 61 38 56 Z" data-kind="object-outline" data-fill-role="figure.cloth" fill="#fbf3e2" data-stroke-role="line" stroke="#3b2644" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39 58 H97" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-over="figure.cloth"/>
+  <path d="M50 55 L64 42 L72 44 L59 56 Z" data-kind="fill" data-fill-role="figure.blush" fill="#f0c1bb"/>
+  <path d="M43 37 Q48 41 53 38 M63 42 L67 46 M70 44 L73 48" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-over="figure.cloth"/>
+</g>
+  <path d="M14 36 H31 M10 47 H29 M16 58 H32" data-kind="object-outline" fill="none" data-stroke-role="line" stroke="#3b2644" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

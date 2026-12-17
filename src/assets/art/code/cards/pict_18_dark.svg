@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" data-theme="dark" data-surface="card.paper" data-budget="10" data-item="pict_18" data-kind-item="picture">
+<title>pict_18 (dark)</title>
+<g id="pict_18" data-budget="10">
+  <path d="M28 73 C24 58 26 42 34 34 C35 45 38 56 42 64 C39 48 43 26 51 18 C52 33 54 48 56 59 C58 41 64 20 71 15 C71 32 69 47 68 59 C73 46 80 32 88 28 C85 44 80 58 78 65 C84 56 90 48 95 46 C93 58 88 68 84 73 Z" data-kind="object-outline" data-fill-role="figure.leaf" fill="#88c8a2" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M88.5 34 Q93.19 40.68 85.39 38.28 Q80.49 44.8 80.36 36.65 Q72.64 34 80.36 31.35 Q80.49 23.2 85.39 29.72 Q93.19 27.32 88.5 34 Z" data-kind="object-outline" data-fill-role="figure.blush" fill="#e8b3a7" data-stroke-role="line" stroke="#e9dccb" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="34" r="2.8" data-kind="fill" data-fill-role="button.primary.face" fill="#e4b84c"/>
+</g>
+</svg>

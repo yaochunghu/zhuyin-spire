@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" data-theme="light" data-surface="card.paper" data-budget="10" data-item="pict_16" data-kind-item="picture">
+<title>pict_16 (light)</title>
+<g id="pict_16" data-budget="10">
+  <path d="M22 56 V44 C22 40 26 38 34 37 L44 23 C47 20 52 19 60 19 H70 C77 19 82 22 86 30 L92 38 C97 39 100 43 100 48 V56 C100 60 97 62 92 62 H28 C24 62 22 60 22 56 Z" data-kind="object-outline" data-fill-role="figure.cloth" fill="#fbf3e2" data-stroke-role="line" stroke="#3b2644" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M45 36 L51 25 H69 C73 25 76 27 79 36 Z" data-kind="detail" data-fill-role="figure.eyeWhite" fill="#ffffff" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" data-over="figure.cloth"/>
+  <path d="M61 25 V36" data-kind="detail" fill="none" data-stroke-role="line.onFigure" stroke="#3b2644" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" data-over="figure.eyeWhite"/>
+  <circle cx="94" cy="47" r="3.5" data-kind="fill" data-fill-role="button.primary.face" fill="#ffe494"/>
+  <circle cx="40" cy="62" r="10" data-kind="object-outline" data-fill-role="figure.face" fill="#fffaf0" data-stroke-role="line" stroke="#3b2644" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40" cy="62" r="8.5" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.face"/>
+  <circle cx="40" cy="62" r="4" data-kind="fill" data-fill-role="figure.face" fill="#fffaf0"/>
+  <circle cx="82" cy="62" r="10" data-kind="object-outline" data-fill-role="figure.face" fill="#fffaf0" data-stroke-role="line" stroke="#3b2644" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="82" cy="62" r="8.5" data-kind="darkfill" data-fill-role="line.onFigure" fill="#3b2644" data-over="figure.face"/>
+  <circle cx="82" cy="62" r="4" data-kind="fill" data-fill-role="figure.face" fill="#fffaf0"/>
+</g>
+</svg>
